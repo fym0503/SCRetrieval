@@ -11,11 +11,12 @@ import seaborn as sns
 
 plt.rcParams["font.family"] = "Arial"
 
-files = os.listdir("novel_cell_type/Panel_quantitative_benchmark/Pancreas/scores")
+SCORES_DIR = os.environ.get("SCRET_NOVEL_PANCREAS_SCORES", "../Panel_quantitative_benchmark/Pancreas/scores")
+files = os.listdir(SCORES_DIR)
 
 df = []
 for f in files:
-    df_i = pd.read_csv("novel_cell_type/Panel_quantitative_benchmark/Pancreas/scores/" + f)
+    df_i = pd.read_csv(os.path.join(SCORES_DIR, f))
     df_i = df_i.set_index("Unnamed: 0")
     df.append(df_i)
 

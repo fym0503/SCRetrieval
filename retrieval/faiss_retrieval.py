@@ -24,34 +24,29 @@ N_PROBE = 4
 # res = faiss.StandardGpuResources()
 
 def similarity_search(args, embeddings, query_indexes, retrieve_indexes):
-    # indexes = []
-    # types_unique_set = set()
-    # types_unique = np.unique(types)
-    # actual = np.empty(shape=[0, 0])
-    # predicted = np.empty(shape=[0, 0])
+    """Exact manuscript FAISS IVF-Flat cosine retrieval (L2-normalized IP, nlist=32, nprobe=4)."""
+    embeddings = np.ascontiguousarray(embeddings, dtype=np.float32).copy()
     DIMENSION = embeddings.shape[1]
-    # if args.normalization == 'b':
-    #     DIMENSION = min(DIMENSION, N_COMPONENTS)
-    # # Number of nighbours searched
-    # NEIGHBORS = args.retrieved_for_each_cell
     start = time.time()
-    if args.faiss_search == 'IP':
+    n_ref = len(retrieve_indexes)
+    nlist = min(NLIST, max(1, n_ref // 39)) if n_ref < NLIST * 39 else NLIST
+    if args.faiss_search in ('IP', 'cosine'):
         quantizer = faiss.IndexFlatIP(DIMENSION)
-        index = faiss.IndexIVFFlat(quantizer,  DIMENSION, NLIST, faiss.METRIC_INNER_PRODUCT)
-    if args.faiss_search == 'L2':
+        index = faiss.IndexIVFFlat(quantizer, DIMENSION, nlist, faiss.METRIC_INNER_PRODUCT)
+    elif args.faiss_search == 'L2':
         quantizer = faiss.IndexFlatL2(DIMENSION)
-        index = faiss.IndexIVFFlat(quantizer, DIMENSION, NLIST,faiss.METRIC_INNER_PRODUCT)
-    # print(embeddings[retrieve_indexes])
+        index = faiss.IndexIVFFlat(quantizer, DIMENSION, nlist, faiss.METRIC_INNER_PRODUCT)
+    else:
+        raise ValueError(f"Unsupported faiss_search mode: {args.faiss_search}")
+
+    # Preserve FAISS's deterministic default clustering seed (1234) for exact parity with benchmark results.
     faiss.normalize_L2(embeddings)
-    # print(retrieve_indexes)
     index.train(embeddings[retrieve_indexes])
     index.add(embeddings[retrieve_indexes])
 
     print('Building index tree: ', time.time() - start)
-    # Number of clusters to be examined
-    index.nprobe = N_PROBE
+    index.nprobe = min(N_PROBE, nlist)
     start = time.time()
-    # GOING THROUGH QUERY CELLS
     D, I = index.search(embeddings[query_indexes], args.retrieved_for_each_cell)
-    
+
     return D, I

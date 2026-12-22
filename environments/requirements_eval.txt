@@ -1,0 +1,15 @@
+# Lightweight evaluation environment for SCRetrieval
+# Supports: retrieval/, quantitative_metrics/, scripts/reproduce_benchmark.py,
+# model_inference/cellfishing/export_retrieval_csv.py, downstream_analysis/, and tests/.
+numpy>=1.24.0,<2.0.0
+pandas>=2.0.0
+scipy>=1.11.0
+scikit-learn>=1.3.0
+anndata>=0.10.0
+scanpy>=1.9.8
+h5py>=3.10.0
+faiss-cpu>=1.8.0
+statsmodels>=0.14.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+tqdm>=4.66.0

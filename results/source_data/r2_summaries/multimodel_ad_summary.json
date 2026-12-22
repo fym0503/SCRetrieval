@@ -1,0 +1,654 @@
+{
+  "SCimilarity": {
+    "model": "SCimilarity",
+    "mtg_gm_gt_wm": 6,
+    "pfc_gm_gt_wm": 39,
+    "human_45_gm_gt_wm": 45,
+    "mtg_gm_mean": 0.94603,
+    "mtg_wm_mean": 0.9152,
+    "pfc_gm_mean": 0.94805,
+    "pfc_wm_mean": 0.92553,
+    "5xFAD_4mo_GM_ols": {
+      "dx_5X": {
+        "beta": -0.000442,
+        "cluster_t": -0.25,
+        "cluster_p": 0.8023829603233077,
+        "n_spots": 41314,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_4mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": -0.013362,
+        "cluster_t": -1.09,
+        "cluster_p": 0.2749471059797303,
+        "n_spots": 41314,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_6mo_GM_ols": {
+      "dx_5X": {
+        "beta": -0.000853,
+        "cluster_t": -1.0,
+        "cluster_p": 0.3159625767530203,
+        "n_spots": 43994,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_6mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": -0.034672,
+        "cluster_t": -3.27,
+        "cluster_p": 0.0010934517453934393,
+        "n_spots": 43994,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_8mo_GM_ols": {
+      "dx_5X": {
+        "beta": -0.002672,
+        "cluster_t": -1.58,
+        "cluster_p": 0.1150831696272232,
+        "n_spots": 44134,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_8mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": -0.053418,
+        "cluster_t": -4.19,
+        "cluster_p": 2.7926532654279523e-05,
+        "n_spots": 44134,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_12mo_GM_ols": {
+      "dx_5X": {
+        "beta": -0.004343,
+        "cluster_t": -2.99,
+        "cluster_p": 0.00278468508349851,
+        "n_spots": 43248,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_12mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": -0.075093,
+        "cluster_t": -8.06,
+        "cluster_p": 7.753381045169375e-16,
+        "n_spots": 43248,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_4mo_slice_mod_PIG_plaque": {
+      "med_WT": -0.3177,
+      "med_5X": -0.3581,
+      "mwu_p": 0.014019277113959953
+    },
+    "5xFAD_6mo_slice_mod_PIG_plaque": {
+      "med_WT": -0.3602,
+      "med_5X": -0.4501,
+      "mwu_p": 0.04515456962427901
+    },
+    "5xFAD_8mo_slice_mod_PIG_plaque": {
+      "med_WT": -0.3465,
+      "med_5X": -0.4649,
+      "mwu_p": 0.00018267179110955002
+    },
+    "5xFAD_12mo_slice_mod_PIG_plaque": {
+      "med_WT": -0.3137,
+      "med_5X": -0.5018,
+      "mwu_p": 6.35071842502183e-05
+    },
+    "MTG_slice_mod_PIG_plaque": {
+      "med_Ctrl": -0.3287,
+      "med_AD": -0.4248
+    },
+    "all125_neg_mod_PIG_plaque": 113,
+    "5xFAD_4mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.2086,
+      "med_5X": -0.2731,
+      "mwu_p": 0.031209012771740218
+    },
+    "5xFAD_6mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.2827,
+      "med_5X": -0.3623,
+      "mwu_p": 0.03763531378731424
+    },
+    "5xFAD_8mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.2659,
+      "med_5X": -0.4263,
+      "mwu_p": 0.00018267179110955002
+    },
+    "5xFAD_12mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.2379,
+      "med_5X": -0.4458,
+      "mwu_p": 1.5876796062554575e-05
+    },
+    "MTG_slice_mod_DAM_microglia": {
+      "med_Ctrl": -0.2055,
+      "med_AD": -0.3136
+    },
+    "all125_neg_mod_DAM_microglia": 113,
+    "5xFAD_4mo_slice_mod_Reactive_Astro": {
+      "med_WT": -0.3592,
+      "med_5X": -0.4281,
+      "mwu_p": 0.18587673236587576
+    },
+    "5xFAD_6mo_slice_mod_Reactive_Astro": {
+      "med_WT": -0.4206,
+      "med_5X": -0.4609,
+      "mwu_p": 0.031209012771740218
+    },
+    "5xFAD_8mo_slice_mod_Reactive_Astro": {
+      "med_WT": -0.3985,
+      "med_5X": -0.4679,
+      "mwu_p": 0.0028272720911168077
+    },
+    "5xFAD_12mo_slice_mod_Reactive_Astro": {
+      "med_WT": -0.4029,
+      "med_5X": -0.5094,
+      "mwu_p": 0.00047630388187663733
+    },
+    "MTG_slice_mod_Reactive_Astro": {
+      "med_Ctrl": -0.3753,
+      "med_AD": -0.5447
+    },
+    "all125_neg_mod_Reactive_Astro": 117,
+    "PFC_ADDS_PIG_7ct_depth_partial": {
+      "rho": -0.1239,
+      "p": 1.1169098090242e-57
+    },
+    "PFC_39_depth_adj_PIG_neg": 37,
+    "PFC_39_depth_adj_PIG_median": -0.2547
+  },
+  "CellPLM": {
+    "model": "CellPLM",
+    "mtg_gm_gt_wm": 6,
+    "pfc_gm_gt_wm": 39,
+    "human_45_gm_gt_wm": 45,
+    "mtg_gm_mean": 0.92909,
+    "mtg_wm_mean": 0.89763,
+    "pfc_gm_mean": 0.87386,
+    "pfc_wm_mean": 0.80266,
+    "5xFAD_4mo_GM_ols": {
+      "dx_5X": {
+        "beta": -0.003163,
+        "cluster_t": -0.8,
+        "cluster_p": 0.4209018661768431,
+        "n_spots": 41314,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_4mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": -0.004199,
+        "cluster_t": -0.13,
+        "cluster_p": 0.8968264635724336,
+        "n_spots": 41314,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_6mo_GM_ols": {
+      "dx_5X": {
+        "beta": -0.001557,
+        "cluster_t": -0.51,
+        "cluster_p": 0.6104513224691742,
+        "n_spots": 43994,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_6mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": -0.041153,
+        "cluster_t": -1.85,
+        "cluster_p": 0.06476380346739839,
+        "n_spots": 43994,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_8mo_GM_ols": {
+      "dx_5X": {
+        "beta": -0.005822,
+        "cluster_t": -1.33,
+        "cluster_p": 0.18252570344470065,
+        "n_spots": 44134,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_8mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": -0.041962,
+        "cluster_t": -1.44,
+        "cluster_p": 0.15051028768866362,
+        "n_spots": 44134,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_12mo_GM_ols": {
+      "dx_5X": {
+        "beta": -0.008077,
+        "cluster_t": -2.4,
+        "cluster_p": 0.016583250855816065,
+        "n_spots": 43248,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_12mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": -0.037155,
+        "cluster_t": -1.76,
+        "cluster_p": 0.07814749848155154,
+        "n_spots": 43248,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_4mo_slice_mod_PIG_plaque": {
+      "med_WT": -0.2493,
+      "med_5X": -0.2693,
+      "mwu_p": 0.18587673236587576
+    },
+    "5xFAD_6mo_slice_mod_PIG_plaque": {
+      "med_WT": -0.2802,
+      "med_5X": -0.3253,
+      "mwu_p": 0.3846730627355087
+    },
+    "5xFAD_8mo_slice_mod_PIG_plaque": {
+      "med_WT": -0.2644,
+      "med_5X": -0.3597,
+      "mwu_p": 0.00018267179110955002
+    },
+    "5xFAD_12mo_slice_mod_PIG_plaque": {
+      "med_WT": -0.2282,
+      "med_5X": -0.4211,
+      "mwu_p": 1.5876796062554575e-05
+    },
+    "MTG_slice_mod_PIG_plaque": {
+      "med_Ctrl": -0.3089,
+      "med_AD": -0.4192
+    },
+    "all125_neg_mod_PIG_plaque": 116,
+    "5xFAD_4mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.1139,
+      "med_5X": -0.1773,
+      "mwu_p": 0.27303633975118835
+    },
+    "5xFAD_6mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.1607,
+      "med_5X": -0.2372,
+      "mwu_p": 0.16197241048012612
+    },
+    "5xFAD_8mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.1471,
+      "med_5X": -0.3081,
+      "mwu_p": 0.00024612812790522973
+    },
+    "5xFAD_12mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.1148,
+      "med_5X": -0.3506,
+      "mwu_p": 1.5876796062554575e-05
+    },
+    "MTG_slice_mod_DAM_microglia": {
+      "med_Ctrl": -0.178,
+      "med_AD": -0.3003
+    },
+    "all125_neg_mod_DAM_microglia": 111,
+    "5xFAD_4mo_slice_mod_Reactive_Astro": {
+      "med_WT": -0.3282,
+      "med_5X": -0.3557,
+      "mwu_p": 0.21229383619233155
+    },
+    "5xFAD_6mo_slice_mod_Reactive_Astro": {
+      "med_WT": -0.371,
+      "med_5X": -0.3853,
+      "mwu_p": 0.6775849579524755
+    },
+    "5xFAD_8mo_slice_mod_Reactive_Astro": {
+      "med_WT": -0.3429,
+      "med_5X": -0.4353,
+      "mwu_p": 0.0036105143123296027
+    },
+    "5xFAD_12mo_slice_mod_Reactive_Astro": {
+      "med_WT": -0.3312,
+      "med_5X": -0.462,
+      "mwu_p": 0.00011113757243788204
+    },
+    "MTG_slice_mod_Reactive_Astro": {
+      "med_Ctrl": -0.394,
+      "med_AD": -0.5175
+    },
+    "all125_neg_mod_Reactive_Astro": 123,
+    "PFC_ADDS_PIG_7ct_depth_partial": {
+      "rho": -0.0955,
+      "p": 7.402020917236648e-35
+    },
+    "PFC_39_depth_adj_PIG_neg": 39,
+    "PFC_39_depth_adj_PIG_median": -0.2913
+  },
+  "scGPT": {
+    "model": "scGPT",
+    "mtg_gm_gt_wm": 0,
+    "pfc_gm_gt_wm": 1,
+    "human_45_gm_gt_wm": 1,
+    "mtg_gm_mean": 0.8794,
+    "mtg_wm_mean": 0.92329,
+    "pfc_gm_mean": 0.9168,
+    "pfc_wm_mean": 0.93286,
+    "5xFAD_4mo_GM_ols": {
+      "dx_5X": {
+        "beta": 0.000279,
+        "cluster_t": 0.19,
+        "cluster_p": 0.8496569928871831,
+        "n_spots": 41314,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_4mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": -0.005443,
+        "cluster_t": -0.17,
+        "cluster_p": 0.8621339793251391,
+        "n_spots": 41314,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_6mo_GM_ols": {
+      "dx_5X": {
+        "beta": -0.000573,
+        "cluster_t": -0.58,
+        "cluster_p": 0.5630293127292283,
+        "n_spots": 43994,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_6mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": -0.027665,
+        "cluster_t": -1.24,
+        "cluster_p": 0.21571525217410517,
+        "n_spots": 43994,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_8mo_GM_ols": {
+      "dx_5X": {
+        "beta": -0.000792,
+        "cluster_t": -0.49,
+        "cluster_p": 0.6231093853231846,
+        "n_spots": 44134,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_8mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": -0.011845,
+        "cluster_t": -0.45,
+        "cluster_p": 0.6557913336680079,
+        "n_spots": 44134,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_12mo_GM_ols": {
+      "dx_5X": {
+        "beta": -0.000217,
+        "cluster_t": -0.19,
+        "cluster_p": 0.8479790496984259,
+        "n_spots": 43248,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_12mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": -0.047812,
+        "cluster_t": -1.85,
+        "cluster_p": 0.06449603924688238,
+        "n_spots": 43248,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_4mo_slice_mod_PIG_plaque": {
+      "med_WT": -0.001,
+      "med_5X": 0.0085,
+      "mwu_p": 1.0
+    },
+    "5xFAD_6mo_slice_mod_PIG_plaque": {
+      "med_WT": 0.0425,
+      "med_5X": 0.0079,
+      "mwu_p": 0.27303633975118835
+    },
+    "5xFAD_8mo_slice_mod_PIG_plaque": {
+      "med_WT": 0.0655,
+      "med_5X": 0.0609,
+      "mwu_p": 0.7337299956962472
+    },
+    "5xFAD_12mo_slice_mod_PIG_plaque": {
+      "med_WT": 0.0356,
+      "med_5X": 0.0541,
+      "mwu_p": 0.3837421608319441
+    },
+    "MTG_slice_mod_PIG_plaque": {
+      "med_Ctrl": -0.036,
+      "med_AD": 0.228
+    },
+    "all125_neg_mod_PIG_plaque": 62,
+    "5xFAD_4mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.0611,
+      "med_5X": -0.0318,
+      "mwu_p": 0.7913367801006604
+    },
+    "5xFAD_6mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.0131,
+      "med_5X": -0.0377,
+      "mwu_p": 0.16197241048012612
+    },
+    "5xFAD_8mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.0177,
+      "med_5X": -0.0044,
+      "mwu_p": 0.7913367801006604
+    },
+    "5xFAD_12mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.0273,
+      "med_5X": -0.0011,
+      "mwu_p": 0.18134476462649837
+    },
+    "MTG_slice_mod_DAM_microglia": {
+      "med_Ctrl": -0.0991,
+      "med_AD": 0.1298
+    },
+    "all125_neg_mod_DAM_microglia": 94,
+    "5xFAD_4mo_slice_mod_Reactive_Astro": {
+      "med_WT": 0.0882,
+      "med_5X": 0.124,
+      "mwu_p": 0.5707503880581739
+    },
+    "5xFAD_6mo_slice_mod_Reactive_Astro": {
+      "med_WT": 0.1169,
+      "med_5X": 0.1152,
+      "mwu_p": 0.9097218891455553
+    },
+    "5xFAD_8mo_slice_mod_Reactive_Astro": {
+      "med_WT": 0.1536,
+      "med_5X": 0.1987,
+      "mwu_p": 0.3846730627355087
+    },
+    "5xFAD_12mo_slice_mod_Reactive_Astro": {
+      "med_WT": 0.1335,
+      "med_5X": 0.2069,
+      "mwu_p": 0.015860919266492024
+    },
+    "MTG_slice_mod_Reactive_Astro": {
+      "med_Ctrl": 0.0073,
+      "med_AD": 0.2368
+    },
+    "all125_neg_mod_Reactive_Astro": 38,
+    "PFC_ADDS_PIG_7ct_depth_partial": {
+      "rho": 0.0415,
+      "p": 9.065524730675271e-08
+    },
+    "PFC_39_depth_adj_PIG_neg": 11,
+    "PFC_39_depth_adj_PIG_median": 0.0552
+  },
+  "Geneformer": {
+    "model": "Geneformer",
+    "mtg_gm_gt_wm": 6,
+    "pfc_gm_gt_wm": 39,
+    "human_45_gm_gt_wm": 45,
+    "mtg_gm_mean": 0.98642,
+    "mtg_wm_mean": 0.9769,
+    "pfc_gm_mean": 0.98573,
+    "pfc_wm_mean": 0.9781,
+    "5xFAD_4mo_GM_ols": {
+      "dx_5X": {
+        "beta": -0.000136,
+        "cluster_t": -0.39,
+        "cluster_p": 0.6941416315773931,
+        "n_spots": 41314,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_4mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": -0.011365,
+        "cluster_t": -0.88,
+        "cluster_p": 0.38111060368851,
+        "n_spots": 41314,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_6mo_GM_ols": {
+      "dx_5X": {
+        "beta": -0.000584,
+        "cluster_t": -2.36,
+        "cluster_p": 0.018063645733019138,
+        "n_spots": 43994,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_6mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": 0.004678,
+        "cluster_t": 1.04,
+        "cluster_p": 0.2985548563852081,
+        "n_spots": 43994,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_8mo_GM_ols": {
+      "dx_5X": {
+        "beta": -0.000565,
+        "cluster_t": -1.1,
+        "cluster_p": 0.27184705471739895,
+        "n_spots": 44134,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_8mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": 0.001015,
+        "cluster_t": 0.16,
+        "cluster_p": 0.874406447438319,
+        "n_spots": 44134,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_12mo_GM_ols": {
+      "dx_5X": {
+        "beta": -0.000935,
+        "cluster_t": -2.25,
+        "cluster_p": 0.024535434858147413,
+        "n_spots": 43248,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_12mo_GM_fracAD_ols": {
+      "dx_5X": {
+        "beta": 0.007113,
+        "cluster_t": 1.42,
+        "cluster_p": 0.15704196363116116,
+        "n_spots": 43248,
+        "n_slices": 20
+      }
+    },
+    "5xFAD_4mo_slice_mod_PIG_plaque": {
+      "med_WT": -0.1065,
+      "med_5X": -0.2295,
+      "mwu_p": 0.3447042220069576
+    },
+    "5xFAD_6mo_slice_mod_PIG_plaque": {
+      "med_WT": -0.1531,
+      "med_5X": -0.2375,
+      "mwu_p": 0.011329696684474665
+    },
+    "5xFAD_8mo_slice_mod_PIG_plaque": {
+      "med_WT": -0.1166,
+      "med_5X": -0.2665,
+      "mwu_p": 0.0017062493689195964
+    },
+    "5xFAD_12mo_slice_mod_PIG_plaque": {
+      "med_WT": -0.1363,
+      "med_5X": -0.3316,
+      "mwu_p": 0.012399777724855125
+    },
+    "MTG_slice_mod_PIG_plaque": {
+      "med_Ctrl": -0.2342,
+      "med_AD": -0.2136
+    },
+    "all125_neg_mod_PIG_plaque": 104,
+    "5xFAD_4mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.1126,
+      "med_5X": -0.1863,
+      "mwu_p": 0.21229383619233155
+    },
+    "5xFAD_6mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.1311,
+      "med_5X": -0.2171,
+      "mwu_p": 0.00579535854433471
+    },
+    "5xFAD_8mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.1298,
+      "med_5X": -0.2516,
+      "mwu_p": 0.0036105143123296027
+    },
+    "5xFAD_12mo_slice_mod_DAM_microglia": {
+      "med_WT": -0.1193,
+      "med_5X": -0.332,
+      "mwu_p": 0.005493371437643883
+    },
+    "MTG_slice_mod_DAM_microglia": {
+      "med_Ctrl": -0.1679,
+      "med_AD": -0.2017
+    },
+    "all125_neg_mod_DAM_microglia": 104,
+    "5xFAD_4mo_slice_mod_Reactive_Astro": {
+      "med_WT": -0.1024,
+      "med_5X": -0.2002,
+      "mwu_p": 0.3846730627355087
+    },
+    "5xFAD_6mo_slice_mod_Reactive_Astro": {
+      "med_WT": -0.1254,
+      "med_5X": -0.2229,
+      "mwu_p": 0.011329696684474665
+    },
+    "5xFAD_8mo_slice_mod_Reactive_Astro": {
+      "med_WT": -0.0898,
+      "med_5X": -0.1685,
+      "mwu_p": 0.0211339281291611
+    },
+    "5xFAD_12mo_slice_mod_Reactive_Astro": {
+      "med_WT": -0.1421,
+      "med_5X": -0.2166,
+      "mwu_p": 0.2082876875446535
+    },
+    "MTG_slice_mod_Reactive_Astro": {
+      "med_Ctrl": -0.2122,
+      "med_AD": -0.1882
+    },
+    "all125_neg_mod_Reactive_Astro": 108,
+    "PFC_ADDS_PIG_7ct_depth_partial": {
+      "rho": -0.0826,
+      "p": 1.789930092849087e-26
+    },
+    "PFC_39_depth_adj_PIG_neg": 37,
+    "PFC_39_depth_adj_PIG_median": -0.1794
+  }
+}

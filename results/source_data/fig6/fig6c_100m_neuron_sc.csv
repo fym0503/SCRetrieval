@@ -1,0 +1,768 @@
+Query,Result_Value,Percentage
+Astrocyte,astrocyte,90.39
+Astrocyte,astrocyte of the cerebral cortex,8.43
+Astrocyte,Bergmann glial cell,0.7
+Astrocyte,ependymal cell,0.23
+Astrocyte,oligodendrocyte,0.05
+Astrocyte,neuron,0.05
+Astrocyte,glioblast,0.05
+Astrocyte,retinal astrocyte,0.03
+Astrocyte,neural cell,0.02
+Astrocyte,glutamatergic neuron,0.01
+Astrocyte,oligodendrocyte precursor cell,0.01
+Astrocyte,L2/3 intratelencephalic projecting glutamatergic neuron,0.01
+Astrocyte,microglial cell,0.0
+Astrocyte,cerebral cortex GABAergic interneuron,0.0
+Astrocyte,hypothalamus cell,0.0
+Astrocyte,non-myelinating Schwann cell,0.0
+Astrocyte,VIP GABAergic cortical interneuron,0.0
+Astrocyte,fibroblast,0.0
+Astrocyte,olfactory ensheathing cell,0.0
+Astrocyte,hippocampal neuron,0.0
+Astrocyte,myelinating Schwann cell,0.0
+Astrocyte,L4/5 intratelencephalic projecting glutamatergic neuron of the primary motor cortex,0.0
+Astrocyte,neural progenitor cell,0.0
+Astrocyte,L2/3-6 intratelencephalic projecting glutamatergic neuron,0.0
+Astrocyte,choroid plexus epithelial cell,0.0
+Astrocyte,retinal ganglion cell,0.0
+Astrocyte,GABAergic neuron,0.0
+Astrocyte,neuroblast (sensu Vertebrata),0.0
+Astrocyte,thalamic excitatory neuron,0.0
+Astrocyte,Schwann cell precursor,0.0
+Astrocyte,vascular associated smooth muscle cell,0.0
+Astrocyte,mural cell,0.0
+Astrocyte,perineuronal satellite cell,0.0
+Astrocyte,L6 intratelencephalic projecting glutamatergic neuron,0.0
+Astrocyte,Cajal-Retzius cell,0.0
+Astrocyte,retinal rod cell,0.0
+Astrocyte,cerebral cortex endothelial cell,0.0
+Astrocyte,Mueller cell,0.0
+Astrocyte,GABAergic amacrine cell,0.0
+Astrocyte,diffuse bipolar 3a cell,0.0
+Astrocyte,vascular leptomeningeal cell,0.0
+Astrocyte,central nervous system neuron,0.0
+Astrocyte,sensory neuron of dorsal root ganglion,0.0
+Astrocyte,myofibroblast cell,0.0
+Astrocyte,L6 intratelencephalic projecting glutamatergic neuron of the primary motor cortex,0.0
+Astrocyte,central nervous system macrophage,0.0
+Astrocyte,radial glial cell,0.0
+Astrocyte,retinal progenitor cell,0.0
+Astrocyte,melanocyte,0.0
+Astrocyte,amacrine cell,0.0
+Astrocyte,sst GABAergic cortical interneuron,0.0
+Astrocyte,lamp5 GABAergic cortical interneuron,0.0
+Astrocyte,flat midget bipolar cell,0.0
+Astrocyte,peripheral nervous system neuron,0.0
+Astrocyte,L5/6 near-projecting glutamatergic neuron of the primary motor cortex,0.0
+Astrocyte,L6 corticothalamic-projecting glutamatergic cortical neuron,0.0
+Astrocyte,corticothalamic-projecting glutamatergic cortical neuron,0.0
+Astrocyte,retinal pigment epithelial cell,0.0
+Astrocyte,ON parasol ganglion cell,0.0
+Astrocyte,diffuse bipolar 1 cell,0.0
+Astrocyte,hepatocyte,0.0
+Endothelial,endothelial cell,59.58
+Endothelial,capillary endothelial cell,12.32
+Endothelial,blood vessel endothelial cell,11.01
+Endothelial,cerebral cortex endothelial cell,5.95
+Endothelial,endothelial cell of venule,2.58
+Endothelial,endothelial cell of artery,1.99
+Endothelial,neuron,1.03
+Endothelial,Schwann cell,0.79
+Endothelial,oligodendrocyte,0.66
+Endothelial,fenestrated endothelial cell,0.61
+Endothelial,astrocyte,0.36
+Endothelial,myelinating Schwann cell,0.31
+Endothelial,cell,0.29
+Endothelial,vein endothelial cell,0.28
+Endothelial,microglial cell,0.27
+Endothelial,vascular associated smooth muscle cell,0.23
+Endothelial,melanocyte,0.17
+Endothelial,vasa recta descending limb cell,0.11
+Endothelial,pericyte,0.1
+Endothelial,unknown,0.1
+Endothelial,vascular leptomeningeal cell,0.1
+Endothelial,pigmented ciliary epithelial cell,0.1
+Endothelial,glutamatergic neuron,0.09
+Endothelial,pulmonary artery endothelial cell,0.09
+Endothelial,glomerular endothelial cell,0.08
+Endothelial,fibroblast,0.07
+Endothelial,L2/3 intratelencephalic projecting glutamatergic neuron,0.05
+Endothelial,endothelial cell of lymphatic vessel,0.04
+Endothelial,cerebral cortex GABAergic interneuron,0.04
+Endothelial,retinal astrocyte,0.04
+Endothelial,glioblast,0.03
+Endothelial,Bergmann glial cell,0.03
+Endothelial,non-myelinating Schwann cell,0.03
+Endothelial,cardiac muscle cell,0.03
+Endothelial,kidney cortex peritubular capillary cell,0.02
+Endothelial,non-pigmented ciliary epithelial cell,0.02
+Endothelial,glycinergic amacrine cell,0.02
+Endothelial,regular ventricular cardiac myocyte,0.02
+Endothelial,myeloid cell,0.02
+Endothelial,neural cell,0.02
+Endothelial,central nervous system macrophage,0.01
+Endothelial,oligodendrocyte precursor cell,0.01
+Endothelial,kidney efferent arteriole endothelial cell,0.01
+Endothelial,enteroglial cell,0.01
+Endothelial,brain pericyte,0.01
+Endothelial,hippocampal neuron,0.01
+Endothelial,radial glial cell,0.01
+Endothelial,myofibroblast cell,0.01
+Endothelial,macrophage,0.01
+Endothelial,mesodermal cell,0.01
+Endothelial,GABAergic neuron,0.01
+Endothelial,Cajal-Retzius cell,0.01
+Endothelial,L2/3-6 intratelencephalic projecting glutamatergic neuron,0.01
+Endothelial,myotube,0.01
+Endothelial,lung endothelial cell,0.01
+Endothelial,endothelial cell of hepatic sinusoid,0.01
+Endothelial,olfactory ensheathing cell,0.01
+Endothelial,retinal ganglion cell,0.01
+Endothelial,regular atrial cardiac myocyte,0.01
+Endothelial,VIP GABAergic cortical interneuron,0.0
+Endothelial,glomerular capillary endothelial cell,0.0
+Endothelial,sensory neuron of dorsal root ganglion,0.0
+Endothelial,L4/5 intratelencephalic projecting glutamatergic neuron of the primary motor cortex,0.0
+Endothelial,ciliary muscle cell,0.0
+Endothelial,neuroblast (sensu Vertebrata),0.0
+Endothelial,Mueller cell,0.0
+Endothelial,microvascular endothelial cell,0.0
+Endothelial,endocardial cell,0.0
+Endothelial,thalamic excitatory neuron,0.0
+Endothelial,keratinocyte,0.0
+Endothelial,pituitary gland cell,0.0
+Endothelial,vasa recta ascending limb cell,0.0
+Endothelial,neural progenitor cell,0.0
+Endothelial,lateral mesodermal cell,0.0
+Endothelial,trabecular meshwork cell,0.0
+Endothelial,retinal cone cell,0.0
+Endothelial,epithelial cell,0.0
+Endothelial,mesothelial cell,0.0
+Endothelial,kidney outer medulla peritubular capillary cell,0.0
+Endothelial,myoblast,0.0
+Endothelial,hepatocyte,0.0
+Endothelial,perineuronal satellite cell,0.0
+Endothelial,smooth muscle cell,0.0
+Endothelial,endothelial tip cell,0.0
+Endothelial,leukocyte,0.0
+Endothelial,B cell,0.0
+Endothelial,sst GABAergic cortical interneuron,0.0
+Endothelial,peripheral nervous system neuron,0.0
+Endothelial,chondrocyte,0.0
+Endothelial,mast cell,0.0
+Endothelial,keratocyte,0.0
+Endothelial,Schwann cell precursor,0.0
+Endothelial,enteric neuron,0.0
+Endothelial,auditory epithelial cell,0.0
+Endothelial,L6b glutamatergic cortical neuron,0.0
+Endothelial,choroid plexus epithelial cell,0.0
+Endothelial,astrocyte of the cerebral cortex,0.0
+Endothelial,L6 corticothalamic-projecting glutamatergic cortical neuron,0.0
+Endothelial,retinal pigment epithelial cell,0.0
+Endothelial,cranial motor neuron,0.0
+Endothelial,L6 intratelencephalic projecting glutamatergic neuron,0.0
+Endothelial,central nervous system neuron,0.0
+Endothelial,lamp5 GABAergic cortical interneuron,0.0
+Endothelial,peritubular capillary endothelial cell,0.0
+Endothelial,parasympathetic neuron,0.0
+Endothelial,neural crest cell,0.0
+Endothelial,hypothalamus cell,0.0
+Endothelial,pvalb GABAergic cortical interneuron,0.0
+Endothelial,fibroblast of mammary gland,0.0
+Endothelial,basal cell,0.0
+Endothelial,amacrine cell,0.0
+Endothelial,primitive erythroid progenitor,0.0
+Endothelial,L5/6 near-projecting glutamatergic neuron,0.0
+Endothelial,podocyte,0.0
+Endothelial,endo-epithelial cell,0.0
+Endothelial,spinal cord motor neuron,0.0
+Endothelial,erythroid progenitor cell,0.0
+Endothelial,chandelier pvalb GABAergic cortical interneuron,0.0
+Endothelial,corticothalamic-projecting glutamatergic cortical neuron,0.0
+Endothelial,L5/6 near-projecting glutamatergic neuron of the primary motor cortex,0.0
+Endothelial,afferent neuron,0.0
+Endothelial,muscle precursor cell,0.0
+Endothelial,erythrocyte,0.0
+Endothelial,sympathetic neuron,0.0
+Endothelial,corneal epithelial cell,0.0
+Endothelial,GABAergic amacrine cell,0.0
+Endothelial,mural cell,0.0
+Endothelial,perivascular macrophage,0.0
+Endothelial,sncg GABAergic cortical interneuron,0.0
+Endothelial,retinal progenitor cell,0.0
+Endothelial,megakaryocyte,0.0
+Endothelial,photoreceptor cell,0.0
+Endothelial,splanchnic mesodermal cell,0.0
+Endothelial,neuroplacodal cell,0.0
+Endothelial,L6 intratelencephalic projecting glutamatergic neuron of the primary motor cortex,0.0
+Endothelial,near-projecting glutamatergic cortical neuron,0.0
+Endothelial,vasa recta cell,0.0
+Endothelial,H1 horizontal cell,0.0
+Endothelial,pigmented epithelial cell,0.0
+Endothelial,Purkinje cell,0.0
+Endothelial,diffuse bipolar 2 cell,0.0
+Endothelial,ON parasol ganglion cell,0.0
+Endothelial,brown preadipocyte,0.0
+Endothelial,alveolar macrophage,0.0
+Endothelial,caudal ganglionic eminence derived cortical interneuron,0.0
+Endothelial,lens epithelial cell,0.0
+Endothelial,spiral ganglion neuron,0.0
+Endothelial,ependymal cell,0.0
+Endothelial,enterocyte,0.0
+Endothelial,olfactory epithelial cell,0.0
+Endothelial,renal medullary fibroblast,0.0
+Endothelial,L6b glutamatergic neuron of the primary motor cortex,0.0
+Endothelial,epithelial cell of thymus,0.0
+Endothelial,hematopoietic stem cell,0.0
+Endothelial,pulmonary alveolar type 2 cell,0.0
+Endothelial,flat midget bipolar cell,0.0
+Endothelial,osteoblast,0.0
+Endothelial,pinealocyte,0.0
+Endothelial,L5 extratelencephalic projecting glutamatergic cortical neuron,0.0
+Endothelial,kidney interstitial fibroblast,0.0
+Endothelial,starburst amacrine cell,0.0
+Endothelial,myeloid suppressor cell,0.0
+Endothelial,retinal rod cell,0.0
+Endothelial,"CD8-positive, alpha-beta T cell",0.0
+Endothelial,T cell,0.0
+Endothelial,perivascular cell,0.0
+Endothelial,H2 horizontal cell,0.0
+Endothelial,tracheobronchial smooth muscle cell,0.0
+Endothelial,type I cell of adrenal cortex,0.0
+Endothelial,"CD8-positive, alpha-beta memory T cell",0.0
+Microglia,central nervous system macrophage,51.4
+Microglia,microglial cell,43.54
+Microglia,macrophage,2.58
+Microglia,perivascular macrophage,0.72
+Microglia,oligodendrocyte,0.46
+Microglia,neuron,0.38
+Microglia,myeloid cell,0.25
+Microglia,unknown,0.13
+Microglia,leukocyte,0.11
+Microglia,non-classical monocyte,0.08
+Microglia,cerebral cortex GABAergic interneuron,0.05
+Microglia,oligodendrocyte precursor cell,0.03
+Microglia,classical monocyte,0.03
+Microglia,glutamatergic neuron,0.03
+Microglia,L2/3 intratelencephalic projecting glutamatergic neuron,0.02
+Microglia,astrocyte,0.01
+Microglia,B cell,0.01
+Microglia,kidney resident macrophage,0.01
+Microglia,lung macrophage,0.01
+Microglia,Kupffer cell,0.01
+Microglia,VIP GABAergic cortical interneuron,0.01
+Microglia,monocyte,0.01
+Microglia,melanocyte,0.01
+Microglia,GABAergic neuron,0.01
+Microglia,hematopoietic stem cell,0.01
+Microglia,Cajal-Retzius cell,0.0
+Microglia,fibroblast,0.0
+Microglia,neuroblast (sensu Vertebrata),0.0
+Microglia,thalamic excitatory neuron,0.0
+Microglia,neural cell,0.0
+Microglia,CD1c-positive myeloid dendritic cell,0.0
+Microglia,L2/3-6 intratelencephalic projecting glutamatergic neuron,0.0
+Microglia,myeloid suppressor cell,0.0
+Microglia,Schwann cell,0.0
+Microglia,elicited macrophage,0.0
+Microglia,non-myelinating Schwann cell,0.0
+Microglia,TREM2-positive macrophage,0.0
+Microglia,"CD14-positive, CD16-negative classical monocyte",0.0
+Microglia,pvalb GABAergic cortical interneuron,0.0
+Microglia,conventional dendritic cell,0.0
+Microglia,GABAergic amacrine cell,0.0
+Microglia,neutrophil,0.0
+Microglia,"CD14-low, CD16-positive monocyte",0.0
+Microglia,neural progenitor cell,0.0
+Microglia,glioblast,0.0
+Microglia,sensory neuron of dorsal root ganglion,0.0
+Microglia,caudal ganglionic eminence derived cortical interneuron,0.0
+Microglia,alternatively activated macrophage,0.0
+Microglia,erythroid progenitor cell,0.0
+Microglia,CD8-alpha-negative thymic conventional dendritic cell,0.0
+Microglia,central nervous system neuron,0.0
+Microglia,myelinating Schwann cell,0.0
+Microglia,sst GABAergic cortical interneuron,0.0
+Microglia,committed oligodendrocyte precursor,0.0
+Microglia,adipose macrophage,0.0
+Microglia,mast cell,0.0
+Microglia,trabecular meshwork cell,0.0
+Microglia,L6b glutamatergic cortical neuron,0.0
+Microglia,amacrine cell,0.0
+Microglia,memory B cell,0.0
+Microglia,vascular leptomeningeal cell,0.0
+Microglia,Schwann cell precursor,0.0
+Microglia,L6 corticothalamic-projecting glutamatergic cortical neuron,0.0
+Microglia,osteoclast,0.0
+Microglia,Purkinje cell,0.0
+Microglia,choroid plexus epithelial cell,0.0
+Microglia,retinal rod cell,0.0
+Microglia,peripheral nervous system neuron,0.0
+Microglia,lymphocyte,0.0
+Microglia,primitive erythroid progenitor,0.0
+Microglia,inflammatory macrophage,0.0
+Microglia,glycinergic amacrine cell,0.0
+Microglia,retinal cone cell,0.0
+Microglia,retinal progenitor cell,0.0
+Microglia,corticothalamic-projecting glutamatergic cortical neuron,0.0
+Microglia,myotube,0.0
+Microglia,hippocampal neuron,0.0
+Microglia,L6 intratelencephalic projecting glutamatergic neuron of the primary motor cortex,0.0
+Microglia,L6 intratelencephalic projecting glutamatergic neuron,0.0
+Microglia,endothelial cell of venule,0.0
+Microglia,lamp5 GABAergic cortical interneuron,0.0
+Microglia,Tc1 cell,0.0
+Microglia,cerebral cortex endothelial cell,0.0
+Microglia,spiral ganglion neuron,0.0
+Microglia,near-projecting glutamatergic cortical neuron,0.0
+Microglia,endothelial cell,0.0
+Microglia,alveolar macrophage,0.0
+Microglia,sncg GABAergic cortical interneuron,0.0
+Microglia,fibroblast of mammary gland,0.0
+Microglia,ON parasol ganglion cell,0.0
+Microglia,neural crest cell,0.0
+Microglia,endothelial cell of lymphatic vessel,0.0
+Microglia,radial glial cell,0.0
+Microglia,chandelier pvalb GABAergic cortical interneuron,0.0
+Microglia,perivascular cell,0.0
+Microglia,photoreceptor cell,0.0
+Microglia,ON midget ganglion cell,0.0
+Microglia,endothelial cell of artery,0.0
+Microglia,granulocyte,0.0
+Microglia,keratinocyte,0.0
+Microglia,L6b glutamatergic neuron of the primary motor cortex,0.0
+Microglia,dendritic cell,0.0
+Microglia,retinal ganglion cell,0.0
+Microglia,hepatocyte,0.0
+Microglia,megakaryocyte,0.0
+Microglia,Be cell,0.0
+Microglia,olfactory ensheathing cell,0.0
+Microglia,keratocyte,0.0
+Microglia,non-pigmented ciliary epithelial cell,0.0
+Microglia,astrocyte of the cerebral cortex,0.0
+Microglia,neuroplacodal cell,0.0
+Microglia,L5 extratelencephalic projecting glutamatergic cortical neuron,0.0
+Microglia,retinal astrocyte,0.0
+Neuron,neuron,84.79
+Neuron,L2/3-6 intratelencephalic projecting glutamatergic neuron,2.94
+Neuron,L2/3 intratelencephalic projecting glutamatergic neuron,2.57
+Neuron,oligodendrocyte,2.12
+Neuron,VIP GABAergic cortical interneuron,1.93
+Neuron,sst GABAergic cortical interneuron,1.72
+Neuron,pvalb GABAergic cortical interneuron,0.86
+Neuron,lamp5 GABAergic cortical interneuron,0.63
+Neuron,L6 corticothalamic-projecting glutamatergic cortical neuron,0.42
+Neuron,sncg GABAergic cortical interneuron,0.27
+Neuron,GABAergic neuron,0.18
+Neuron,astrocyte,0.16
+Neuron,microglial cell,0.14
+Neuron,glutamatergic neuron,0.14
+Neuron,L6 intratelencephalic projecting glutamatergic neuron,0.12
+Neuron,corticothalamic-projecting glutamatergic cortical neuron,0.11
+Neuron,L6b glutamatergic neuron of the primary motor cortex,0.1
+Neuron,L5/6 near-projecting glutamatergic neuron,0.08
+Neuron,near-projecting glutamatergic cortical neuron,0.08
+Neuron,cerebral cortex GABAergic interneuron,0.08
+Neuron,L4/5 intratelencephalic projecting glutamatergic neuron of the primary motor cortex,0.07
+Neuron,L6b glutamatergic cortical neuron,0.06
+Neuron,caudal ganglionic eminence derived cortical interneuron,0.06
+Neuron,chandelier pvalb GABAergic cortical interneuron,0.04
+Neuron,oligodendrocyte precursor cell,0.04
+Neuron,sensory neuron of dorsal root ganglion,0.03
+Neuron,fibroblast,0.02
+Neuron,non-pigmented ciliary epithelial cell,0.02
+Neuron,pigmented ciliary epithelial cell,0.02
+Neuron,central nervous system neuron,0.01
+Neuron,retinal ganglion cell,0.01
+Neuron,astrocyte of the cerebral cortex,0.01
+Neuron,OFF midget ganglion cell,0.01
+Neuron,Schwann cell,0.01
+Neuron,L5 extratelencephalic projecting glutamatergic cortical neuron,0.01
+Neuron,glycinergic amacrine cell,0.01
+Neuron,Cajal-Retzius cell,0.01
+Neuron,vascular leptomeningeal cell,0.01
+Neuron,neural cell,0.01
+Neuron,GABAergic amacrine cell,0.01
+Neuron,hippocampal neuron,0.01
+Neuron,thalamic excitatory neuron,0.01
+Neuron,L5/6 near-projecting glutamatergic neuron of the primary motor cortex,0.01
+Neuron,ON midget ganglion cell,0.01
+Neuron,myelinating Schwann cell,0.01
+Neuron,L6 intratelencephalic projecting glutamatergic neuron of the primary motor cortex,0.01
+Neuron,neural progenitor cell,0.0
+Neuron,pyramidal neuron,0.0
+Neuron,L2/3 intratelencephalic projecting glutamatergic neuron of the primary motor cortex,0.0
+Neuron,melanocyte,0.0
+Neuron,endothelial cell,0.0
+Neuron,ependymal cell,0.0
+Neuron,cranial motor neuron,0.0
+Neuron,non-myelinating Schwann cell,0.0
+Neuron,retinal astrocyte,0.0
+Neuron,ON parasol ganglion cell,0.0
+Neuron,glioblast,0.0
+Neuron,erythrocyte,0.0
+Neuron,cerebral cortex endothelial cell,0.0
+Neuron,pituitary gland cell,0.0
+Neuron,cortical interneuron,0.0
+Neuron,retinal cone cell,0.0
+Neuron,hepatocyte,0.0
+Neuron,trabecular meshwork cell,0.0
+Neuron,Bergmann glial cell,0.0
+Neuron,neuroblast (sensu Vertebrata),0.0
+Neuron,cardiac muscle cell,0.0
+Neuron,erythroid progenitor cell,0.0
+Neuron,Purkinje cell,0.0
+Neuron,macrophage,0.0
+Neuron,pericyte,0.0
+Neuron,amacrine cell,0.0
+Neuron,peripheral nervous system neuron,0.0
+Neuron,central nervous system macrophage,0.0
+Neuron,choroid plexus epithelial cell,0.0
+Neuron,hypothalamus cell,0.0
+Neuron,retinal progenitor cell,0.0
+Neuron,ciliary muscle cell,0.0
+Neuron,myotube,0.0
+Neuron,OFF parasol ganglion cell,0.0
+Neuron,myoblast,0.0
+Neuron,mesodermal cell,0.0
+Neuron,B cell,0.0
+Neuron,committed oligodendrocyte precursor,0.0
+Neuron,sympathetic neuron,0.0
+Neuron,invaginating midget bipolar cell,0.0
+Neuron,lateral mesodermal cell,0.0
+Neuron,enteric neuron,0.0
+Neuron,diffuse bipolar 1 cell,0.0
+Neuron,perineuronal satellite cell,0.0
+Neuron,chondrocyte,0.0
+Neuron,Schwann cell precursor,0.0
+Neuron,megakaryocyte,0.0
+Neuron,spiral ganglion neuron,0.0
+Neuron,endothelial cell of venule,0.0
+Neuron,capillary endothelial cell,0.0
+Neuron,primitive erythroid progenitor,0.0
+Neuron,spinal cord motor neuron,0.0
+Neuron,diffuse bipolar 3a cell,0.0
+Neuron,OFFx cell,0.0
+Neuron,blood vessel endothelial cell,0.0
+Neuron,keratinocyte,0.0
+Neuron,perivascular macrophage,0.0
+Neuron,myofibroblast cell,0.0
+Neuron,radial glial cell,0.0
+Neuron,photoreceptor cell,0.0
+Neuron,auditory epithelial cell,0.0
+Neuron,regular atrial cardiac myocyte,0.0
+Neuron,Mueller cell,0.0
+Neuron,myeloid cell,0.0
+Neuron,flat midget bipolar cell,0.0
+Neuron,parasympathetic neuron,0.0
+Neuron,keratocyte,0.0
+Neuron,mural cell,0.0
+Neuron,pinealocyte,0.0
+Neuron,unknown,0.0
+Neuron,H1 horizontal cell,0.0
+Neuron,ON-blue cone bipolar cell,0.0
+Neuron,regular ventricular cardiac myocyte,0.0
+Neuron,lymphocyte,0.0
+Neuron,bistratified retinal ganglion cell,0.0
+Neuron,giant bipolar cell,0.0
+Neuron,diffuse bipolar 6 cell,0.0
+Neuron,vascular associated smooth muscle cell,0.0
+Neuron,smooth muscle cell,0.0
+Neuron,basal-myoepithelial cell of mammary gland,0.0
+Neuron,leukocyte,0.0
+Neuron,olfactory ensheathing cell,0.0
+Neuron,mast cell,0.0
+Neuron,pancreatic acinar cell,0.0
+Neuron,regulatory T cell,0.0
+Neuron,retina horizontal cell,0.0
+Neuron,retinal pigment epithelial cell,0.0
+Neuron,diffuse bipolar 3b cell,0.0
+Neuron,mesothelial cell,0.0
+Neuron,retinal bipolar neuron,0.0
+Neuron,diffuse bipolar 2 cell,0.0
+Neuron,epithelial cell,0.0
+Neuron,muscle precursor cell,0.0
+Neuron,luminal adaptive secretory precursor cell of mammary gland,0.0
+Neuron,endothelial cell of artery,0.0
+Neuron,retinal rod cell,0.0
+Neuron,afferent neuron,0.0
+Neuron,endo-epithelial cell,0.0
+Neuron,brown preadipocyte,0.0
+Neuron,olfactory receptor cell,0.0
+Neuron,efferent neuron,0.0
+Neuron,type I cell of adrenal cortex,0.0
+Neuron,T cell,0.0
+Neuron,enteroendocrine cell,0.0
+Neuron,mammary gland epithelial cell,0.0
+Neuron,hematopoietic stem cell,0.0
+Neuron,epithelial cell of pancreas,0.0
+Neuron,cell,0.0
+Neuron,inhibitory motor neuron,0.0
+Neuron,glycinergic neuron,0.0
+Neuron,fenestrated endothelial cell,0.0
+Neuron,basal cell,0.0
+Neuron,fibroblast of mammary gland,0.0
+Neuron,enteroglial cell,0.0
+Neuron,class switched memory B cell,0.0
+Neuron,adipocyte,0.0
+Neuron,epithelial cell of proximal tubule,0.0
+Neuron,diffuse bipolar 4 cell,0.0
+Neuron,gingival epithelial cell,0.0
+Neuron,gastrointestinal tract (lamina propria) macrophage,0.0
+Neuron,naive B cell,0.0
+Neuron,neuroplacodal cell,0.0
+Neuron,kidney collecting duct principal cell,0.0
+Neuron,colonocyte,0.0
+Neuron,intrahepatic cholangiocyte,0.0
+Neuron,tuft cell of small intestine,0.0
+Neuron,starburst amacrine cell,0.0
+Neuron,vascular leptomeningeal cell (Mmus),0.0
+Neuron,lung endothelial cell,0.0
+Neuron,luminal hormone-sensing cell of mammary gland,0.0
+Neuron,sst chodl GABAergic cortical interneuron,0.0
+Neuron,endothelial cell of lymphatic vessel,0.0
+Neuron,interneuron,0.0
+Neuron,splanchnic mesodermal cell,0.0
+Neuron,pigmented epithelial cell,0.0
+Neuron,olfactory epithelial cell,0.0
+Neuron,diffuse bipolar 5 cell,0.0
+Neuron,perivascular cell,0.0
+Neuron,notochordal cell,0.0
+OPC,oligodendrocyte precursor cell,96.19
+OPC,oligodendrocyte,3.22
+OPC,neuron,0.38
+OPC,astrocyte,0.05
+OPC,committed oligodendrocyte precursor,0.04
+OPC,glutamatergic neuron,0.03
+OPC,microglial cell,0.02
+OPC,glioblast,0.02
+OPC,L2/3 intratelencephalic projecting glutamatergic neuron,0.02
+OPC,cerebral cortex GABAergic interneuron,0.02
+OPC,VIP GABAergic cortical interneuron,0.01
+OPC,GABAergic neuron,0.0
+OPC,Cajal-Retzius cell,0.0
+OPC,pvalb GABAergic cortical interneuron,0.0
+OPC,thalamic excitatory neuron,0.0
+OPC,lamp5 GABAergic cortical interneuron,0.0
+OPC,L5 extratelencephalic projecting glutamatergic cortical neuron,0.0
+OPC,neural progenitor cell,0.0
+OPC,L2/3-6 intratelencephalic projecting glutamatergic neuron,0.0
+OPC,neural cell,0.0
+OPC,sncg GABAergic cortical interneuron,0.0
+OPC,endothelial cell,0.0
+OPC,L6 intratelencephalic projecting glutamatergic neuron,0.0
+OPC,amacrine cell,0.0
+OPC,L5/6 near-projecting glutamatergic neuron,0.0
+OPC,sst GABAergic cortical interneuron,0.0
+OPC,fibroblast,0.0
+OPC,glycinergic amacrine cell,0.0
+OPC,Schwann cell precursor,0.0
+OPC,retinal ganglion cell,0.0
+OPC,regulatory T cell,0.0
+OPC,vascular leptomeningeal cell,0.0
+OPC,astrocyte of the cerebral cortex,0.0
+OPC,cerebral cortex endothelial cell,0.0
+OPC,Bergmann glial cell,0.0
+OPC,non-myelinating Schwann cell,0.0
+OPC,L6b glutamatergic neuron of the primary motor cortex,0.0
+OPC,L6 corticothalamic-projecting glutamatergic cortical neuron,0.0
+OPC,neuroblast (sensu Vertebrata),0.0
+OPC,choroid plexus epithelial cell,0.0
+OPC,ependymal cell,0.0
+OPC,hepatocyte,0.0
+OPC,pericyte,0.0
+Oligodendrocyte,oligodendrocyte,99.84
+Oligodendrocyte,neuron,0.11
+Oligodendrocyte,oligodendrocyte precursor cell,0.01
+Oligodendrocyte,astrocyte,0.01
+Oligodendrocyte,microglial cell,0.01
+Oligodendrocyte,glutamatergic neuron,0.01
+Oligodendrocyte,choroid plexus epithelial cell,0.0
+Oligodendrocyte,L2/3 intratelencephalic projecting glutamatergic neuron,0.0
+Oligodendrocyte,VIP GABAergic cortical interneuron,0.0
+Oligodendrocyte,myelinating Schwann cell,0.0
+Oligodendrocyte,cerebral cortex endothelial cell,0.0
+Oligodendrocyte,non-myelinating Schwann cell,0.0
+Oligodendrocyte,committed oligodendrocyte precursor,0.0
+Oligodendrocyte,retinal ganglion cell,0.0
+Oligodendrocyte,neural cell,0.0
+Oligodendrocyte,cerebral cortex GABAergic interneuron,0.0
+Oligodendrocyte,glioblast,0.0
+Oligodendrocyte,astrocyte of the cerebral cortex,0.0
+Oligodendrocyte,lamp5 GABAergic cortical interneuron,0.0
+Oligodendrocyte,fibroblast,0.0
+Oligodendrocyte,GABAergic neuron,0.0
+Oligodendrocyte,sst GABAergic cortical interneuron,0.0
+Oligodendrocyte,L2/3-6 intratelencephalic projecting glutamatergic neuron,0.0
+Oligodendrocyte,GABAergic amacrine cell,0.0
+Oligodendrocyte,vascular leptomeningeal cell,0.0
+Oligodendrocyte,diffuse bipolar 1 cell,0.0
+Oligodendrocyte,glycinergic amacrine cell,0.0
+Oligodendrocyte,Bergmann glial cell,0.0
+Oligodendrocyte,thalamic excitatory neuron,0.0
+Oligodendrocyte,Cajal-Retzius cell,0.0
+Oligodendrocyte,erythroid progenitor cell,0.0
+Oligodendrocyte,neural progenitor cell,0.0
+Oligodendrocyte,pvalb GABAergic cortical interneuron,0.0
+Oligodendrocyte,macrophage,0.0
+Oligodendrocyte,endothelial cell,0.0
+Oligodendrocyte,Schwann cell,0.0
+Oligodendrocyte,retinal progenitor cell,0.0
+Oligodendrocyte,hypothalamus cell,0.0
+Oligodendrocyte,megakaryocyte,0.0
+Oligodendrocyte,Schwann cell precursor,0.0
+Oligodendrocyte,central nervous system macrophage,0.0
+Oligodendrocyte,vascular associated smooth muscle cell,0.0
+Oligodendrocyte,chondrocyte,0.0
+Oligodendrocyte,olfactory ensheathing cell,0.0
+Oligodendrocyte,L6 intratelencephalic projecting glutamatergic neuron,0.0
+Oligodendrocyte,peripheral nervous system neuron,0.0
+Pericyte,pericyte,71.12
+Pericyte,vascular leptomeningeal cell,17.15
+Pericyte,vascular associated smooth muscle cell,2.38
+Pericyte,cell,1.43
+Pericyte,neuron,1.0
+Pericyte,smooth muscle cell,0.99
+Pericyte,astrocyte,0.67
+Pericyte,endothelial cell,0.52
+Pericyte,oligodendrocyte,0.51
+Pericyte,lateral mesodermal cell,0.5
+Pericyte,Schwann cell,0.46
+Pericyte,ciliary muscle cell,0.39
+Pericyte,fibroblast,0.37
+Pericyte,mural cell,0.31
+Pericyte,myelinating Schwann cell,0.23
+Pericyte,pigmented ciliary epithelial cell,0.2
+Pericyte,glutamatergic neuron,0.18
+Pericyte,cerebral cortex endothelial cell,0.14
+Pericyte,microglial cell,0.12
+Pericyte,endothelial cell of venule,0.1
+Pericyte,retinal astrocyte,0.1
+Pericyte,capillary endothelial cell,0.09
+Pericyte,blood vessel endothelial cell,0.09
+Pericyte,L2/3 intratelencephalic projecting glutamatergic neuron,0.08
+Pericyte,myofibroblast cell,0.06
+Pericyte,myotube,0.04
+Pericyte,lung pericyte,0.04
+Pericyte,neural cell,0.03
+Pericyte,cerebral cortex GABAergic interneuron,0.03
+Pericyte,trabecular meshwork cell,0.03
+Pericyte,cardiac muscle cell,0.03
+Pericyte,melanocyte,0.03
+Pericyte,L2/3-6 intratelencephalic projecting glutamatergic neuron,0.03
+Pericyte,non-myelinating Schwann cell,0.02
+Pericyte,chondrocyte,0.02
+Pericyte,non-pigmented ciliary epithelial cell,0.02
+Pericyte,astrocyte of the cerebral cortex,0.02
+Pericyte,GABAergic neuron,0.02
+Pericyte,tracheobronchial smooth muscle cell,0.02
+Pericyte,retinal ganglion cell,0.02
+Pericyte,brain pericyte,0.02
+Pericyte,VIP GABAergic cortical interneuron,0.02
+Pericyte,regular ventricular cardiac myocyte,0.02
+Pericyte,regular atrial cardiac myocyte,0.02
+Pericyte,Bergmann glial cell,0.01
+Pericyte,endothelial cell of artery,0.01
+Pericyte,macrophage,0.01
+Pericyte,myoblast,0.01
+Pericyte,perineuronal satellite cell,0.01
+Pericyte,lymphocyte,0.01
+Pericyte,sst GABAergic cortical interneuron,0.01
+Pericyte,unknown,0.01
+Pericyte,oligodendrocyte precursor cell,0.01
+Pericyte,olfactory ensheathing cell,0.01
+Pericyte,glycinergic amacrine cell,0.01
+Pericyte,glioblast,0.01
+Pericyte,Cajal-Retzius cell,0.01
+Pericyte,renal interstitial pericyte,0.01
+Pericyte,fenestrated endothelial cell,0.01
+Pericyte,muscle precursor cell,0.01
+Pericyte,radial glial cell,0.01
+Pericyte,mesodermal cell,0.01
+Pericyte,vascular leptomeningeal cell (Mmus),0.01
+Pericyte,pvalb GABAergic cortical interneuron,0.01
+Pericyte,L6 intratelencephalic projecting glutamatergic neuron,0.0
+Pericyte,central nervous system macrophage,0.0
+Pericyte,myeloid cell,0.0
+Pericyte,splanchnic mesodermal cell,0.0
+Pericyte,Schwann cell precursor,0.0
+Pericyte,perivascular cell,0.0
+Pericyte,lamp5 GABAergic cortical interneuron,0.0
+Pericyte,L6b glutamatergic neuron of the primary motor cortex,0.0
+Pericyte,central nervous system neuron,0.0
+Pericyte,sensory neuron of dorsal root ganglion,0.0
+Pericyte,Mueller cell,0.0
+Pericyte,pituitary gland cell,0.0
+Pericyte,ependymal cell,0.0
+Pericyte,peripheral nervous system neuron,0.0
+Pericyte,endothelial cell of lymphatic vessel,0.0
+Pericyte,neural progenitor cell,0.0
+Pericyte,hippocampal neuron,0.0
+Pericyte,GABAergic amacrine cell,0.0
+Pericyte,L6b glutamatergic cortical neuron,0.0
+Pericyte,lung endothelial cell,0.0
+Pericyte,monocyte,0.0
+Pericyte,sncg GABAergic cortical interneuron,0.0
+Pericyte,L6 corticothalamic-projecting glutamatergic cortical neuron,0.0
+Pericyte,juxtaglomerular complex cell,0.0
+Pericyte,corticothalamic-projecting glutamatergic cortical neuron,0.0
+Pericyte,retinal progenitor cell,0.0
+Pericyte,thalamic excitatory neuron,0.0
+Pericyte,type I cell of adrenal cortex,0.0
+Pericyte,ON parasol ganglion cell,0.0
+Pericyte,spinal cord motor neuron,0.0
+Pericyte,chandelier pvalb GABAergic cortical interneuron,0.0
+Pericyte,cranial motor neuron,0.0
+Pericyte,L4/5 intratelencephalic projecting glutamatergic neuron of the primary motor cortex,0.0
+Pericyte,sympathetic neuron,0.0
+Pericyte,choroid plexus epithelial cell,0.0
+Pericyte,near-projecting glutamatergic cortical neuron,0.0
+Pericyte,osteoblast,0.0
+Pericyte,mesangial cell,0.0
+Pericyte,hepatocyte,0.0
+Pericyte,retinal pigment epithelial cell,0.0
+Pericyte,keratocyte,0.0
+Pericyte,enteroglial cell,0.0
+Pericyte,"CD8-positive, alpha-beta T cell",0.0
+Pericyte,amacrine cell,0.0
+Pericyte,microvascular endothelial cell,0.0
+Pericyte,enteric neuron,0.0
+Pericyte,epithelial cell,0.0
+Pericyte,hypothalamus cell,0.0
+Pericyte,brown preadipocyte,0.0
+Pericyte,adipose macrophage,0.0
+Pericyte,pigmented epithelial cell,0.0
+Pericyte,retinal cone cell,0.0
+Pericyte,adventitial fibroblast,0.0
+Pericyte,parasympathetic neuron,0.0
+Pericyte,leukocyte,0.0
+Pericyte,neuroblast (sensu Vertebrata),0.0
+Pericyte,perivascular macrophage,0.0
+Pericyte,T cell,0.0
+Pericyte,vein endothelial cell,0.0
+Pericyte,mast cell,0.0
+Pericyte,neural crest cell,0.0
+Pericyte,L5 extratelencephalic projecting glutamatergic cortical neuron,0.0
+Pericyte,OFF midget ganglion cell,0.0
+Pericyte,hematopoietic stem cell,0.0
+Pericyte,ON midget ganglion cell,0.0
+Pericyte,adipocyte,0.0
+Pericyte,stromal cell,0.0
+Pericyte,progenitor cell,0.0
+Pericyte,glomerular endothelial cell,0.0
+Pericyte,pinealocyte,0.0
+Pericyte,renal medullary fibroblast,0.0
+Pericyte,basal cell,0.0
+Pericyte,endo-epithelial cell,0.0
+Pericyte,H1 horizontal cell,0.0
+Pericyte,auditory epithelial cell,0.0
+Pericyte,natural killer cell,0.0
+Pericyte,keratinocyte,0.0
+Pericyte,"activated CD4-positive, alpha-beta T cell",0.0
+Pericyte,diffuse bipolar 2 cell,0.0
+Pericyte,endocardial cell,0.0
+Pericyte,flat midget bipolar cell,0.0
+Pericyte,lens epithelial cell,0.0
+Pericyte,regulatory T cell,0.0
+Pericyte,L5/6 near-projecting glutamatergic neuron,0.0
+Pericyte,Purkinje cell,0.0

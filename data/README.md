@@ -1,12 +1,12 @@
-## 🧬 Datasets
+# 🧬 SCRetrieval Datasets & Precomputed Embeddings
 
-Currently included datasets:
+## Included Datasets
 
-```
+```text
 ├─ PBMC-Ding
 ├─ Pancreas
 ├─ Cerebellum-dev
-├─ Muscle-aging
+├─ Muscle-Aging
 ├─ Tabula
 ├─ Arterial-Aortia
 ├─ Arterial-RCA
@@ -14,55 +14,67 @@ Currently included datasets:
 ├─ Ionocyte
 └─ COVID
 ```
-Noted that, for cross-species datasets, mouse-to-human gene mapping data are provided. The mapping is extracted, using the API provided by [BioMart](https://www.ensembl.org/info/data/biomart/index.html).
 
-Different settings are applied to different datasets, we provide retrieval scripts based on the settings defined in our benchmark:
+For cross-species datasets (`Tabula`, `Cerebellum-dev`, `Muscle-Aging`), mouse-to-human orthologous gene mappings extracted via [BioMart](https://www.ensembl.org/info/data/biomart/index.html) are provided.
 
-### PBMC-Ding
-PBMC-Ding is a multi-platform human blood dataset with 310,021 cells from adult stage, using multiple protocols (9 in total), designed for multiple splits by platform evaluation where one platform is excluded as query and others as reference.
+| Dataset | Setting | Query Cells | Reference Pool | Exact Random Baseline |
+|---|---|---|---|---|
+| **PBMC-Ding** | Multi-Platform (9 LOPO splits) | 31,021 | Leave-one-platform-out | 0.2027 |
+| **Pancreas** | Multi-Platform (4 LOPO splits) | 6,321 | Leave-one-platform-out | 0.2046 |
+| **Tabula** | Multi-Species (10 tissues × 5 splits) | 107,071 | Cross-species per-tissue | 0.3498 |
+| **Cerebellum-dev** | Multi-Species (Mouse → Human) | 115,190 | 179,173 | 0.1524 |
+| **Muscle-Aging** | Multi-Species (Mouse → Human) | 78,801 | 155,429 | 0.0493 |
+| **Arterial-Aorta** | Multi-Technology (Slide-seq → scRNA) | 6,142 | 57,999 | 0.2414 |
+| **Arterial-RCA** | Multi-Technology (Slide-seq → scRNA) | 12,744 | 13,717 | 0.1860 |
+| **Limb-Embryo** | Multi-Technology (Visium → scRNA) | 14,986 | 77,678 | 0.1101 |
+| **Ionocyte** | Novel Cell Discovery (Lung/Bronchus) | 92,939 | Leave-one-type-out | — |
+| **COVID** | Novel Cell Discovery (Blood) | 38,686 | Healthy vs. COVID | — |
+| **AD-Atlas** | Disease Application (Human Brain) | — | 1,035,180 (Focused) / 1,329,019 (Full) | — |
 
-### Pancreas
-Pancreas is a multi-platform human pancreas dataset with 6,321 adult-stage cells, employing multiple protocols (4 in total), and used in multiple splits by platform settings alongside PBMC-Ding.
+### Dataset Descriptions
 
-### Cerebellum-dev
-Cerebellum-dev is a multi-species (human/mouse) cerebellum dataset with 294,363 cells from development stage, processed via 10x protocol, and evaluated under multi-species retrieval settings.
-
-### Muscle-aging
-Muscle-aging is a multi-species (human/mouse) muscle dataset with 234,230 cells from aging stage, using 10x protocol, and included in multi-species evaluations.
-
-### Tabula
-Tabula is a multi-species (human/mouse) dataset covering multiple organs with 107,071 adult-stage cells and multiple protocols, primarily used for multiple random splits evaluations in cross-species retrieval tasks repeated five times.
-
-### Arterial-Aorta
-Arterial-Aorta is a multi-tech human aorta dataset with 64,141 cells from adult/aging stage, utilizing Slide-seq/scRNA protocols, and assessed in multi-technologies settings.
-
-### Arterial-RCA
-Arterial-RCA is a multi-tech human RCA dataset with 26,461 cells from adult/aging stage, based on Slide-seq/scRNA protocols, and evaluated within multi-technologies contexts.
-
-### Limb-Embryo
-Limb-Embryo is a multi-tech human limb dataset with 82,793 cells from development stage, employing Visium/scRNA protocols, and part of multi-technologies evaluations.
-
-### Ionocyte
-Ionocyte is a novel cell discovery dataset from human lung/bronchus with 92,939 adult-stage cells, processed via 10x protocol.
-
-### COVID
-COVID is a novel cell discovery dataset from human blood with 38,686 adult-stage cells, using 10x protocol.
-
-### AD-Atlas
-AD-Atlas is a disease application dataset focused on human brain with 1,329,019 cells from aging stage, incorporating multiple protocols.
+- **PBMC-Ding**: Multi-platform human blood dataset with 31,021 adult cells across 9 sequencing protocols, evaluated via leave-one-platform-out (LOPO) splits.
+- **Pancreas**: Multi-platform human pancreas dataset with 6,321 adult cells across 4 protocols (`celseq`, `celseq2`, `fluidigmc1`, `smartseq2`), evaluated via LOPO splits.
+- **Cerebellum-dev**: Cross-species (human/mouse) developmental cerebellum dataset with 294,363 cells (179,173 human reference + 115,190 mouse query) profiled by 10x Genomics.
+- **Muscle-Aging**: Cross-species (human/mouse) skeletal muscle aging dataset with 234,230 cells (155,429 human reference + 78,801 mouse query) profiled by 10x Genomics.
+- **Tabula**: Multi-organ cross-species (human/mouse) dataset with 107,071 adult cells across 10 shared tissues, evaluated across 5 random splits per tissue.
+- **Arterial-Aorta**: Multi-technology human aorta dataset with 64,141 cells (57,999 scRNA-seq reference + 6,142 Slide-seq query).
+- **Arterial-RCA**: Multi-technology human right coronary artery dataset with 26,461 cells (13,717 scRNA-seq reference + 12,744 Slide-seq query).
+- **Limb-Embryo**: Multi-technology human developmental hindlimb dataset with 92,664 cells/spots (77,678 scRNA-seq reference cells + 14,986 Visium query spots).
+- **Ionocyte**: Novel cell discovery dataset from human lung/bronchus with 92,939 adult cells (10x Genomics).
+- **COVID**: Novel cell discovery dataset from human blood with 38,686 adult cells (10x Genomics).
+- **AD-Atlas**: Alzheimer's disease human brain reference atlas (1,035,180-cell Focused AD Atlas with 429,588 healthy `NO` cells; 1,329,019-cell full multi-cohort atlas).
 
 ---
-## Steps to download and organize data
 
-1. All included datasets can be downloaded from the Google Drive link [here](https://drive.google.com/drive/folders/1BpVqwQc2uCDatsNCr-QTUDxt2oWbRt43?usp=sharing).
+## Precomputed Embeddings Parity & R2 Traditional-Method Bug-Fix Runs
 
-2. For each dataset, unzip the compressed files to obtain raw h5ad files and model inference embeddings.
+To ensure transparent, exact reproducibility across both Round 1 (R1) unchanged pairs and Round 2 (R2) post-fix traditional-method re-evaluations:
 
-Example (PBMC-Ding)
+1. **Unchanged R1/R2 Pairs (All 7 Foundation Models across all 8 datasets + unaffected Traditional Methods)**:
+   - Re-running [`scripts/reproduce_benchmark.py`](../scripts/reproduce_benchmark.py) directly on the precomputed `.npy` embeddings downloaded from Google Drive reproduces the published manuscript metrics to **exact FAISS IVF-Flat parity** (`median |ΔAcc| = 0.0000`, `max |ΔAcc| ≤ 0.0005` verified across `Pancreas`, `Arterial-RCA`, and `Cerebellum-dev` using FAISS's deterministic default clustering seed `1234`).
+   - Note that `.h5ad` files in cross-species/multi-tech datasets may store log-normalized floats in `.X` and raw counts in `.raw.X`; all patched inference scripts inspect `.X` and automatically fall back to `.raw.X` when raw integer counts are required.
+
+2. **R2 Post-Fix Traditional-Method Runs (16 updated dataset × method pairs)**:
+   - All 16 traditional-method pairs affected by preprocessing bugs during Round 2 (fixing gene-symbol casing mismatches, log-normalized floats passed into negative-binomial VAEs / CellFishing LSH, and unsorted SciPy CSR indices in Julia `SparseMatrixCSC`) are regenerated directly from the `.h5ad` files using the patched scripts in `model_inference/`:
+     - **CellFishing.jl** (5 datasets: `Cerebellum-dev`, `Muscle-Aging`, `Limb-Embryo`, `Arterial-Aorta`, `Arterial-RCA`): run [`model_inference/cellfishing/run_cellfishing.jl`](../model_inference/cellfishing/run_cellfishing.jl) and convert TSVs via [`model_inference/cellfishing/export_retrieval_csv.py`](../model_inference/cellfishing/export_retrieval_csv.py).
+     - **scVI** (5 datasets: `Cerebellum-dev`, `Muscle-Aging`, `Limb-Embryo`, `Arterial-Aorta`, `Arterial-RCA`): run [`model_inference/scvi/train_scvi_paired.py`](../model_inference/scvi/train_scvi_paired.py).
+     - **LDVAE** (5 datasets: `Cerebellum-dev`, `Muscle-Aging`, `Limb-Embryo`, `Arterial-Aorta`, `Arterial-RCA`): run [`model_inference/linearscvi/train_linearscvi_paired.py`](../model_inference/linearscvi/train_linearscvi_paired.py).
+     - **CellBlast** (1 dataset: `Muscle-Aging`): run [`model_inference/cellblast/embeddings_paired.py`](../model_inference/cellblast/embeddings_paired.py).
+   - Once regenerated, place the resulting embeddings or `neighbors_index_100.tsv` into `data/<Dataset>/embeddings/` (or `SCRET_FIXED_TM_DIR`) and evaluate with `scripts/reproduce_benchmark.py` or `r2_benchmarks/run_cpu_fixes_major2_ad.py`.
+
+---
+
+## Steps to Download and Organize Data
+
+1. Download the datasets and precomputed embeddings from Google Drive: [SCRetrieval Data Folder](https://drive.google.com/drive/folders/1BpVqwQc2uCDatsNCr-QTUDxt2oWbRt43?usp=sharing).
+
+2. Unzip each dataset archive into `data/<Dataset>/` and its embeddings archive into `data/<Dataset>/embeddings/`:
+
 ```bash
-unzip PBMC-Ding.zip #raw h5ad files
-cd ./PBMC-Ding
-mkdir ./embeddings
-cd ./embeddings
-unzip PBMC-Ding.zip #model inference embeddings
+# Example: PBMC-Ding
+unzip PBMC-Ding.zip
+cd PBMC-Ding
+mkdir -p embeddings && cd embeddings
+unzip PBMC-Ding_embeddings.zip
 ```

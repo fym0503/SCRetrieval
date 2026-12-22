@@ -31,7 +31,8 @@ adata = sc.read(data_path)
 # print(adata.uns)
 
 # print(adata.var.index)
-adata.var_names = adata.var.feature_name
+if "feature_name" in adata.var.columns:
+    adata.var_names = adata.var["feature_name"].astype(str)
 # query_gene_list = np.array(adata.var_names)
 # print(query_gene_list)
 adata_GS_uniformed = GeneSymbolUniform(input_adata=adata,

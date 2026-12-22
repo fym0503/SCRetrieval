@@ -1,10 +1,12 @@
-for j in "cellplm" "geneformer" "scgpt" "scimilarity" "scmulan" "uce" "scimilarity"; do
+#!/bin/bash
+set -euo pipefail
+for j in "cellplm" "geneformer" "scfoundation" "scgpt" "scimilarity" "scmulan" "uce"; do
     for tissue in "lung" "bronchus"; do
         for query_index in "1_ref_2_query" "2_ref_1_query"; do
             for novel in "novel" "not_novel"; do
             python ../retrieval/main.py --input_adata "../data/Ionocyte/ioncyte_${tissue}.h5ad" \
                 --input_embeddings "../data/Ionocyte/embeddings/ioncyte_${tissue}_${j}.npy" \
-                --method $j \
+                --method "$j" \
                 --retrieved_for_each_cell 100 \
                 --faiss_search L2 \
                 --obs cell_type \
@@ -22,7 +24,7 @@ for j in "cellblast" "scvi" "linearscvi" "pca"; do
             for novel in "novel" "not_novel"; do
             python ../retrieval/main.py --input_adata "../data/Ionocyte/ioncyte_${tissue}.h5ad" \
                 --input_embeddings "../data/Ionocyte/embeddings/${j}/${query_index}/ioncyte_${tissue}_${j}.npy" \
-                --method $j \
+                --method "$j" \
                 --retrieved_for_each_cell 100 \
                 --faiss_search L2 \
                 --obs cell_type \

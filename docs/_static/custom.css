@@ -1,0 +1,22 @@
+/* Clean scientific documentation refinements for Furo */
+.sd-card {
+  border-radius: 10px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sd-card:hover {
+  transform: translateY(-2px);
+}
+
+.wy-table-responsive table td,
+table.docutils td,
+table.docutils th {
+  font-size: 0.9rem;
+  vertical-align: top;
+}
+
+.hero-banner img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}

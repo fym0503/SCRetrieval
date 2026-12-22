@@ -1,0 +1,36 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Documentation build output
+docs/_build/
+
+# Large local benchmark datasets, embeddings, and model checkpoints
+data/*/
+!data/README.md
+*.h5ad
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.faiss
+*.index
+
+# Generated local figure outputs (keep bundled lightweight source_data CSVs)
+results/figures/
+results/ad_public_validation/
+results/visium_spg_ad_ihc/
+!results/source_data/
+!results/source_data/**

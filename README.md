@@ -1,20 +1,34 @@
 ![figure](logo/scretrieval.png)
 
-## Benchmarking Traditional Methods and Foundation Models for Single-cell Transcriptomics Data Search and Retrieval
+# SCRetrieval: Benchmarking Traditional Methods and Foundation Models for Single-cell Transcriptomics Data Search and Retrieval
+
+[![Documentation](https://img.shields.io/badge/docs-Read%20the%20Docs-2980B9?logo=readthedocs&logoColor=white)](docs/index.md)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+Complete documentation — including installation guides, dataset specifications, mathematical definitions of all 21 official metrics, end-to-end parity verification, and a figure-by-figure reproducibility hub — is available in **[`docs/`](docs/index.md)** (configured for Read the Docs via [`.readthedocs.yaml`](.readthedocs.yaml)).
+
+---
+
 ## 📁 Directory Structure
 
-```
+```text
 .
-├── data                    # Data files 
-├── downstream_analysis     # Scripts for downstream tasks analysis
-├── environments            # Reproducible Python or Julia environments  
-├── logo                    
-├── model_inference         # Models and their inference scripts included in the benchmark
-├── quantitative_metrics    # Scripts for evaluating models' retrieval performance
-├── retrieval               # Main scripts for retrieval
-├── scripts                 # Bash scripts for running retrieval experiments and evaluations
-├── LICENSE  
-└── README.md  
+├── data                    # Benchmark datasets, splits, and precomputed embeddings
+├── docs                    # Sphinx + MyST Read the Docs documentation site
+├── downstream_analysis     # Biomarker discovery, novel cell-state detection, ablation
+├── environments            # Lightweight evaluation env + 7 per-model Python/Julia envs
+├── in_house_data           # AD spatial transcriptomics similarity & UMAP plotting
+├── logo                    # Repository banner
+├── model_inference         # Inference scripts for all 12 benchmarked methods
+├── quantitative_metrics    # Official 21-metric evaluation engine (metrics.py & drivers)
+├── r2_benchmarks           # Revision validation & Response Figure R1-R10 / S1-S4 scripts
+├── results/source_data     # Bundled intermediate CSV source data (Main Figs. 2-6 & R2/R5)
+├── retrieval               # Deterministic FAISS IVF-Flat cosine retrieval pipeline
+├── scripts                 # Dataset retrieval drivers, reproduce_benchmark.py & pure-Python figures/
+├── tests                   # Automated metric & pipeline integrity unit test suite
+├── .readthedocs.yaml       # Read the Docs build configuration
+├── LICENSE
+└── README.md
 ```
 
 ---
@@ -28,161 +42,156 @@ git clone https://github.com/fym0503/SCRetrieval.git
 cd SCRetrieval
 ```
 
-### 2. Set Up for Each Method
+### 2. Lightweight Evaluation Environment (Fast Start)
 
-Python and Julia versions, along with required packages for each method, are summarized in the **`environments/`** directory.  
-Use the provided installation scripts to set up corresponding environments.
-
-| Installation Script       | Python/Julia Version | Methods Supported                              |
-|---------------------------|----------------------|------------------------------------------------|
-| `env1_installation.sh`    | Python 3.8           | UCE, SCimilarity                               |
-| `env2_installation.sh`    | Python 3.11          | Geneformer, scFoundation, scVI, PCA, LDVAE     |
-| `env3_installation.sh`    | Python 3.10          | scGPT                                          |
-| `env4_installation.sh`    | Python 3.10          | scMulan                                        |
-| `env5_installation.sh`    | Python 3.9           | CellPLM                                        |
-| `env6_installation.sh`    | Python 3.9           | CellBlast                                      |
-| `env7_installation.sh`    | Julia 1.6.7          | CellFishing.jl                                 |
-
-To install the required environment for a specific setup, run:
+To run retrieval (`retrieval/`), compute all 21 official metrics (`quantitative_metrics/`), run one-command reproduction (`scripts/reproduce_benchmark.py`), export `CellFishing.jl` outputs, or run the self-test suite (`tests/`) using precomputed embeddings, install the single Python 3.11 evaluation environment:
 
 ```bash
-bash environments/env1_installation.sh
+bash environments/env_eval_installation.sh
+conda activate scretrieval-eval
+```
+
+### 3. Per-Method Inference Environments
+
+Each benchmarked algorithm has a dedicated Python or Julia environment in **`environments/`**:
+
+| Installation Script | Python / Julia Version | Methods Supported |
+|---|---|---|
+| `env_eval_installation.sh` | Python 3.11 | Retrieval (`faiss-cpu`), Metrics, `reproduce_benchmark.py`, `tests/` |
+| `env1_installation.sh` | Python 3.8 | UCE, SCimilarity |
+| `env2_installation.sh` | Python 3.11 | Geneformer, scFoundation, scVI, PCA, LDVAE, FAISS evaluation |
+| `env3_installation.sh` | Python 3.10 | scGPT |
+| `env4_installation.sh` | Python 3.10 | scMuLan |
+| `env5_installation.sh` | Python 3.9 | CellPLM |
+| `env6_installation.sh` | Python 3.9.19 | CellBlast |
+| `env7_installation.sh` | Julia 1.6.7 | CellFishing.jl (`HDF5` + `CellFishing`) |
+
+```bash
+bash environments/env2_installation.sh
 ```
 
 ---
 
-## 🚀 Quick Start: 3-Step Pipeline
+## 🚀 Quick Start
 
-Follow this **end-to-end pipeline** to run model inference, perform cell retrieval, and evaluate performance using the **PBMC-Ding** dataset as an example.
+### One-Command End-to-End Reproduction
 
----
+After downloading datasets and precomputed embeddings into `data/` (see [`data/README.md`](data/README.md)), reproduce retrieval and all 21 official metrics (5 accuracy metrics, normalized entropy, $\alpha$-NDCG@50, 14-Gini retrieval fairness, and exact eligible-pool random baselines) in a single deterministic pass:
 
-### **Step 1: Model Inference**  
-Generate cell embeddings from raw single-cell data using pre-trained models.
-
-#### Example: Geneformer
 ```bash
+python scripts/reproduce_benchmark.py \
+  --data_dir ./data \
+  --output_csv ./results_reproduced.csv
+
+# Run a targeted subset (e.g., Pancreas and Arterial-RCA)
+python scripts/reproduce_benchmark.py \
+  --data_dir ./data \
+  --datasets Pancreas Arterial-RCA \
+  --output_csv ./check.csv
+
+# Reproduce all 22 bundled Main Figure 2-6 subpanels and Response Figure R5 from bundled source data
+bash scripts/figures/run_all_bundled_figures.sh
+python r2_benchmarks/figures/figr5_minor4_diversity.py
+```
+
+### Step-by-Step 3-Stage Pipeline
+
+#### Step 1: Model Inference
+Generate cell embeddings from raw `.h5ad` inputs using pre-trained foundation models or traditional methods:
+
+```bash
+# Example: Geneformer
 cd model_inference/geneformer
-# Ensure paths are set: model weights, input .h5ad, output embedding path
 bash run_model.sh
 ```
 
-#### Example: cellfishing.jl (Julia)
-> Requires **Julia 1.6.7** (download the zip installer if needed)
+For **CellFishing.jl** (Julia 1.6.7), pass reference `.h5ad`, query `.h5ad`, and output directory as positional arguments, then export standard SCRetrieval ranked CSVs + `reference_obs.csv`:
+
 ```bash
 cd model_inference/cellfishing
-julia run_cellfishing.jl
+julia run_cellfishing.jl \
+  ../../data/Limb-Embryo/sc_hindlimb.h5ad \
+  ../../data/Limb-Embryo/st_hindlimb.h5ad \
+  ../../data/Limb-Embryo/cellfishing/st_sc
+
+python export_retrieval_csv.py \
+  --neighbors_tsv ../../data/Limb-Embryo/cellfishing/st_sc/neighbors_index_100.tsv \
+  --ref_adata ../../data/Limb-Embryo/sc_hindlimb.h5ad \
+  --qry_adata ../../data/Limb-Embryo/st_hindlimb.h5ad \
+  --obs cell_type,donor_id \
+  --output_dir ../../data/Limb-Embryo/cellfishing/st_sc
 ```
 
-> Output: `.npy` files with cell embeddings saved in specified directories.
-
----
-
-### **Step 2: Cell Retrieval**  
-Query cells using the generated embeddings and reference annotations.
-
-#### Example: PBMC-Ding Retrieval
+#### Step 2: Cell Retrieval
 ```bash
 cd scripts
-# Update embedding and .h5ad paths if needed
 bash PBMC-Ding_retrieval.sh
 ```
 
-> Output: Retrieval results (e.g., Indexes and similarity scores of retrieved single cells) for query cells.
-
----
-
-### **Step 3: Performance Evaluation**  
-Compute retrieval metrics (e.g., Retrieval Accuracy, Retrieval Diversity and Retrieval Fairness).
-
-#### Example: Evaluate PBMC-Ding
+#### Step 3: Performance Evaluation
 ```bash
-cd scripts
-bash run_metric.sh
+bash scripts/run_metric.sh
 ```
 
-> Output: Summary of retrieval performance across cell types and conditions.
+### Self-Test Verification
 
----
+Verify metric mathematics, shell script syntax, AST integrity, and path hygiene with the bundled test suite:
 
-**All datasets & precomputed embeddings** are available in the `data/` directory — follow instructions there to download.
+```bash
+python -m unittest discover -s tests -v
+```
 
 ---
 
 ## 🧬 Datasets
 
-Currently included datasets:
+| Setting | Dataset(s) |
+|---|---|
+| Multi-Platform | `PBMC-Ding` (31,021 cells, 9 platforms), `Pancreas` (6,321 cells, 4 platforms) |
+| Multi-Species | `Tabula` (107,071 cells, 10 organs), `Cerebellum-dev` (294,363 cells), `Muscle-Aging` (234,230 cells) |
+| Multi-Technologies | `Arterial-Aorta` (64,141 cells), `Arterial-RCA` (26,461 cells), `Limb-Embryo` (92,664 cells/spots: 77,678 scRNA + 14,986 Visium) |
+| Novel Cell Discovery | `Ionocyte` (92,939 cells), `COVID` (38,686 cells) |
+| Disease Application | `AD-Atlas` (1,035,180-cell Focused AD Atlas / 1,329,019-cell full brain atlas) |
 
-```
-├─ PBMC-Ding
-├─ Pancreas
-├─ Cerebellum-dev
-├─ Muscle-aging
-├─ Tabula
-├─ Arterial-Aortia
-├─ Arterial-RCA
-├─ Limb-Embryo
-├─ Ionocyte
-└─ COVID
-```
-Here is the list of different datasets' settings:
-
-| **Setting**              | **Dataset(s)**                          |
-|-------------------------------------|-----------------------------------------|
-| Multi-Platform | PBMC-Ding, Pancreas                    |
-| Multi-Species  | Tabula, Cerebellum-dev, Muscle-aging                                 |
-| Multi-Technologies                  | Arterial-Aorta, Arterial-RCA, Limb-Embryo |
-| Novel Cell Discovery           | Ionocyte, COVID                        |
-
-Noted that, for cross-species datasets, mouse-to-human gene mapping data are provided. The mapping is extracted, using the API provided by [BioMart](https://www.ensembl.org/info/data/biomart/index.html).
+For cross-species datasets, mouse-to-human orthologous gene mappings extracted via [BioMart](https://www.ensembl.org/info/data/biomart/index.html) are provided. All datasets and precomputed embeddings are documented in [`data/README.md`](data/README.md).
 
 ---
 
-## 🧠 Algorithms
+## 🧠 Benchmarked Algorithms
 
-> Current included algorithms:
-
-### ✳️ Traditional Methods (TMs)
-
+### Traditional Methods (TMs)
 - [CellFishing.jl](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1639-x)
 - PCA
 - [scVI](https://www.nature.com/articles/s41592-018-0229-2)
 - [CellBlast](https://www.nature.com/articles/s41467-020-17281-7)
 - [LDVAE](https://www.nature.com/articles/s41592-018-0229-2)
 
-### 🧩 Foundation Models (FMs)
-
+### Foundation Models (FMs)
 - [Geneformer](https://www.nature.com/articles/s41586-023-06139-9)
-- [scFoundation](https://www.nature.com/articles/s41592-024-02305-7)  
+- [scFoundation](https://www.nature.com/articles/s41592-024-02305-7)
 - [scGPT](https://www.nature.com/articles/s41592-024-02201-0)
 - [UCE](https://www.biorxiv.org/content/10.1101/2023.11.28.568918v1)
 - [SCimilarity](https://www.nature.com/articles/s41586-024-08411-y)
 - [scMuLan](https://www.biorxiv.org/content/10.1101/2024.01.25.577152v1)
 - [CellPLM](https://www.biorxiv.org/content/10.1101/2023.10.03.560734v1)
 
-
 ---
 
-## 📊 Downstream Evaluation
+## 📊 Downstream Evaluation & Revision Validations
 
-For downstream evaluation details, refer to `downstream_analysis/README.md`.
-
-**Currently included downstream tasks:**
-
-- Biomarkers Discovery
-- Novel Cell State Identification
+- **Biomarker / DEG Discovery**: [`downstream_analysis/deg_detection/README.md`](downstream_analysis/deg_detection/README.md)
+- **Novel Cell State Identification**: [`downstream_analysis/novel_celltype_detection/README.md`](downstream_analysis/novel_celltype_detection/README.md) — supports configurable `--window_fraction` / `--window_size` in [`adaptive_threshold.py`](downstream_analysis/novel_celltype_detection/adaptive_threshold.py) for rare populations down to 0.1%.
+- **Traditional-Method Preprocessing Fixes**: [`model_inference/cellfishing/run_cellfishing.jl`](model_inference/cellfishing/run_cellfishing.jl) (raw integer counts, case-insensitive cross-species alignment, and sorted per-column `SparseMatrixCSC` indices), [`model_inference/scvi/train_scvi_paired.py`](model_inference/scvi/train_scvi_paired.py), [`model_inference/linearscvi/train_linearscvi_paired.py`](model_inference/linearscvi/train_linearscvi_paired.py), and [`model_inference/cellblast/embeddings_paired.py`](model_inference/cellblast/embeddings_paired.py).
+- **Revision Validation Suite ([`r2_benchmarks/`](r2_benchmarks/README.md))**: 5-regime end-to-end annotation benchmark including the 500k multi-organ Tabula Sapiens → 6×2026 zero-leakage atlas, MERFISH 291-gene three-factor decomposition control, and multi-architecture (`SCimilarity`, `CellPLM`, `scGPT`, `Geneformer-12L-30M`) 135-section public AD spatial validation (`GSE220442`, `GSE233208`, and `Visium-SPG AD` with co-registered anti-A$\beta$ / anti-pTau IF).
 
 ---
 
 ## 📜 License
-This project is licensed under the terms of the LICENSE file included in the repository.
 
----
+This project is licensed under the terms of the [LICENSE](LICENSE) file included in the repository.
 
 ## 👩‍💻 Authors & Acknowledgements
 
-For issues or questions, please open an issue on the [GitHub repository](https://github.com/fym0503/SCRetrieval.git).
-
----
+For issues or questions, please open an issue on the [GitHub repository](https://github.com/fym0503/SCRetrieval).
 
 © 2025 SCRetrieval. All rights reserved.

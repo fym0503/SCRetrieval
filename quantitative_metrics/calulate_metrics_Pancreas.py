@@ -2,22 +2,23 @@ from pathlib import Path
 import pandas as pd
 Path('./metric').mkdir(exist_ok=True)
 from metrics import compute_cell_type_matching_metrics,compute_batch_diversity_metrics,compute_balanced_metrics,load_reference_metadata
-models = ["cellfishing","pca","scvi","linearscvi","cellblast","scfoundation","scgpt","scimilarity","uce","geneformer","scmulan","cellplm","nicheformer"]
+models = ["cellfishing","pca","scvi","linearscvi","cellblast","scfoundation","scgpt","scimilarity","uce","geneformer","scmulan","cellplm"]
 all_result_df = dict()
 for model in models:
     method_df = dict()
     for i in range(1,5):
-        # print(i)
         if model == "cellfishing":
-            celltype = pd.read_csv(f'../data/Pancreas/{model}_{i}_method/celltype.csv')    
-            method = pd.read_csv(f'../data/Pancreas/{model}_{i}_method/tech.csv')
-            reference_labels, reference_batches = load_reference_metadata(
-                Path(f'../data/Pancreas/{model}_{i}_method/tech.csv').with_name('reference_obs.csv'), 'celltype', 'tech')
+            cand = Path(f'../data/Pancreas/{model}_{i}_method')
         else:
-            celltype = pd.read_csv(f'../data/Pancreas/{model}_{i}_method_l2_norm/celltype.csv')    
-            method = pd.read_csv(f'../data/Pancreas/{model}_{i}_method_l2_norm/tech.csv')
-            reference_labels, reference_batches = load_reference_metadata(
-                Path(f'../data/Pancreas/{model}_{i}_method_l2_norm/tech.csv').with_name('reference_obs.csv'), 'celltype', 'tech')
+            cand = Path(f'../data/Pancreas/{model}_{i}_method_l2_norm')
+            if not cand.exists():
+                cand = Path(f'../data/Pancreas/{model}_{i}_method')
+        if not (cand / 'celltype.csv').exists():
+            continue
+        celltype = pd.read_csv(cand / 'celltype.csv')    
+        method = pd.read_csv(cand / 'tech.csv')
+        reference_labels, reference_batches = load_reference_metadata(
+            (cand / 'tech.csv').with_name('reference_obs.csv'), 'celltype', 'tech')
 
         query = celltype['Query']
         query_method = method['Query']
@@ -34,7 +35,9 @@ for model in models:
             balanced_metrics = compute_balanced_metrics(list(query), celltype.values[:,0:k],k, reference_labels=reference_labels)
             combined_metrics = {**ct_metrics, **batch_metrics, **balanced_metrics}
             method_df['method_' + str(i) + '_top_' + str(k)] = combined_metrics
+    if not method_df:
+        continue
     method_df_mean = pd.DataFrame(method_df).mean(axis=1)
     all_result_df[model] = method_df_mean
 all_result_df = pd.DataFrame(all_result_df)
-all_result_df.to_csv(f"./metric/result_all_metric_pancreas_l2_norm_top_{k}.csv")
+all_result_df.to_csv(f"./metric/result_all_metric_pancreas_l2_norm_top_50.csv")

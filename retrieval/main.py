@@ -102,10 +102,16 @@ def main():
         # Load query datasets
         query_adatas = [sc.read_h5ad(p) for p in args.input_adata]
         query_embs = [np.load(p) for p in args.input_embeddings]
+        for a, e, p in zip(query_adatas, query_embs, args.input_embeddings):
+            if a.n_obs != e.shape[0]:
+                raise ValueError(f"Query cell count mismatch for {p}: adata={a.n_obs} vs emb={e.shape[0]}")
 
         # Load reference datasets
         ref_adatas = [sc.read_h5ad(p) for p in args.paired_adata]
         ref_embs = [np.load(p) for p in args.pair_embeddings]
+        for a, e, p in zip(ref_adatas, ref_embs, args.pair_embeddings):
+            if a.n_obs != e.shape[0]:
+                raise ValueError(f"Reference cell count mismatch for {p}: adata={a.n_obs} vs emb={e.shape[0]}")
 
         # Normalize
         query_embs = load_and_normalize(query_embs, norm)
@@ -136,6 +142,8 @@ def main():
 
         adata = sc.read_h5ad(args.input_adata[0])
         embeddings = np.load(args.input_embeddings[0]).astype(np.float32)
+        if adata.n_obs != embeddings.shape[0]:
+            raise ValueError(f"Cell count mismatch: adata={adata.n_obs} vs emb={embeddings.shape[0]}")
         n_cells = embeddings.shape[0]
 
         # Load or infer query/target indices

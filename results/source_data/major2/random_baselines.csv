@@ -1,0 +1,9 @@
+Dataset,Setting,N_Query,N_Ref_Pool,Random_Baseline
+PBMC-Ding,Cross-platform (9 splits),31021,Leave-one-platform-out,0.2027
+Pancreas,Cross-platform (4 splits),6321,Leave-one-platform-out,0.2046
+Tabula-Sapiens,Cross-species (10 human-mouse tissues),107071,Cross-species per-tissue,0.3498
+Cerebellum-dev,Cross-species (Mouse->Human),115190,179173,0.1524
+Muscle-Aging,Cross-species (Mouse->Human),78801,155429,0.0493
+Arterial-Aorta,Cross-technology (Slide-seq->scRNA),6142,57999,0.2414
+Arterial-RCA,Cross-technology (Slide-seq->scRNA),12744,13717,0.186
+Limb-Embryo,Cross-technology (Visium->scRNA),14986,77678,0.1101

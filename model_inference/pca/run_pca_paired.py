@@ -1,52 +1,78 @@
-import scanpy as sc
 import os
 import argparse
-import tempfile
-import pickle
 import numpy as np
+import pandas as pd
+import scanpy as sc
 from sklearn.decomposition import PCA
 
+
+def _align_pair_genes(adata, pair_adata):
+    """Align paired datasets on shared var_names or case-insensitive feature_name symbols."""
+    common_var = adata.var_names.intersection(pair_adata.var_names)
+    if "feature_name" in adata.var.columns and "feature_name" in pair_adata.var.columns:
+        keys_a = pd.Index(adata.var["feature_name"].astype(str).str.upper())
+        keys_b = pd.Index(pair_adata.var["feature_name"].astype(str).str.upper())
+        pos_a = pd.Series(np.arange(adata.n_vars), index=keys_a)
+        pos_a = pos_a[~pos_a.index.duplicated(keep="first")]
+        pos_b = pd.Series(np.arange(pair_adata.n_vars), index=keys_b)
+        pos_b = pos_b[~pos_b.index.duplicated(keep="first")]
+        common_keys = pos_a.index.intersection(pos_b.index)
+        if len(common_keys) > len(common_var):
+            adata = adata[:, pos_a.loc[common_keys].to_numpy()].copy()
+            pair_adata = pair_adata[:, pos_b.loc[common_keys].to_numpy()].copy()
+            pair_adata.var_names = adata.var_names.copy()
+            return adata, pair_adata
+    if len(common_var) > 0:
+        return adata[:, common_var].copy(), pair_adata[:, common_var].copy()
+    raise ValueError("No overlapping genes found between input_adata and paired_adata.")
+
+
+def _to_dense_float32(X):
+    if hasattr(X, "toarray"):
+        return X.toarray().astype(np.float32, copy=False)
+    return np.asarray(X, dtype=np.float32)
+
+
 def parse_args():
-    parse = argparse.ArgumentParser(description='Cell Embedding Retrieval from data')  # 2、创建参数对象
-    parse.add_argument('--input_adata', default=None, type=str, help='Input file path')  # 3、往参数对象添加参数
-    parse.add_argument('--output_adata', default=None, type=str, help='Output file directory')
-    parse.add_argument('--output_pair_adata', default=None, type=str, help='Output file directory')
-    parse.add_argument('--paired_adata',default=None)
-    args = parse.parse_args()  # 4、解析参数对象获得解析对象
-    return args
+    parse = argparse.ArgumentParser(description="PCA cell embedding extraction (paired or LOPO single-dataset).")
+    parse.add_argument("--input_adata", required=True, type=str, help="Reference (or single-dataset) .h5ad path")
+    parse.add_argument("--output_adata", required=True, type=str, help="Output .npy path for input_adata")
+    parse.add_argument("--paired_adata", default=None, type=str, help="Optional paired query .h5ad path")
+    parse.add_argument("--output_pair_adata", default=None, type=str, help="Output .npy path for paired_adata")
+    parse.add_argument("--query_index", default=None, type=str, help="Optional .npy query indices for LOPO fit")
+    parse.add_argument("--n_components", default=30, type=int, help="Number of principal components (default: 30)")
+    return parse.parse_args()
 
-args = parse_args()
-# scvi.settings.seed = 0
-# sc.set_figure_params(figsize=(4, 4))
-#experiment_name = "random_12000_2000_cell_embed_svci_heart_second_time"
-#print("Last run with scvi-tools version:", scvi.__version__)
 
-adata_path = args.input_adata
-adata = sc.read(
-    adata_path
-)
-paired_adata = sc.read(args.paired_adata)
-adata = adata.to_df()
-adata.columns = list(adata.columns)
-paired_adata = paired_adata.to_df()
-paired_adata.columns = list(paired_adata.columns)
-adata.columns = list(adata.columns)
-paired_adata.columns = list(paired_adata.columns)
+def main():
+    args = parse_args()
+    adata = sc.read_h5ad(args.input_adata)
+    os.makedirs(os.path.dirname(os.path.abspath(args.output_adata)), exist_ok=True)
 
-# Find overlapping columns
-overlap_columns = adata.columns.intersection(paired_adata.columns)
+    if args.paired_adata is not None:
+        paired_adata = sc.read_h5ad(args.paired_adata)
+        adata, paired_adata = _align_pair_genes(adata, paired_adata)
+        X_ref = _to_dense_float32(adata.X)
+        X_qry = _to_dense_float32(paired_adata.X)
+        pca = PCA(n_components=args.n_components, svd_solver="arpack", random_state=0)
+        pca.fit(X_ref)
+        np.save(args.output_adata, pca.transform(X_ref).astype(np.float32))
+        if args.output_pair_adata is not None:
+            os.makedirs(os.path.dirname(os.path.abspath(args.output_pair_adata)), exist_ok=True)
+            np.save(args.output_pair_adata, pca.transform(X_qry).astype(np.float32))
+    else:
+        X_all = _to_dense_float32(adata.X)
+        if args.query_index is not None:
+            query_idx = np.load(args.query_index)
+            mask = np.ones(adata.n_obs, dtype=bool)
+            mask[query_idx] = False
+            X_train = X_all[mask]
+        else:
+            X_train = X_all
+        pca = PCA(n_components=args.n_components, svd_solver="arpack", random_state=0)
+        pca.fit(X_train)
+        np.save(args.output_adata, pca.transform(X_all).astype(np.float32))
 
-# Keep only overlapping columns in both datasets
-adata = adata[overlap_columns]
-paired_adata = paired_adata[overlap_columns]
 
-# Group by columns and sum (if needed)
-adata = adata.groupby(by=adata.columns, axis=1).sum()
-paired_adata = paired_adata.groupby(by=paired_adata.columns, axis=1).sum()
-
-pca = PCA(n_components=30,svd_solver="arpack")
-pca.fit(adata.values)
-npy_output=pca.transform(adata.values)
-np.save(args.output_adata ,npy_output)
-npy_output=pca.transform(paired_adata.values)
-np.save(args.output_pair_adata ,npy_output)
+if __name__ == "__main__":
+    main()

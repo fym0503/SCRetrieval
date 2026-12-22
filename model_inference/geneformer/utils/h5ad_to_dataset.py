@@ -29,9 +29,9 @@ def data_preparation_geneformer(input_adata):
     
     return "./model/{}/{}.dataset".format(adata_name,adata_name), adata_name,adata
 def extract_emb_geneformer(original_index_list,num_classes,output_dir,dataset_path,dataset_organ,output_adata,adata):
+    # Note: in Geneformer's EmbExtractor, emb_layer=-1 selects the penultimate
+    # transformer hidden layer (hidden_states[-2]), matching Manuscript/Response Table R6.
     embex = EmbExtractor(model_type="Pretrained",
-                     #num_classes=num_classes,
-                     #filter_data={"cell_type":["Cardiomyocyte1","Cardiomyocyte2","Cardiomyocyte3"]},
                      max_ncells=1000000,
                      emb_layer=-1,
                      emb_label=["celltype","index"],
@@ -43,16 +43,6 @@ def extract_emb_geneformer(original_index_list,num_classes,output_dir,dataset_pa
                             dataset_path,
                             "{}".format(output_dir),
                             "{}".format(dataset_organ))
-#     embs = embex.extract_embs("/research/d2/fyp23/khlee0/Geneformer/examples/pretraining_new_model/models/240203_102205_self_prepared_data_corrected_no_freezed_L6_emb256_SL2048_E3_B1_LR0.001_LSlinear_WU10000_Oadamw_DS4/models",
-#     "/research/d2/fyp23/khlee0/kenny-scRetrieval-FM/scRetrieval-FM/model/Ciona_intestinalis_larva_dge_corrected/Ciona_intestinalis_larva_dge_corrected.dataset",
-#  "/research/d2/fyp23/khlee0/Geneformer/examples/pretraining_new_model/models/240203_102205_self_prepared_data_corrected_no_freezed_L6_emb256_SL2048_E3_B1_LR0.001_LSlinear_WU10000_Oadamw_DS4/models",
-# "geneformer_no_freeze")
-    # embs = embs.drop(columns=['index'])
-    # embex.plot_embs(embs, 
-    #            plot_style="umap",
-    #            output_directory="/research/d2/fyp23/khlee0/kenny-scRetrieval-FM/scRetrieval-FM/model/Ciona_intestinalis_larva_dge_corrected",  
-    #           output_prefix="emb_plot_no_freezed",
-    #           max_ncells_to_plot=100000)
     embs = pd.DataFrame(embs)
     print(embs)
     embs['index'] = embs['index'].astype("category")
@@ -61,7 +51,7 @@ def extract_emb_geneformer(original_index_list,num_classes,output_dir,dataset_pa
     embs.index = original_index_list
     embs.columns = [str(i) for i in embs.columns]
     print(embs)
-    #adata.obsm["X_geneformer"] = embs.iloc[:,:-3]
+    # Retained as iloc[:, :-3] for exact backward parity with precomputed 511-dim
+    # benchmark embeddings (emb_label appends 2 label columns at the end).
     npy_output = embs.iloc[:,:-3].to_numpy()
-    #adata.write(output_adata)
     np.save(output_adata,npy_output)

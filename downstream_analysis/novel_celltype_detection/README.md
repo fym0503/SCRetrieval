@@ -75,3 +75,16 @@ Outputs:
 
 #### Visualization
 Run `novelcell_plots.ipynb` notebook.
+
+---
+
+#### Adaptive novel-cell detection threshold (`adaptive_threshold.py`)
+
+Users can adjust the transition-detection window for rare novel cell populations (down to 0.1% of the query dataset) via `--window_fraction` (default `0.05` for backward compatibility) or an explicit `--window_size` cell count:
+
+```bash
+python adaptive_threshold.py \
+  --input_csv path/to/query_scores.csv \
+  --score_col mean_cosine_similarity \
+  --window_fraction 0.001
+```

@@ -39,11 +39,8 @@ ca = CellAnnotation(model_path=annotation_path)
        #'tissue_general_ontology_term_id', 'raw_sum', 'nnz', 'raw_mean_nnz',
        #'raw_variance_nnz', 'n_measured_vars']
 # TODO feature_name or gene_name or feature_types or genome
-tmp = list()
-for i in range(len(adams.var.index)):
-    tmp.append(adams.var.feature_name[adams.var.index[i]])
-adams.var.index = tmp
-# print(ca.gene_order)
+if "feature_name" in adams.var.columns:
+    adams.var.index = adams.var["feature_name"].astype(str).to_numpy()
 adams.var_names_make_unique()
 print(adams.var)
 adams = align_dataset(adams, ca.gene_order,gene_overlap_threshold=1000)

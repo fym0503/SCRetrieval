@@ -7,12 +7,14 @@ for dataset in ['Arterial-RCA','Arterial-Aortia','Limb-Embryo']:
     for cross in ["st_sc"]:
         all_result_df = dict()
         for model in models:
-            # print(model)
+            res_dir = Path(f'../data/{dataset}/{cross}/{model}')
+            if not (res_dir / 'cell_type.csv').exists():
+                continue
             method_df = dict()
-            celltype = pd.read_csv(f'../data/{dataset}/{cross}/{model}/cell_type.csv')    
-            method = pd.read_csv(f'../data/{dataset}/{cross}/{model}/batch.csv')
+            celltype = pd.read_csv(res_dir / 'cell_type.csv')    
+            method = pd.read_csv(res_dir / 'batch.csv')
             reference_labels, reference_batches = load_reference_metadata(
-                Path(f'../data/{dataset}/{cross}/{model}/batch.csv').with_name('reference_obs.csv'), 'cell_type', 'batch')
+                (res_dir / 'batch.csv').with_name('reference_obs.csv'), 'cell_type', 'batch')
             query = celltype['Query']
             query_method = method['Query']
             del celltype['Query']
@@ -33,5 +35,6 @@ for dataset in ['Arterial-RCA','Arterial-Aortia','Limb-Embryo']:
                 method_df['method_top_' + str(k)] = combined_metrics
             method_df_mean = pd.DataFrame(method_df).mean(axis=1)
             all_result_df[model] = method_df_mean
-        all_result_df = pd.DataFrame(all_result_df)
-        all_result_df.to_csv(f"./metric/result_all_metric_{dataset}_{cross}_l2_norm_top_50.csv")
+        if all_result_df:
+            all_result_df = pd.DataFrame(all_result_df)
+            all_result_df.to_csv(f"./metric/result_all_metric_{dataset}_{cross}_l2_norm_top_50.csv")

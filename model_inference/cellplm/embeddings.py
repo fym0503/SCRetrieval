@@ -27,11 +27,9 @@ data = ad.read_h5ad(args.input_adata_path)
 start_cpu_time = time.process_time()
 data.obs_names_make_unique()
 data.obs.columns = list(data.obs.columns)
-tmp = list()
 print("Cell count: ", data.n_obs)
-for i in range(len(data.var.index)):
-    tmp.append(data.var.feature_name[data.var.index[i]])
-data.var.index = tmp
+if "feature_name" in data.var.columns:
+    data.var.index = data.var["feature_name"].astype(str).to_numpy()
 data.var_names_make_unique()
 print(data.var)
 

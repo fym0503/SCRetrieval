@@ -1,39 +1,52 @@
-## 1. Clone the Repository
+# SCRetrieval Environments
 
-Clone the SCRetrieval repository to your local machine using the following command:
+## 1. Clone the Repository
 
 ```bash
 git clone https://github.com/fym0503/SCRetrieval.git
+cd SCRetrieval
 ```
 
-## 2. Environment Setup
+## 2. Lightweight Evaluation Environment (Recommended First Step)
 
-Each method in SCRetrieval requires specific Python or Julia versions and packages. You can set up the required environments by running the provided installation scripts (`[env]_installation.sh`) for each method.
+If you are using the precomputed embeddings from `data/` to run retrieval (`retrieval/`), evaluate all 21 official metrics (`quantitative_metrics/`), run one-command reproduction (`scripts/reproduce_benchmark.py`), export `CellFishing.jl` TSV outputs, or execute the test suite (`tests/`), you **do not** need all 7 model environments. Install the single lightweight Python 3.11 evaluation environment instead:
 
-The table below summarizes the virtual environments, required Python/Julia versions, and corresponding methods:
+```bash
+bash environments/env_eval_installation.sh
+conda activate scretrieval-eval
+```
 
-| Installation Script       | Python/Julia Version | Methods Supported                              |
-|---------------------------|----------------------|------------------------------------------------|
-| `env1_installation.sh`    | Python 3.8           | UCE, SCimilarity                               |
-| `env2_installation.sh`    | Python 3.11          | Geneformer, scFoundation, scVI, PCA, LDVAE     |
-| `env3_installation.sh`    | Python 3.10          | scGPT                                          |
-| `env4_installation.sh`    | Python 3.10          | scMulan                                        |
-| `env5_installation.sh`    | Python 3.9           | CellPLM                                        |
-| `env6_installation.sh`    | Python 3.9           | CellBlast                                      |
-| `env7_installation.sh`    | Julia 1.6.7          | CellFishing.jl                                 |
+Or install directly into an existing Python 3.11 environment:
+
+```bash
+pip install -r environments/requirements_eval.txt
+```
+
+## 3. Per-Method Model Inference Environments
+
+Each foundation model or traditional method in `model_inference/` has its own pinned Python or Julia environment to avoid dependency conflicts across upstream frameworks:
+
+| Installation Script | Python / Julia Version | Requirements File | Methods Supported |
+|---|---|---|---|
+| `env_eval_installation.sh` | Python 3.11 | `requirements_eval.txt` | Retrieval (`faiss-cpu`), Metrics, `reproduce_benchmark.py`, `tests/` |
+| `env1_installation.sh` | Python 3.8 | `env1_requirements.txt` | UCE, SCimilarity |
+| `env2_installation.sh` | Python 3.11 | `env2_requirements.txt` | Geneformer, scFoundation, scVI, PCA, LDVAE, FAISS evaluation |
+| `env3_installation.sh` | Python 3.10 | `env3_requirements.txt` | scGPT |
+| `env4_installation.sh` | Python 3.10 | `env4_requirements.txt` | scMuLan |
+| `env5_installation.sh` | Python 3.9 | `env5_requirements.txt` | CellPLM |
+| `env6_installation.sh` | Python 3.9.19 | `env6_requirements.txt` | CellBlast |
+| `env7_installation.sh` | Julia 1.6.7 | *(installs `HDF5` & `CellFishing` via `Pkg`)* | CellFishing.jl |
 
 ### Setup Instructions
 
-1. Navigate to the cloned repository directory:
-   ```bash
-   cd SCRetrieval/environments
-   ```
+All installation scripts initialize conda via `eval "$(conda shell.bash hook)"` and can be invoked from the repository root or from `environments/`:
 
-2. Run the appropriate installation script for the method you want to use. For example:
-   ```bash
-   bash env1_installation.sh
-   ```
+```bash
+# Example: install the core Python 3.11 inference + FAISS environment
+bash environments/env2_installation.sh
 
-   This will install the required dependencies for the specified method.
+# Example: install Julia 1.6.7 + HDF5 + CellFishing.jl
+bash environments/env7_installation.sh
+```
 
-3. Repeat for other methods as needed, ensuring the correct virtual environment is activated for each.
+> **Note on CUDA wheels:** `env2_installation.sh` and `env3_installation.sh` install PyTorch CUDA 11.8 wheels by default. On CPU-only or newer CUDA hosts, install the matching PyTorch wheel from [pytorch.org](https://pytorch.org/get-started/locally/) before installing the remaining packages.

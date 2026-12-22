@@ -21,6 +21,8 @@ model_dir=Path(args.model_path)
 adata=sc.read_h5ad(args.input_adata)
 
 cell_type_key = "CellType"
+if "feature_name" not in adata.var.columns:
+    adata.var["feature_name"] = adata.var_names.astype(str)
 gene_col = "feature_name"
 batch_key = "Method"
 N_HVG = 3000

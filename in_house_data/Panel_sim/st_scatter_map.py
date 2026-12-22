@@ -1,3 +1,4 @@
+import os
 import matplotlib.pyplot as plt
 import pandas as pd
 import scanpy as sc
@@ -5,8 +6,11 @@ import numpy as np
 import anndata
 from sklearn.metrics.pairwise import cosine_similarity
 
-adata = sc.read("../shared_data/X5704ADHC.h5ad")
-adata_ref = anndata.read("/workspace/fuchenghao/retrieval_neuron/combined_reference.h5ad")
+SHARED_DATA_DIR = os.environ.get("SCRET_SHARED_DATA_DIR", "../shared_data")
+REF_H5AD = os.environ.get("SCRET_AD_REF_H5AD", os.path.join(SHARED_DATA_DIR, "combined_reference.h5ad"))
+
+adata = sc.read(os.path.join(SHARED_DATA_DIR, "X5704ADHC.h5ad"))
+adata_ref = anndata.read(REF_H5AD)
 
 healthy_mask = adata_ref.obs['Disease'] == 'NO'
 healthy_ref_indices = set(np.where(healthy_mask)[0])

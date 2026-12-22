@@ -1,0 +1,14 @@
+True,acinar,activated_stellate,alpha,beta,delta,ductal,endothelial,gamma
+acinar,414,0,203,24,2,67,0,1
+activated_stellate,26,71,22,16,1,44,0,0
+alpha,8,4,1763,490,0,12,0,4
+beta,3,0,794,345,9,12,0,9
+delta,1,0,312,78,3,8,0,3
+ductal,38,0,321,164,13,522,0,7
+endothelial,1,9,17,7,1,25,1,0
+epsilon,0,0,10,4,0,0,0,0
+gamma,1,0,235,121,0,1,0,1
+macrophage,2,1,6,1,0,14,0,0
+mast,0,3,6,2,0,6,0,0
+quiescent_stellate,2,7,2,1,0,7,1,0
+schwann,1,0,5,2,0,4,0,0

@@ -1,0 +1,201 @@
+Query,Result_Value,Percentage
+Astrocyte,astrocyte,59.05
+Astrocyte,glutamatergic neuron,16.44
+Astrocyte,oligodendrocyte,7.93
+Astrocyte,oligodendrocyte precursor cell,5.36
+Astrocyte,GABAergic neuron,3.96
+Astrocyte,Bergmann glial cell,3.15
+Astrocyte,microglial cell,2.03
+Astrocyte,endothelial cell,0.86
+Astrocyte,neuroblast (sensu Vertebrata),0.3
+Astrocyte,ependymal cell,0.25
+Astrocyte,pericyte,0.16
+Astrocyte,dopaminergic neuron,0.14
+Astrocyte,macrophage,0.11
+Astrocyte,glycinergic neuron,0.08
+Astrocyte,olfactory ensheathing cell,0.07
+Astrocyte,vascular leptomeningeal cell,0.05
+Astrocyte,tanycyte,0.03
+Astrocyte,lymphocyte,0.02
+Astrocyte,smooth muscle cell,0.01
+Astrocyte,hypendymal cell,0.01
+Astrocyte,dendritic cell,0.0
+Astrocyte,choroid plexus epithelial cell,0.0
+Astrocyte,cholinergic neuron,0.0
+Astrocyte,monocyte,0.0
+Astrocyte,IgA plasma cell,0.0
+Endothelial,endothelial cell,74.97
+Endothelial,glutamatergic neuron,11.37
+Endothelial,oligodendrocyte,4.08
+Endothelial,GABAergic neuron,3.23
+Endothelial,microglial cell,2.5
+Endothelial,oligodendrocyte precursor cell,1.12
+Endothelial,astrocyte,0.99
+Endothelial,pericyte,0.41
+Endothelial,neuroblast (sensu Vertebrata),0.32
+Endothelial,macrophage,0.31
+Endothelial,Bergmann glial cell,0.25
+Endothelial,olfactory ensheathing cell,0.11
+Endothelial,vascular leptomeningeal cell,0.1
+Endothelial,lymphocyte,0.05
+Endothelial,dopaminergic neuron,0.05
+Endothelial,ependymal cell,0.03
+Endothelial,smooth muscle cell,0.03
+Endothelial,glycinergic neuron,0.03
+Endothelial,dendritic cell,0.02
+Endothelial,monocyte,0.01
+Endothelial,capillary endothelial cell,0.01
+Endothelial,choroid plexus epithelial cell,0.0
+Endothelial,tanycyte,0.0
+Endothelial,unknown,0.0
+Endothelial,histaminergic neuron,0.0
+Endothelial,regular ventricular cardiac myocyte,0.0
+Endothelial,myeloid cell,0.0
+Endothelial,endothelial cell of lymphatic vessel,0.0
+Endothelial,endothelial cell of artery,0.0
+Endothelial,cholinergic neuron,0.0
+Endothelial,hypendymal cell,0.0
+Microglia,microglial cell,64.5
+Microglia,GABAergic neuron,19.29
+Microglia,glutamatergic neuron,4.89
+Microglia,oligodendrocyte,3.68
+Microglia,oligodendrocyte precursor cell,2.54
+Microglia,neuroblast (sensu Vertebrata),1.4
+Microglia,macrophage,1.17
+Microglia,endothelial cell,0.81
+Microglia,astrocyte,0.78
+Microglia,dopaminergic neuron,0.37
+Microglia,Bergmann glial cell,0.18
+Microglia,glycinergic neuron,0.1
+Microglia,vascular leptomeningeal cell,0.07
+Microglia,lymphocyte,0.07
+Microglia,dendritic cell,0.04
+Microglia,pericyte,0.04
+Microglia,ependymal cell,0.02
+Microglia,olfactory ensheathing cell,0.02
+Microglia,smooth muscle cell,0.02
+Microglia,monocyte,0.01
+Microglia,choroid plexus epithelial cell,0.0
+Microglia,cholinergic neuron,0.0
+Microglia,tanycyte,0.0
+Microglia,myeloid cell,0.0
+Microglia,hypendymal cell,0.0
+Microglia,regular ventricular cardiac myocyte,0.0
+Microglia,chondrocyte,0.0
+Microglia,IgA plasma cell,0.0
+Microglia,enterocyte,0.0
+Microglia,unknown,0.0
+Microglia,"CD8-positive, alpha-beta T cell",0.0
+Neuron,glutamatergic neuron,57.28
+Neuron,oligodendrocyte,18.03
+Neuron,GABAergic neuron,12.11
+Neuron,oligodendrocyte precursor cell,5.95
+Neuron,astrocyte,3.21
+Neuron,microglial cell,1.28
+Neuron,dopaminergic neuron,0.61
+Neuron,Bergmann glial cell,0.44
+Neuron,endothelial cell,0.38
+Neuron,neuroblast (sensu Vertebrata),0.31
+Neuron,glycinergic neuron,0.22
+Neuron,macrophage,0.04
+Neuron,pericyte,0.04
+Neuron,ependymal cell,0.03
+Neuron,olfactory ensheathing cell,0.02
+Neuron,lymphocyte,0.02
+Neuron,vascular leptomeningeal cell,0.01
+Neuron,tanycyte,0.0
+Neuron,dendritic cell,0.0
+Neuron,cholinergic neuron,0.0
+Neuron,smooth muscle cell,0.0
+Neuron,hypendymal cell,0.0
+Neuron,histaminergic neuron,0.0
+Neuron,fibroblast,0.0
+Neuron,IgA plasma cell,0.0
+Neuron,monocyte,0.0
+Neuron,choroid plexus epithelial cell,0.0
+Neuron,cerebral cortex GABAergic interneuron,0.0
+Neuron,chondrocyte,0.0
+Neuron,keratinocyte,0.0
+Neuron,IgG plasma cell,0.0
+OPC,oligodendrocyte precursor cell,55.52
+OPC,oligodendrocyte,39.81
+OPC,glutamatergic neuron,1.51
+OPC,astrocyte,1.38
+OPC,GABAergic neuron,0.77
+OPC,microglial cell,0.44
+OPC,neuroblast (sensu Vertebrata),0.24
+OPC,Bergmann glial cell,0.11
+OPC,endothelial cell,0.07
+OPC,dopaminergic neuron,0.03
+OPC,glycinergic neuron,0.03
+OPC,pericyte,0.03
+OPC,macrophage,0.02
+OPC,vascular leptomeningeal cell,0.0
+OPC,lymphocyte,0.0
+OPC,cerebral cortex GABAergic interneuron,0.0
+OPC,olfactory ensheathing cell,0.0
+OPC,committed oligodendrocyte precursor,0.0
+OPC,smooth muscle cell,0.0
+OPC,tanycyte,0.0
+OPC,choroid plexus epithelial cell,0.0
+OPC,monocyte,0.0
+OPC,ependymal cell,0.0
+Oligodendrocyte,oligodendrocyte,66.21
+Oligodendrocyte,oligodendrocyte precursor cell,18.38
+Oligodendrocyte,glutamatergic neuron,5.65
+Oligodendrocyte,astrocyte,4.59
+Oligodendrocyte,GABAergic neuron,2.44
+Oligodendrocyte,microglial cell,1.66
+Oligodendrocyte,Bergmann glial cell,0.55
+Oligodendrocyte,neuroblast (sensu Vertebrata),0.16
+Oligodendrocyte,endothelial cell,0.1
+Oligodendrocyte,dopaminergic neuron,0.07
+Oligodendrocyte,glycinergic neuron,0.05
+Oligodendrocyte,macrophage,0.03
+Oligodendrocyte,ependymal cell,0.03
+Oligodendrocyte,lymphocyte,0.01
+Oligodendrocyte,pericyte,0.01
+Oligodendrocyte,olfactory ensheathing cell,0.01
+Oligodendrocyte,vascular leptomeningeal cell,0.0
+Oligodendrocyte,tanycyte,0.0
+Oligodendrocyte,hypendymal cell,0.0
+Oligodendrocyte,IgA plasma cell,0.0
+Oligodendrocyte,dendritic cell,0.0
+Oligodendrocyte,smooth muscle cell,0.0
+Oligodendrocyte,histaminergic neuron,0.0
+Oligodendrocyte,monocyte,0.0
+Oligodendrocyte,IgG plasma cell,0.0
+Oligodendrocyte,cholinergic neuron,0.0
+Oligodendrocyte,choroid plexus epithelial cell,0.0
+Oligodendrocyte,"CD8-positive, alpha-beta T cell",0.0
+Oligodendrocyte,unknown,0.0
+Oligodendrocyte,myeloid cell,0.0
+Oligodendrocyte,IgM plasma cell,0.0
+Pericyte,endothelial cell,39.04
+Pericyte,pericyte,16.91
+Pericyte,glutamatergic neuron,16.05
+Pericyte,astrocyte,11.73
+Pericyte,GABAergic neuron,2.98
+Pericyte,vascular leptomeningeal cell,2.52
+Pericyte,smooth muscle cell,2.52
+Pericyte,microglial cell,1.95
+Pericyte,oligodendrocyte,1.83
+Pericyte,Bergmann glial cell,1.5
+Pericyte,oligodendrocyte precursor cell,0.96
+Pericyte,macrophage,0.93
+Pericyte,olfactory ensheathing cell,0.28
+Pericyte,lymphocyte,0.24
+Pericyte,neuroblast (sensu Vertebrata),0.16
+Pericyte,ependymal cell,0.12
+Pericyte,dopaminergic neuron,0.06
+Pericyte,tanycyte,0.06
+Pericyte,choroid plexus epithelial cell,0.06
+Pericyte,glycinergic neuron,0.05
+Pericyte,dendritic cell,0.03
+Pericyte,cholinergic neuron,0.01
+Pericyte,monocyte,0.01
+Pericyte,histaminergic neuron,0.0
+Pericyte,osteoblast,0.0
+Pericyte,hypendymal cell,0.0
+Pericyte,fibroblast,0.0
+Pericyte,chondrocyte,0.0

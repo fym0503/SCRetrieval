@@ -39,3 +39,20 @@ To obtain the metrics, Retrieval Accuracy, Retrieval Diversity and Retrieval Fai
 ```bash
 bash run_metric.sh
 ```
+
+## Unified End-to-End Reproduction & Parity Check
+
+To reproduce retrieval and all 21 official metrics (5 accuracy metrics, normalized entropy, $\alpha$-NDCG, 14 Gini fairness indices, and exact eligible-pool random baselines) in a single deterministic pass using `quantitative_metrics/metrics.py`:
+
+```bash
+python reproduce_benchmark.py --data_dir ../data --output_csv ./reproduced_benchmark.csv
+```
+
+For `CellFishing.jl` outputs (`neighbors_index_100.tsv`), export standard ranked CSVs and `reference_obs.csv` via:
+
+```bash
+python ../model_inference/cellfishing/export_retrieval_csv.py \
+  --neighbors_tsv <path/to/neighbors_index_100.tsv> \
+  --ref_adata <ref.h5ad> --qry_adata <qry.h5ad> \
+  --obs cell_type,donor_id --output_dir <out_dir>
+```
