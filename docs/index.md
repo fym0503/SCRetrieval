@@ -29,10 +29,10 @@ Install the lightweight evaluation environment, run all 35 self-tests, and execu
 Choose either the 30-second Fast Track from bundled CSVs or the complete from-scratch pipeline from raw `.h5ad` datasets.
 :::
 
-:::{grid-item-card} 📊 Reproducing Manuscript Figures
+:::{grid-item-card} 📊 Figure Gallery & Per-Subpanel Results
 :link: reproducibility/figures
 :link-type: doc
-Runnable end-to-end scripts and standalone per-subpanel pure-Python plotting commands for Main Figures 2–6.
+Browse every manuscript figure and subpanel with live rendered outputs, source data previews, and standalone pure-Python scripts.
 :::
 
 :::{grid-item-card} 🔬 Extended Validations
@@ -73,11 +73,16 @@ benchmark/metrics
 ```
 
 ```{toctree}
-:maxdepth: 2
+:maxdepth: 3
 :caption: Reproducibility
 
 reproducibility/end_to_end
 reproducibility/figures
+reproducibility/figure2/index
+reproducibility/figure3/index
+reproducibility/figure4/index
+reproducibility/figure5/index
+reproducibility/figure6/index
 reproducibility/r2_validations
 ```
 

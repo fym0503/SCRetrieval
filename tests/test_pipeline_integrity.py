@@ -208,12 +208,45 @@ class PipelineIntegrityTests(unittest.TestCase):
             "benchmark/metrics.md",
             "reproducibility/end_to_end.md",
             "reproducibility/figures.md",
+            "reproducibility/figure2/index.md",
+            "reproducibility/figure2/fig2a.md",
+            "reproducibility/figure2/fig2b.md",
+            "reproducibility/figure3/index.md",
+            "reproducibility/figure3/fig3b.md",
+            "reproducibility/figure3/fig3c.md",
+            "reproducibility/figure3/fig3d.md",
+            "reproducibility/figure3/fig3e.md",
+            "reproducibility/figure4/index.md",
+            "reproducibility/figure4/fig4c.md",
+            "reproducibility/figure4/fig4d.md",
+            "reproducibility/figure5/index.md",
+            "reproducibility/figure5/fig5a.md",
+            "reproducibility/figure5/fig5b.md",
+            "reproducibility/figure5/fig5c.md",
+            "reproducibility/figure5/fig5d.md",
+            "reproducibility/figure5/fig5f.md",
+            "reproducibility/figure5/fig5g.md",
+            "reproducibility/figure5/fig5h.md",
+            "reproducibility/figure5/fig5i.md",
+            "reproducibility/figure5/fig5j.md",
+            "reproducibility/figure5/fig5k.md",
+            "reproducibility/figure6/index.md",
+            "reproducibility/figure6/fig6b.md",
+            "reproducibility/figure6/fig6c.md",
+            "reproducibility/figure6/fig6e.md",
+            "reproducibility/figure6/fig6f.md",
+            "reproducibility/figure6/fig6g.md",
+            "reproducibility/figure6/fig6h.md",
+            "reproducibility/figure6/fig6i.md",
+            "reproducibility/figure6/fig6j.md",
             "reproducibility/r2_validations.md",
             "downstream/tasks.md",
             "cli_reference.md",
         )
         for rel in expected_pages:
             self.assertTrue((docs / rel).is_file(), f"Missing docs page: docs/{rel}")
+        repro_pngs = list((docs / "_static" / "reproduced").rglob("*.png"))
+        self.assertGreaterEqual(len(repro_pngs), 23, f"Expected >=23 reproduced PNGs in docs/_static/reproduced, found {len(repro_pngs)}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Extended Validations (Large-Scale Atlas & Spatial AD)
 
-Beyond the core benchmark in Main Figures 2–6, SCRetrieval provides four self-contained validation workflows under `r2_benchmarks/`. Every script resolves input and output directories through portable environment variables (`SCRET_DATA_DIR`, `SCRET_RESULTS_DIR`, `SCRET_MODELS_DIR`, `SCRET_FIGURES_DIR`) with repository-relative defaults.
+Beyond Main Figures 2–6, SCRetrieval provides five self-contained validation workflows under `r2_benchmarks/`. Every script resolves paths through portable environment variables (`SCRET_DATA_DIR`, `SCRET_RESULTS_DIR`, `SCRET_MODELS_DIR`, `SCRET_FIGURES_DIR`) with repository-relative defaults.
 
 ---
 
@@ -12,6 +12,15 @@ Beyond the core benchmark in Main Figures 2–6, SCRetrieval provides four self-
 python r2_benchmarks/figures/figr5_minor4_diversity.py \
   --input results/source_data/major2/fig2_benchmark_8ds_12methods.csv \
   --out results/figures/extended/diversity_vs_alpha_ndcg_8ds.pdf
+```
+
+```{figure} ../_static/reproduced/extended/diversity_vs_alpha_ndcg_8ds.png
+:alt: Overall and per-dataset retrieval diversity vs standalone alpha-NDCG@50
+:align: center
+:width: 96%
+:figclass: repro-fig
+
+Reproduced output from `r2_benchmarks/figures/figr5_minor4_diversity.py`: overall diversity vs. standalone $\alpha$-NDCG@50 (**a**) and per-dataset decomposition across all 8 benchmark datasets (**b**).
 ```
 
 ---
@@ -35,7 +44,7 @@ python r2_benchmarks/large_atlas_and_gfv1/run_large_atlas_all11.py --mode merge
 python r2_benchmarks/large_atlas_and_gfv1/build_end2end_v3_and_plot_figr1.py
 ```
 
-Key summary numbers are bundled in [`results/source_data/r2_summaries/end2end_master_v3_5regimes.csv`](https://github.com/fym0503/SCRetrieval/blob/main/results/source_data/r2_summaries/end2end_master_v3_5regimes.csv) (`scANVI + scArches` mean-5 Acc `0.796`, `SCimilarity` frozen `0.728` in `210 s` setup vs. `scGPT-human` FT `0.739` in `7,396 s`).
+Key summary metrics are bundled in `results/source_data/r2_summaries/end2end_master_v3_5regimes.csv` (`scANVI + scArches` mean-5 Acc `0.796`, `SCimilarity` frozen `0.728` in `210 s` setup vs. `scGPT-human` FT `0.739` in `7,396 s`).
 
 ---
 
@@ -51,8 +60,6 @@ python r2_benchmarks/large_atlas_and_gfv1/run_merfish_gf_v1.py
 # Step 2. Render spatial lineage maps & 3-factor accuracy decomposition
 python r2_benchmarks/figures/plot_figr4_merfish_decomposition.py
 ```
-
-Re-embedding the reference symmetrically on the shared 291-gene panel recovers `SCimilarity` composite accuracy on `ADHC1` MERFISH from `0.523` to `0.771` (`+0.248`), matching refitted `PCA` (`0.792`), `LDVAE` (`0.781`), `scVI` (`0.778`), and symmetric `scGPT` (`0.787`).
 
 ---
 
@@ -84,7 +91,7 @@ python r2_benchmarks/plot_supp_ad_125_galleries.py
 
 ## 5. Embedding-Space Failure Mode Diagnostics (Pancreas & Arterial-RCA)
 
-Computes cosine UMAP projections and confusion matrices diagnosing why frozen `Geneformer` struggles on cross-platform Pancreas endocrine subtypes and why sparse Slide-seq `Arterial-RCA` collapses toward low-UMI lymphocytes under `PCA`/`LDVAE`:
+Computes cosine UMAP projections and confusion matrices diagnosing frozen `Geneformer` cross-platform splitting on Pancreas and Slide-seq sparsity collapse on Arterial-RCA:
 
 ```bash
 # Step 1. Compute Pancreas & reference-projected Arterial-RCA UMAP caches

@@ -20,3 +20,23 @@ table.docutils th {
   border-radius: 8px;
   margin-bottom: 1rem;
 }
+
+/* Crisp framed output preview for reproduced manuscript plots */
+figure.repro-fig,
+.repro-fig img {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.thumb-card img {
+  background: #ffffff;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  padding: 6px;
+  max-height: 190px;
+  object-fit: contain;
+  width: 100%;
+}
