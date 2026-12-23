@@ -1,81 +1,112 @@
-# End-to-End Benchmark Reproduction & Parity Verification
+# End-to-End Reproduction Guide
 
-SCRetrieval provides a single deterministic entrypoint, [`scripts/reproduce_benchmark.py`](https://github.com/fym0503/SCRetrieval/blob/main/scripts/reproduce_benchmark.py), that links the exact manuscript FAISS IVF-Flat retrieval engine (`retrieval/faiss_retrieval.py`) directly to the official 21-metric engine (`quantitative_metrics/metrics.py`).
+SCRetrieval is organized around **runnable end-to-end scripts** so you can either verify the repository and regenerate manuscript figures in **30 seconds** from bundled source data, or rerun the **entire pipeline from raw `.h5ad` files**.
+
+```{mermaid}
+flowchart LR
+    A["Raw .h5ad Datasets<br/>(data/)"] --> B["Model Inference<br/>(model_inference/)"]
+    B --> C["FAISS IVF-Flat Retrieval<br/>& 21 Official Metrics<br/>(scripts/reproduce_benchmark.py)"]
+    C --> D["Per-Subpanel Plots<br/>(scripts/figures/fig2..fig6/)"]
+    E["Bundled Source CSVs<br/>(results/source_data/)"] -. "Fast Track (~25s)" .-> D
+```
 
 ---
 
-## 1. Step-by-Step Reproduction
+## Choose Your Reproduction Mode
 
-### A. Install & Verify Environment
+::::{tab-set}
+
+:::{tab-item} Fast Track (~30s, No Large Downloads)
+Verify the metric engine and pipeline integrity with the automated test suite, then regenerate all **22 bundled main-figure subpanels** plus the 8-dataset diversity decomposition directly from `results/source_data/`:
 
 ```bash
+# 1. Install and activate the lightweight Python 3.11 evaluation environment
 bash environments/env_eval_installation.sh
 conda activate scretrieval-eval
 
-# Verify all 32 metric & pipeline integrity tests pass
+# 2. Run all 35 automated unit & integrity tests (~1.5s)
 python -m unittest discover -s tests -v
+
+# 3. Reproduce Main Figures 2–6 (22 bundled subpanels) + diversity control (~25s)
+bash scripts/reproduce/reproduce_all.sh --mode fast --out-dir ./results/figures
 ```
+:::
 
-### B. Download Datasets & Precomputed Embeddings
-
-Download the dataset and embedding archives from the [SCRetrieval Google Drive](https://drive.google.com/drive/folders/1BpVqwQc2uCDatsNCr-QTUDxt2oWbRt43?usp=sharing) and unpack them under `data/` following [Datasets & Data Organization](../benchmark/datasets.md).
-
-### C. Run Unified Benchmark Reproduction
+:::{tab-item} Full Pipeline (From Raw Datasets & Embeddings)
+After downloading the benchmark datasets and precomputed embeddings into `data/` (see [Datasets & Data Organization](../benchmark/datasets.md)), run the complete end-to-end retrieval, evaluation, and plotting workflow:
 
 ```bash
-# Full reproduction across all available datasets & methods
-python scripts/reproduce_benchmark.py \
-  --data_dir ./data \
-  --output_csv ./reproduced_benchmark.csv
+# Step 1. Core retrieval benchmark (8 datasets x 12 methods -> FAISS IVF-Flat + 21 metrics -> Fig. 2)
+bash scripts/reproduce/reproduce_fig2.sh \
+  --mode full \
+  --data-dir ./data \
+  --out-dir ./results/figures
 
-# Targeted parity check on Pancreas, Arterial-RCA, and Cerebellum-dev
-python scripts/reproduce_benchmark.py \
-  --data_dir ./data \
-  --datasets Pancreas Arterial-RCA Cerebellum-dev \
-  --output_csv ./parity_check.csv
+# Step 2. Downstream marker gene recovery (Fig. 3) & novel cell state detection (Fig. 4)
+bash scripts/reproduce/reproduce_fig3.sh --mode full --out-dir ./results/figures
+bash scripts/reproduce/reproduce_fig4.sh --mode full --out-dir ./results/figures
+
+# Step 3. Challenges & optimization strategies (Fig. 5) & AD atlas / 100M scalability (Fig. 6)
+bash scripts/reproduce/reproduce_fig5.sh --mode full --data-dir ./data --out-dir ./results/figures
+bash scripts/reproduce/reproduce_fig6.sh --mode full --shared-dir ./in_house_data/shared_data --out-dir ./results/figures
 ```
+:::
 
-### D. Regenerating the 16 Round 2 Post-Fix Traditional-Method Pairs
-
-For all 16 traditional-method pairs affected by preprocessing bugs during Round 2 (Major Comment #2), regenerate the patched embeddings / LSH neighbor files from the raw `.h5ad` datasets:
-
-| Method | Datasets Regenerated (16 Pairs Total) | Patched Script |
-|---|---|---|
-| **CellFishing.jl** (5) | `Cerebellum-dev`, `Muscle-Aging`, `Limb-Embryo`, `Arterial-Aorta`, `Arterial-RCA` | `model_inference/cellfishing/run_cellfishing.jl` + `export_retrieval_csv.py` |
-| **scVI** (5) | `Cerebellum-dev`, `Muscle-Aging`, `Limb-Embryo`, `Arterial-Aorta`, `Arterial-RCA` | `model_inference/scvi/train_scvi_paired.py` |
-| **LDVAE** (5) | `Cerebellum-dev`, `Muscle-Aging`, `Limb-Embryo`, `Arterial-Aorta`, `Arterial-RCA` | `model_inference/linearscvi/train_linearscvi_paired.py` |
-| **CellBlast** (1) | `Muscle-Aging` | `model_inference/cellblast/embeddings_paired.py` |
-
-Then evaluate all 16 post-fix runs with exact official metrics via `scripts/reproduce_benchmark.py` (or `r2_benchmarks/run_cpu_fixes_major2_ad.py`).
+::::
 
 ---
 
-## 2. Verified FAISS IVF-Flat Parity Table
+## Running a Targeted Subset of Datasets or Methods
 
-Independent end-to-end verification on a clean Linux server (`Python 3.11`, `faiss-cpu 1.16.1`, deterministic default FAISS seed `1234`) confirms exact numerical parity on unchanged R1/R2 pairs:
+You do not need to download every dataset to verify the benchmark engine. `scripts/reproduce_benchmark.py` links the exact FAISS IVF-Flat cosine retrieval engine (`retrieval/faiss_retrieval.py`) directly to the official 21-metric evaluator (`quantitative_metrics/metrics.py`) and accepts `--datasets` and `--methods` filters:
 
-| Dataset | Verified Methods | Median $|\Delta\text{Acc}|$ | Max $|\Delta\text{Acc}|$ | Status |
-|---|---|---:|---:|---|
-| **Pancreas** (4 LOPO splits) | 11 methods (7 FMs + 4 TMs) | `0.0000` | `0.0001` | Exact parity |
-| **Arterial-RCA** (Slide-seq → scRNA) | 11 methods (7 FMs + 4 TMs) | `0.0000` | `0.0001` | Exact parity |
-| **Cerebellum-dev** (Mouse → Human) | 3 verified unchanged pairs | `0.0000` | `0.0005` | Exact parity |
+```bash
+# Example: reproduce Pancreas and Arterial-RCA for four selected methods
+python scripts/reproduce_benchmark.py \
+  --data_dir ./data \
+  --datasets Pancreas Arterial-RCA \
+  --methods scimilarity scfoundation scgpt pca \
+  --output_csv ./results/subset_benchmark.csv
+```
 
-### Edge-Case Audit Notes
+To regenerate embeddings from raw `.h5ad` expression matrices for traditional baselines before running retrieval:
 
-- **`Limb-Embryo` × `scVI` / `LDVAE` (raw counts)**: Because `sc_hindlimb.h5ad` stored log-normalized floats in `.X` and raw integer counts in `.raw.X`, both pairs were affected by the count-scaling bug and are included among the 16 updated post-fix runs (`scVI: 0.4988 → 0.5198`, `LDVAE: 0.4095 → 0.3466`).
-- **`Arterial-RCA` × `CellBlast` (raw counts)**: Retraining on raw counts still yields `AvgAcc@50 = 0.1791` vs. `Random Baseline = 0.1860` (`88.6%` lymphocyte majority-vote collapse), confirming a genuine Slide-seq sparsity limitation rather than a preprocessing bug; R1 values are retained unchanged.
+```bash
+# Raw-count paired scVI / LDVAE / CellBlast (Python 3.11 / env2 or env6)
+python model_inference/scvi/train_scvi_paired.py \
+  --ref_adata data/Arterial-Aortia/aorta_sc.h5ad \
+  --qry_adata data/Arterial-Aortia/aorta_st.h5ad \
+  --out_dir data/Arterial-Aortia/embeddings
+
+python model_inference/linearscvi/train_linearscvi_paired.py \
+  --ref_adata data/Arterial-Aortia/aorta_sc.h5ad \
+  --qry_adata data/Arterial-Aortia/aorta_st.h5ad \
+  --out_dir data/Arterial-Aortia/embeddings
+
+# CellFishing.jl (Julia 1.6.7 / env7) + export to standard ranked CSVs
+julia model_inference/cellfishing/run_cellfishing.jl \
+  data/Limb-Embryo/sc_hindlimb.h5ad \
+  data/Limb-Embryo/st_hindlimb.h5ad \
+  data/Limb-Embryo/cellfishing/st_sc
+
+python model_inference/cellfishing/export_retrieval_csv.py \
+  --neighbors_tsv data/Limb-Embryo/cellfishing/st_sc/neighbors_index_100.tsv \
+  --ref_adata data/Limb-Embryo/sc_hindlimb.h5ad \
+  --qry_adata data/Limb-Embryo/st_hindlimb.h5ad \
+  --obs cell_type,donor_id \
+  --output_dir data/Limb-Embryo/cellfishing/st_sc
+```
 
 ---
 
-## 3. Automated Test Suite (`tests/`)
+## Numerical Parity & Automated Checks
 
-Run the complete test suite at any time:
+Independent runs on Linux (`Python 3.11`, `faiss-cpu 1.16.1`, deterministic FAISS seed `1234`) confirm exact numerical parity across cross-platform (`Pancreas`), cross-technology (`Arterial-RCA`), and cross-species (`Cerebellum-dev`) benchmarks (`median |ΔAcc| = 0.0000`, `max |ΔAcc| ≤ 0.0005`).
+
+Whenever you modify code or data paths, run the automated test suite (`tests/test_retrieval_metrics.py` + `tests/test_pipeline_integrity.py`):
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-| Test Module | Tests | What It Verifies |
-|---|---:|---|
-| `tests/test_retrieval_metrics.py` | 26 | Exact hand-calculated nDCG@K, Normalized Entropy@K, exhaustive small-pool $\alpha$-IDCG optimality, non-consumption of novelty by wrong cells, `NaN` exclusion when $R_i=0$, strict `alpha`/`k`/reference validation, driver kwargs, and `reference_obs.csv` export |
-| `tests/test_pipeline_integrity.py` | 6 | `bash -n` syntax + `set -euo pipefail` + Unix LF across all `scripts/*.sh` & `environments/*.sh`, no duplicate `scimilarity` or wrong `scMulan` casing, `ast.parse` across all `model_inference/` and `r2_benchmarks/` scripts, zero hardcoded personal paths across the codebase, and synthetic end-to-end exact check of `reproduce_benchmark.py` |
+The **35 automated tests** verify exact hand-calculated nDCG@K, Normalized Entropy@K, exhaustive $\alpha$-IDCG optimality, `reference_obs.csv` pool export, bash syntax across all runner scripts, AST parsing across all Python modules, presence of all per-subpanel plotting scripts and source CSVs, and zero hardcoded machine paths.

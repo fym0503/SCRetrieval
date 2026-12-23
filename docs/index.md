@@ -6,9 +6,9 @@
 :width: 92%
 ```
 
-**SCRetrieval** is a systematic, reproducible benchmarking framework evaluating **Traditional Methods (TMs)** and **Foundation Models (FMs)** for single-cell and spatial transcriptomics data search and retrieval.
+**SCRetrieval** is a reproducible benchmarking framework evaluating **Traditional Methods (TMs)** and **Foundation Models (FMs)** for single-cell and spatial transcriptomics search and retrieval.
 
-Across **12 algorithms** (7 foundation models and 5 traditional methods), **8 core cross-platform, cross-species, and cross-technology retrieval datasets**, a **1,035,180-cell Focused Alzheimer's Disease (AD) Atlas** validated across **135 public spatial transcriptomics sections** (including physical anti-A$\beta$ and anti-pTau immunofluorescence), a **500,000-cell multi-organ zero-leakage annotation benchmark** (6 unseen 2026 cohorts), and **21 official retrieval metrics** covering accuracy, batch diversity, and fairness, SCRetrieval establishes a unified reference standard for cell search.
+Across **12 algorithms** (7 foundation models and 5 traditional methods), **8 core cross-platform, cross-species, and cross-technology retrieval datasets**, a **1,035,180-cell Focused Alzheimer's Disease (AD) Atlas** validated across **135 public spatial transcriptomics sections** (including physical anti-A$\beta$ and anti-pTau immunofluorescence), a **500,000-cell multi-organ zero-leakage annotation benchmark**, and **21 official retrieval metrics** covering accuracy, batch diversity, and fairness, SCRetrieval provides an end-to-end reference standard for cell search.
 
 ---
 
@@ -20,25 +20,25 @@ Across **12 algorithms** (7 foundation models and 5 traditional methods), **8 co
 :::{grid-item-card} 🚀 Quickstart & 3-Step Pipeline
 :link: getting_started/quickstart
 :link-type: doc
-Run one-command reproduction via `reproduce_benchmark.py`, execute step-by-step retrieval and evaluation, and verify the repo with the `unittest` suite.
+Install the lightweight evaluation environment, run all 35 self-tests, and execute end-to-end retrieval and evaluation.
 :::
 
-:::{grid-item-card} 📊 Benchmark Reproduction & Parity
+:::{grid-item-card} ⚙️ End-to-End Reproduction Guide
 :link: reproducibility/end_to_end
 :link-type: doc
-Reproduce published results with exact FAISS IVF-Flat parity (`median |ΔAcc| = 0.0000`, `max |ΔAcc| ≤ 0.0005`) and inspect precomputed vs. post-fix runs.
+Choose either the 30-second Fast Track from bundled CSVs or the complete from-scratch pipeline from raw `.h5ad` datasets.
 :::
 
-:::{grid-item-card} 🖼️ Figure-by-Figure Reproducibility Hub
+:::{grid-item-card} 📊 Reproducing Manuscript Figures
 :link: reproducibility/figures
 :link-type: doc
-Master mapping from Main Figures 1–6, Supplementary Figures, and Revision Figures R1–R8 & S1–S4 to their exact data inputs, scripts, and environment variables.
+Runnable end-to-end scripts and standalone per-subpanel pure-Python plotting commands for Main Figures 2–6.
 :::
 
-:::{grid-item-card} 🔬 Revision Validations (`r2_benchmarks/`)
+:::{grid-item-card} 🔬 Extended Validations
 :link: reproducibility/r2_validations
 :link-type: doc
-5-regime end-to-end annotation (including 500k Tabula Sapiens → 6×2026), Major #2 TM fixes, MERFISH 291-gene decomposition, and 135-section public AD validation.
+Executable workflows for the 500k multi-organ annotation benchmark, MERFISH 291-gene control, and 135-section AD spatial validation.
 :::
 
 ::::

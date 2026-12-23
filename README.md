@@ -2,10 +2,10 @@
 
 # SCRetrieval: Benchmarking Traditional Methods and Foundation Models for Single-cell Transcriptomics Data Search and Retrieval
 
-[![Documentation](https://img.shields.io/badge/docs-Read%20the%20Docs-2980B9?logo=readthedocs&logoColor=white)](docs/index.md)
+[![Documentation Status](https://readthedocs.org/projects/scretrieval/badge/?version=latest)](https://scretrieval.readthedocs.io/en/latest/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Complete documentation — including installation guides, dataset specifications, mathematical definitions of all 21 official metrics, end-to-end parity verification, and a figure-by-figure reproducibility hub — is available in **[`docs/`](docs/index.md)** (configured for Read the Docs via [`.readthedocs.yaml`](.readthedocs.yaml)).
+Complete documentation — including installation guides, dataset specifications, mathematical definitions of all 21 official metrics, and runnable end-to-end figure reproduction scripts — is hosted live on **[Read the Docs](https://scretrieval.readthedocs.io/en/latest/)** (source in [`docs/`](docs/index.md)).
 
 ---
 
@@ -89,9 +89,8 @@ python scripts/reproduce_benchmark.py \
   --datasets Pancreas Arterial-RCA \
   --output_csv ./check.csv
 
-# Reproduce all 22 bundled Main Figure 2-6 subpanels and Response Figure R5 from bundled source data
-bash scripts/figures/run_all_bundled_figures.sh
-python r2_benchmarks/figures/figr5_minor4_diversity.py
+# Reproduce all 22 bundled Main Figure 2-6 subpanels + diversity control end-to-end (~25s)
+bash scripts/reproduce/reproduce_all.sh --mode fast
 ```
 
 ### Step-by-Step 3-Stage Pipeline

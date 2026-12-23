@@ -41,7 +41,7 @@ class PipelineIntegrityTests(unittest.TestCase):
                         self.assertLessEqual(tokens.count("scimilarity"), 1, f"Duplicate scimilarity in {sh.name}: {line}")
 
     def test_all_scripts_and_environments_bash_syntax_and_lf(self):
-        for sub in ("scripts", "scripts/figures", "environments"):
+        for sub in ("scripts", "scripts/figures", "scripts/reproduce", "environments"):
             for sh in sorted((ROOT / sub).glob("*.sh")):
                 raw = sh.read_bytes()
                 self.assertNotIn(b"\r", raw, f"CRLF line ending found in {sh.relative_to(ROOT)}")
