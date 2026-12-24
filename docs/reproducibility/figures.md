@@ -2,7 +2,7 @@
 
 Every quantitative figure in SCRetrieval is organized into a **figure-level page** and **individual per-subpanel pages** in the left navigation tree. Each subpanel page shows the **actual figure rendered by our standalone pure-Python script**, the **one-line command to reproduce it**, a **live preview of its bundled source CSV**, and the **full Python plotting script**.
 
-To reproduce all **22 bundled main-figure subpanels** plus the 8-dataset diversity control in a single command (~25 seconds, zero external downloads):
+To reproduce all **23 bundled main-figure subpanels**, the **22 R2-updated & new Supplementary Figures**, and the 8-dataset diversity control in a single command (~40 seconds, zero external downloads):
 
 ```bash
 bash scripts/reproduce/reproduce_all.sh --mode fast --out-dir ./results/figures
@@ -68,6 +68,17 @@ Abundance bias (**5a–5b**), protocol variance (**5c**), sci-Plex3 (**5d**), Co
 :alt: Figure 6h preview
 ```
 Focused AD accuracy (**6b**), 100M Neuron retrieval (**6c**), scaling curves (**6e–6f**), spatial maps (**6g, 6j**), volcano (**6h**), and pathways (**6i**).
+:::
+
+:::{grid-item-card} Supplementary Figures (S1–S58)
+:link: supplementary/index
+:link-type: doc
+:class-body: thumb-card
+
+```{image} ../_static/reproduced/supp/supp_s2_all_metrics.png
+:alt: Supplementary Figures preview
+```
+All R2-updated Supplementary Figures (**S1–S6, S11–S14, S20–S21, S30–S33, S39–S40**), new R2 validations, and the full S1–S58 audit manifest.
 :::
 
 :::{grid-item-card} Extended Validations

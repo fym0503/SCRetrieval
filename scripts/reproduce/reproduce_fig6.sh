@@ -25,13 +25,33 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if [[ "${MODE}" != "fast" && "${MODE}" != "full" ]]; then
+SRC_DIR="${REPO_ROOT}/results/source_data/fig6"
+if [[ "${MODE}" == "full" ]]; then
+  if [[ -f "${SHARED_DIR}/combined_reference.h5ad" && -d "${SHARED_DIR}/sc_reference" ]]; then
+    echo "[Fig. 6 | Full] Step 1/2: Computing R1-corrected in-house AD scRNA & ST metrics (Fig. 6b, S39, S40)..."
+    SRC_DIR="${OUT_DIR}/source_data_recomputed/fig6"
+    SUPP_SRC_DIR="${OUT_DIR}/source_data_recomputed/supp"
+    mkdir -p "${SRC_DIR}" "${SUPP_SRC_DIR}"
+    "${PY}" "${REPO_ROOT}/scripts/aggregation/aggregate_fig6b_inhouse.py" \
+      --ref-h5ad "${SHARED_DIR}/combined_reference.h5ad" \
+      --sc-retrieval-dir "${SHARED_DIR}/sc_reference" \
+      --st-retrieval-dirs "${SHARED_DIR}/X4870NOHC" "${SHARED_DIR}/st_reference" "${SHARED_DIR}/X5789ADHC" \
+      --fig6-out-dir "${SRC_DIR}" \
+      --supp-out-dir "${SUPP_SRC_DIR}"
+    for f in "${REPO_ROOT}/results/source_data/fig6"/*.csv; do
+      base="$(basename "$f")"
+      [[ -f "${SRC_DIR}/${base}" ]] || cp "$f" "${SRC_DIR}/${base}"
+    done
+  fi
+elif [[ "${MODE}" != "fast" ]]; then
   echo "Invalid --mode '${MODE}'. Expected 'fast' or 'full'." >&2
   exit 1
 fi
 
 echo "[Fig. 6 | ${MODE}] Rendering Fig. 6b (AD accuracy), 6c (100M Neuron), 6e-6f (scalability), 6h (volcano), 6i (pathways)..."
 "${PY}" "${REPO_ROOT}/scripts/figures/fig6/fig6b_inhouse_accuracy.py" \
+  --sc-csv "${SRC_DIR}/fig6b_inhouse_sc_acc.csv" \
+  --st-csv "${SRC_DIR}/fig6b_inhouse_st_acc.csv" \
   --out "${OUT_DIR}/fig6/fig6b_inhouse_accuracy.pdf"
 "${PY}" "${REPO_ROOT}/scripts/figures/fig6/fig6c_100m_neuron_dist.py" \
   --out "${OUT_DIR}/fig6/fig6c_100m_neuron_dist.pdf"

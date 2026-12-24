@@ -6,8 +6,9 @@ SCRetrieval is organized around **runnable end-to-end scripts** so you can eithe
 flowchart LR
     A["Raw .h5ad Datasets<br/>(data/)"] --> B["Model Inference<br/>(model_inference/)"]
     B --> C["FAISS IVF-Flat Retrieval<br/>& 21 Official Metrics<br/>(scripts/reproduce_benchmark.py)"]
-    C --> D["Per-Subpanel Plots<br/>(scripts/figures/fig2..fig6/)"]
-    E["Bundled Source CSVs<br/>(results/source_data/)"] -. "Fast Track (~25s)" .-> D
+    C --> C2["Upstream Aggregation<br/>(scripts/aggregation/)"]
+    C2 --> D["Main & Supp Plots<br/>(scripts/figures/fig2..fig6, supp/)"]
+    E["Bundled Source CSVs<br/>(results/source_data/)"] -. "Fast Track (~35s)" .-> D
 ```
 
 ---
@@ -16,18 +17,18 @@ flowchart LR
 
 ::::{tab-set}
 
-:::{tab-item} Fast Track (~30s, No Large Downloads)
-Verify the metric engine and pipeline integrity with the automated test suite, then regenerate all **22 bundled main-figure subpanels** plus the 8-dataset diversity decomposition directly from `results/source_data/`:
+:::{tab-item} Fast Track (~40s, No Large Downloads)
+Verify the metric engine and pipeline integrity with the automated test suite, then regenerate all **23 bundled main-figure subpanels** and **22 R2-updated & new Supplementary Figures** directly from `results/source_data/`:
 
 ```bash
 # 1. Install and activate the lightweight Python 3.11 evaluation environment
 bash environments/env_eval_installation.sh
 conda activate scretrieval-eval
 
-# 2. Run all 35 automated unit & integrity tests (~1.5s)
+# 2. Run all automated unit & integrity tests (~1.5s)
 python -m unittest discover -s tests -v
 
-# 3. Reproduce Main Figures 2–6 (22 bundled subpanels) + diversity control (~25s)
+# 3. Reproduce Main Figures 2–6 (23 bundled subpanels) + all 22 Supplementary Figures (~40s)
 bash scripts/reproduce/reproduce_all.sh --mode fast --out-dir ./results/figures
 ```
 :::
@@ -49,6 +50,9 @@ bash scripts/reproduce/reproduce_fig4.sh --mode full --out-dir ./results/figures
 # Step 3. Challenges & optimization strategies (Fig. 5) & AD atlas / 100M scalability (Fig. 6)
 bash scripts/reproduce/reproduce_fig5.sh --mode full --data-dir ./data --out-dir ./results/figures
 bash scripts/reproduce/reproduce_fig6.sh --mode full --shared-dir ./in_house_data/shared_data --out-dir ./results/figures
+
+# Step 4. All R2-updated & new Supplementary Figures (S1–S6, S11–S14, S20–S21, S30–S33, S39–S40, R2 Figs)
+bash scripts/reproduce/reproduce_supp.sh --out-dir ./results/figures
 ```
 :::
 

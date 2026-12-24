@@ -40,6 +40,7 @@ bash "${REPO_ROOT}/scripts/reproduce/reproduce_fig3.sh" --mode "${MODE}" --out-d
 bash "${REPO_ROOT}/scripts/reproduce/reproduce_fig4.sh" --mode "${MODE}" --out-dir "${OUT_DIR}"
 bash "${REPO_ROOT}/scripts/reproduce/reproduce_fig5.sh" --mode "${MODE}" --data-dir "${DATA_DIR}" --out-dir "${OUT_DIR}"
 bash "${REPO_ROOT}/scripts/reproduce/reproduce_fig6.sh" --mode "${MODE}" --out-dir "${OUT_DIR}"
+bash "${REPO_ROOT}/scripts/reproduce/reproduce_supp.sh" --mode "${MODE}" --out-dir "${OUT_DIR}"
 
 echo "[Extended] Rendering 8-dataset Diversity vs. alpha-NDCG@50 decomposition..."
 "${PY}" "${REPO_ROOT}/r2_benchmarks/figures/figr5_minor4_diversity.py" \

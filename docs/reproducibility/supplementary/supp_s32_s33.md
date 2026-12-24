@@ -1,0 +1,52 @@
+# Supplementary Figures S32–S33: PBMC-Ding Protocol Benchmarks (R1-Synced)
+
+FM vs. TM Cohen's d effect sizes across all 5 R1-corrected accuracy metrics (S32) and full 12 methods × 9 sequencing protocols heatmaps (S33) on PBMC-Ding.
+
+## Reproduced Output
+
+```{figure} ../../_static/reproduced/supp/supp_s32_protocol_effect_sizes.png
+:alt: Supplementary Figure 32: Sequencing-Protocol FM vs. TM Effect Sizes (R1-Synced)
+:align: center
+:width: 96%
+:figclass: repro-fig
+
+Supplementary Figure 32: Sequencing-Protocol FM vs. TM Effect Sizes (R1-Synced)
+```
+```{figure} ../../_static/reproduced/supp/supp_s33_protocol_5metrics.png
+:alt: Supplementary Figure 33: 12 Methods × 9 Protocols Across 5 Accuracy Metrics
+:align: center
+:width: 96%
+:figclass: repro-fig
+
+Supplementary Figure 33: 12 Methods × 9 Protocols Across 5 Accuracy Metrics
+```
+
+---
+
+## How to Reproduce
+
+```bash
+python scripts/figures/supp/supp_s32_s33_protocol_5metrics.py --out-dir results/figures/supp
+```
+
+---
+
+## Bundled Source Data
+
+**`results/source_data/supp/supp_s32_protocol_effect_sizes.csv`** (preview):
+
+```{literalinclude} ../../../results/source_data/supp/supp_s32_protocol_effect_sizes.csv
+:language: text
+:lines: 1-10
+```
+
+---
+
+## Standalone Plotting Script
+
+:::{dropdown} Expand full Python source code (`scripts/figures/supp/supp_s32_s33_protocol_5metrics.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s32_s33_protocol_5metrics.py
+:language: python
+:linenos:
+```
+:::

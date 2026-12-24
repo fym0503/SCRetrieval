@@ -30,7 +30,11 @@ python scripts/figures/fig3/fig3d_consistency_heatmap.py \
 
 :::{tab-item} Upstream Regeneration
 ```bash
-cd downstream_analysis/deg_detection/Panel_benchmark_marker_consistency && bash run_all.sh
+# Re-compute pairwise Top-100 DEG & marker Jaccard consistency matrices from raw DE tests:
+bash scripts/reproduce/reproduce_fig3.sh --mode full \
+  --pred-deg-dir /path/to/predicted_deg \
+  --marker-dir /path/to/marker_annotations \
+  --pbmc-h5ad /path/to/PBMC-Ding.h5ad
 ```
 :::
 

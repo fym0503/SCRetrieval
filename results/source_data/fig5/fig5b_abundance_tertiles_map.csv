@@ -1,601 +1,1189 @@
-abundance,model_group,MAP
-Rare,TM,0.0574378499384278
-Rare,TM,0.0848000550205644
-Rare,TM,0.4398997286132466
-Rare,TM,0.0231045072619911
-Rare,TM,0.1646700985303583
-Rare,TM,0.027027027027027
-Rare,TM,0.0
-Rare,TM,0.0574378499384278
-Rare,TM,0.0937005876942864
-Rare,TM,0.0
-Rare,TM,0.2075297032336254
-Rare,TM,0.0083305896679451
-Rare,TM,0.1237609818772584
-Rare,TM,0.0653933205081712
-Rare,TM,0.7858343986917662
-Rare,TM,0.3837698773353967
-Rare,TM,0.0
-Rare,TM,0.0151229474187844
-Rare,TM,0.6395374273240093
-Rare,TM,0.2075297032336254
-Rare,TM,0.437383621255775
-Rare,TM,0.0
-Rare,TM,0.000303918764302
-Rare,TM,0.0
-Rare,TM,0.7483324505130379
-Rare,TM,0.0664172414331658
-Rare,TM,0.0
-Rare,TM,0.0053322300689578
-Rare,TM,0.7071751074044906
-Rare,TM,0.5554070955081826
-Rare,TM,0.0
-Rare,TM,0.0231045072619911
-Rare,TM,0.1506724636240954
-Rare,TM,0.0559433763778992
-Rare,TM,0.5317197138271074
-Rare,TM,0.0
-Rare,TM,0.6083271123485873
-Rare,TM,0.3837698773353967
-Rare,TM,0.0559433763778992
-Rare,TM,0.5908649295437908
-Rare,TM,0.0
-Rare,TM,0.0826009589729102
-Rare,TM,0.0004116710479516
-Rare,TM,0.2248173993553129
-Rare,TM,0.1559218117888368
-Rare,TM,0.0053322300689578
-Rare,TM,0.0
-Rare,TM,0.0469608516483516
-Rare,TM,0.625
-Rare,TM,0.0379575867575091
-Rare,TM,0.0151229474187844
-Rare,TM,0.000303918764302
-Rare,TM,0.0
-Rare,TM,0.0132497597907287
-Rare,TM,0.0263157894736842
-Rare,TM,0.1277960263242769
-Rare,TM,0.0446397957551098
-Rare,TM,0.1506724636240954
-Rare,TM,0.0077000583348596
-Rare,TM,0.0020999799922839
-Rare,TM,0.5035473522953139
-Rare,TM,0.0
-Rare,TM,0.0653933205081712
-Rare,TM,0.1559218117888368
-Rare,TM,0.6395374273240093
-Rare,TM,0.0803461194434055
-Rare,TM,0.7180988228759644
-Rare,TM,0.5317197138271074
-Rare,TM,0.0377777777777777
-Rare,TM,0.7180988228759644
-Rare,TM,0.0
-Rare,TM,0.0963506502455292
-Rare,TM,0.7927384727989464
-Rare,TM,0.0469608516483516
-Rare,TM,0.000751394786215
-Rare,TM,0.5885866675870446
-Rare,TM,0.0231045072619911
-Rare,TM,0.0
-Rare,TM,0.0076859580689827
-Rare,TM,0.0263157894736842
-Rare,TM,0.0151229474187844
-Rare,TM,0.0
-Rare,TM,0.2209579092873117
-Rare,TM,0.028065963418161
-Rare,TM,0.0
-Rare,TM,0.7162984334300722
-Rare,TM,0.0231045072619911
-Rare,TM,0.0
-Rare,TM,0.0
-Rare,TM,0.0053322300689578
-Rare,TM,0.0413663372543681
-Rare,TM,0.625
-Rare,TM,0.2075297032336254
-Rare,TM,0.002415458937198
-Rare,TM,0.0054430965747379
-Rare,TM,0.0
-Rare,TM,0.0613038416928669
-Rare,TM,0.0020999799922839
-Rare,TM,0.0054430965747379
-Rare,TM,0.3625716295905178
-Rare,FM,0.3374208241855301
-Rare,FM,0.0
-Rare,FM,0.0
-Rare,FM,0.3538026169722598
-Rare,FM,0.0
-Rare,FM,0.7037402851092556
-Rare,FM,0.7989535445628846
-Rare,FM,0.4399509803921568
-Rare,FM,0.3374208241855301
-Rare,FM,0.4419835005370366
-Rare,FM,0.830113227408145
-Rare,FM,0.7183890968535538
-Rare,FM,0.6641889331877276
-Rare,FM,0.2987606236237145
-Rare,FM,0.3649372377502654
-Rare,FM,0.0666270383137607
-Rare,FM,0.2332380457380457
-Rare,FM,0.475419537184243
-Rare,FM,0.1541024151972877
-Rare,FM,0.1207593175109313
-Rare,FM,0.4086383102539676
-Rare,FM,0.0120643939393939
-Rare,FM,0.8461805555555555
-Rare,FM,0.3649372377502654
-Rare,FM,0.0
-Rare,FM,0.0194588638779611
-Rare,FM,0.492222693133005
-Rare,FM,0.0550179291694271
-Rare,FM,0.1038764431420994
-Rare,FM,0.7805292930211473
-Rare,FM,0.4399509803921568
-Rare,FM,0.0924054928989139
-Rare,FM,0.0
-Rare,FM,0.6518902038132808
-Rare,FM,0.6042877832515194
-Rare,FM,0.0
-Rare,FM,0.8575453408968933
-Rare,FM,0.1540849831197808
-Rare,FM,0.6839403535692413
-Rare,FM,0.832656776687758
-Rare,FM,0.4330972736135254
-Rare,FM,0.7231454489833791
-Rare,FM,0.7805292930211473
-Rare,FM,0.0
-Rare,FM,0.3538026169722598
-Rare,FM,0.1454016120985648
-Rare,FM,0.1454016120985648
-Rare,FM,0.4622263484539312
-Rare,FM,0.1454016120985648
-Rare,FM,0.2965351514762179
-Rare,FM,0.0
-Rare,FM,0.3982539342474537
-Rare,FM,0.2898885842091254
-Rare,FM,0.6750126096680781
-Rare,FM,0.0675907537007184
-Rare,FM,0.1207593175109313
-Rare,FM,0.7483691724181287
-Rare,FM,0.2965351514762179
-Rare,FM,0.2611281981391559
-Rare,FM,0.4399509803921568
-Rare,FM,0.5811752393506623
-Rare,FM,0.1068741264967659
-Rare,FM,0.0418181818181818
-Rare,FM,0.6217133210778429
-Rare,FM,0.8575453408968933
-Rare,FM,0.0007849293563579
-Rare,FM,0.0206394473581973
-Rare,FM,0.1902620241729073
-Rare,FM,0.1093684012367572
-Rare,FM,0.2734375
-Rare,FM,0.5748596000679445
-Rare,FM,0.0120643939393939
-Rare,FM,0.0550179291694271
-Rare,FM,0.898597362497329
-Rare,FM,0.0
-Rare,FM,0.0491674193647718
-Rare,FM,0.7805292930211473
-Rare,FM,0.4765547410460383
-Rare,FM,0.2394874231336873
-Rare,FM,0.0240471869328493
-Rare,FM,0.4622263484539312
-Rare,FM,0.0
-Rare,FM,0.0
-Rare,FM,0.0851743121343749
-Rare,FM,0.2542777171018501
-Rare,FM,0.9544792978664888
-Rare,FM,0.475419537184243
-Rare,FM,0.6217133210778429
-Rare,FM,0.8461805555555555
-Rare,FM,0.0163232700650324
-Rare,FM,0.843612141493043
-Rare,FM,0.0
-Rare,FM,0.0608068885448916
-Rare,FM,0.843612141493043
-Rare,FM,0.4885699963604047
-Rare,FM,0.2769026580900648
-Rare,FM,0.2237258830523631
-Rare,FM,0.63765565367045
-Rare,FM,0.2831341593708359
-Rare,FM,0.1412120257380039
-Medium,TM,0.0
-Medium,TM,0.0771514181235984
-Medium,TM,0.1162380572356396
-Medium,TM,0.1839826820475268
-Medium,TM,0.0006788923510095
-Medium,TM,0.0738094799965352
-Medium,TM,0.0
-Medium,TM,0.0049292322487773
-Medium,TM,0.0260416735225798
-Medium,TM,0.2310048207008214
-Medium,TM,0.0103617013799217
-Medium,TM,0.0103098910248267
-Medium,TM,0.4211884617660713
-Medium,TM,0.9248675375438808
-Medium,TM,0.0033738041247238
-Medium,TM,0.9536033137629728
-Medium,TM,0.0002723693532402
-Medium,TM,0.9439816153245888
-Medium,TM,0.2310048207008214
-Medium,TM,0.3590921518315594
-Medium,TM,2.8935185185185183e-05
-Medium,TM,0.5003266679849387
-Medium,TM,0.0738094799965352
-Medium,TM,0.0001435604657795
-Medium,TM,0.1814397961732117
-Medium,TM,0.0429388181260829
-Medium,TM,0.65149862713567
-Medium,TM,0.3505145381579468
-Medium,TM,0.1162380572356396
-Medium,TM,0.3829393887170877
-Medium,TM,0.3554335629293188
-Medium,TM,0.0
-Medium,TM,0.0
-Medium,TM,0.0033738041247238
-Medium,TM,0.3829393887170877
-Medium,TM,0.7314696550768088
-Medium,TM,0.0738094799965352
-Medium,TM,0.2243571729702033
-Medium,TM,0.9346977361036344
-Medium,TM,0.0420757752986604
-Medium,TM,0.0429388181260829
-Medium,TM,0.0
-Medium,TM,0.834664043780372
-Medium,TM,0.8989854527079417
-Medium,TM,0.0037436769735451
-Medium,TM,0.0002723693532402
-Medium,TM,0.5003266679849387
-Medium,TM,0.0
-Medium,TM,0.0191269118330715
-Medium,TM,0.0096163782700882
-Medium,TM,0.6430281025898322
-Medium,TM,0.0
-Medium,TM,0.7978703383331545
-Medium,TM,0.0
-Medium,TM,0.4211884617660713
-Medium,TM,0.0420757752986604
-Medium,TM,0.9439816153245888
-Medium,TM,0.6987384387568332
-Medium,TM,0.2849463565185873
-Medium,TM,0.3554335629293188
-Medium,TM,0.2524238400461747
-Medium,TM,0.2849463565185873
-Medium,TM,0.9722447839406584
-Medium,TM,0.8612958016927266
-Medium,TM,0.834664043780372
-Medium,TM,0.0411404441692674
-Medium,TM,3.663252719534766e-05
-Medium,TM,0.1162380572356396
-Medium,TM,0.0
-Medium,TM,0.0048999707819233
-Medium,TM,0.0096163782700882
-Medium,TM,0.0002723693532402
-Medium,TM,0.2132376609336616
-Medium,TM,0.7160119846514198
-Medium,TM,0.3712608680339805
-Medium,TM,0.0004800568084101
-Medium,TM,0.739186419808835
-Medium,TM,0.1162380572356396
-Medium,TM,0.0
-Medium,TM,0.0248708315838376
-Medium,TM,0.0429388181260829
-Medium,TM,0.2243571729702033
-Medium,TM,0.8989854527079417
-Medium,TM,0.2310048207008214
-Medium,TM,0.0265307653979783
-Medium,TM,0.9546975618440742
-Medium,TM,0.4923021475245808
-Medium,TM,0.793043407088963
-Medium,TM,0.7978703383331545
-Medium,TM,0.9546975618440742
-Medium,TM,0.3948273478054434
-Medium,TM,0.0
-Medium,TM,0.1665103415006751
-Medium,TM,0.0004800568084101
-Medium,TM,0.8175989151635651
-Medium,TM,0.7314696550768088
-Medium,TM,0.0006788923510095
-Medium,TM,0.8022181457535583
-Medium,TM,0.3948273478054434
-Medium,TM,3.663252719534766e-05
-Medium,FM,0.0234870028736053
-Medium,FM,0.2450077815317435
-Medium,FM,0.5713189580194327
-Medium,FM,0.3880266028521744
-Medium,FM,0.4286464188490753
-Medium,FM,0.2164152104176191
-Medium,FM,0.43700307384272
-Medium,FM,0.1637141275855031
-Medium,FM,0.0234870028736053
-Medium,FM,0.4673454937457428
-Medium,FM,0.8109974419920832
-Medium,FM,0.954614467573513
-Medium,FM,0.1348930524413842
-Medium,FM,0.7604413952595578
-Medium,FM,0.2058077223968908
-Medium,FM,0.5827388933634999
-Medium,FM,0.0060601385553684
-Medium,FM,0.413322026503057
-Medium,FM,0.907411035355102
-Medium,FM,0.0215917985625804
-Medium,FM,0.9696171881462112
-Medium,FM,0.2249588718881138
-Medium,FM,0.839865019955085
-Medium,FM,0.2058077223968908
-Medium,FM,0.3791791827302952
-Medium,FM,0.9241282939962602
-Medium,FM,0.0261070528741692
-Medium,FM,0.9515014059044888
-Medium,FM,0.4792752045120382
-Medium,FM,0.1637141275855031
-Medium,FM,0.1912674885319671
-Medium,FM,0.9696291053622492
-Medium,FM,0.9261985318360522
-Medium,FM,0.9378948940988804
-Medium,FM,0.2252652403547911
-Medium,FM,0.8581837928036555
-Medium,FM,0.4425976627069251
-Medium,FM,0.9607881336219288
-Medium,FM,0.1464428911488504
-Medium,FM,0.7389756870639854
-Medium,FM,0.4792752045120382
-Medium,FM,0.9662771388642378
-Medium,FM,0.3880266028521744
-Medium,FM,0.9229744759858292
-Medium,FM,0.9229744759858292
-Medium,FM,0.1621732491357028
-Medium,FM,0.9229744759858292
-Medium,FM,0.4499390065494105
-Medium,FM,0.3069171496216687
-Medium,FM,0.2141505934799919
-Medium,FM,0.4306851985649507
-Medium,FM,0.0215917985625804
-Medium,FM,0.4499390065494105
-Medium,FM,0.0004905117535374
-Medium,FM,0.1637141275855031
-Medium,FM,0.1240951762940454
-Medium,FM,0.0417276345777565
-Medium,FM,0.1988484449871261
-Medium,FM,0.060168630919692
-Medium,FM,0.2252652403547911
-Medium,FM,0.7170037501824537
-Medium,FM,0.2061561427602773
-Medium,FM,0.5172170164211201
-Medium,FM,0.4722870120917249
-Medium,FM,0.2249588718881138
-Medium,FM,0.0261070528741692
-Medium,FM,0.5383720157958664
-Medium,FM,0.3252609294224008
-Medium,FM,0.0673352071756218
-Medium,FM,0.4792752045120382
-Medium,FM,0.777715826087553
-Medium,FM,0.2728862292183942
-Medium,FM,0.2957044123222373
-Medium,FM,0.1621732491357028
-Medium,FM,0.7575314267227584
-Medium,FM,0.9821524307750616
-Medium,FM,0.4876467036802391
-Medium,FM,0.2026715886156281
-Medium,FM,0.2722904426895038
-Medium,FM,0.413322026503057
-Medium,FM,0.060168630919692
-Medium,FM,0.839865019955085
-Medium,FM,0.0068940383384942
-Medium,FM,0.263100970912761
-Medium,FM,0.0080928528740377
-Medium,FM,0.3769902593705954
-Medium,FM,0.263100970912761
-Medium,FM,0.6619795061705669
-Medium,FM,0.9755632843333928
-Medium,FM,0.5496669559539223
-Medium,FM,0.6405340970180528
-Medium,FM,0.8609203502688042
-Medium,FM,0.3849919128223039
-Medium,FM,0.5053084216960873
-Medium,FM,0.9229744759858292
-Medium,FM,0.2061561427602773
-Medium,FM,0.0672702410909117
-Medium,FM,0.913134018291365
-Medium,FM,0.3880266028521744
-Medium,FM,0.5643774283488892
-Abundant,TM,0.037518398314976
-Abundant,TM,0.3493912886332454
-Abundant,TM,0.3246844990544579
-Abundant,TM,0.1990652611391437
-Abundant,TM,0.1530389466446778
-Abundant,TM,0.5002627359750274
-Abundant,TM,0.037518398314976
-Abundant,TM,0.0852279534639141
-Abundant,TM,0.3185492746487234
-Abundant,TM,0.8166543254475753
-Abundant,TM,0.0238085274177439
-Abundant,TM,0.6104947694278566
-Abundant,TM,0.8780115252012061
-Abundant,TM,0.7928796747635766
-Abundant,TM,0.0994887244339325
-Abundant,TM,3.5183656592721734e-06
-Abundant,TM,0.927257363417902
-Abundant,TM,0.8166543254475753
-Abundant,TM,0.0
-Abundant,TM,0.7770572846805807
-Abundant,TM,0.5002627359750274
-Abundant,TM,0.993768926753178
-Abundant,TM,0.6939068592581673
-Abundant,TM,0.1492653122231556
-Abundant,TM,0.3946077898532138
-Abundant,TM,0.7293001203461313
-Abundant,TM,0.3246844990544579
-Abundant,TM,0.0181896298302543
-Abundant,TM,0.2761073134863799
-Abundant,TM,0.0
-Abundant,TM,0.0
-Abundant,TM,0.7928796747635766
-Abundant,TM,0.0181896298302543
-Abundant,TM,0.8055908664419503
-Abundant,TM,0.5002627359750274
-Abundant,TM,0.6654685078071929
-Abundant,TM,0.6649440875902418
-Abundant,TM,0.8246711120045123
-Abundant,TM,0.1492653122231556
-Abundant,TM,0.359298637235097
-Abundant,TM,0.9577699402005412
-Abundant,TM,0.8485907459959909
-Abundant,TM,0.5090826127927065
-Abundant,TM,3.5183656592721734e-06
-Abundant,TM,0.7770572846805807
-Abundant,TM,0.0
-Abundant,TM,0.0189696099240007
-Abundant,TM,0.0194709346126829
-Abundant,TM,0.8043335438952035
-Abundant,TM,0.0
-Abundant,TM,0.0003766885295399
-Abundant,TM,0.9994427572371904
-Abundant,TM,0.8780115252012061
-Abundant,TM,0.8246711120045123
-Abundant,TM,0.927257363417902
-Abundant,TM,0.5773136842747502
-Abundant,TM,0.7402091355976396
-Abundant,TM,0.1493244553924897
-Abundant,TM,0.7190793812744509
-Abundant,TM,0.7402091355976396
-Abundant,TM,0.8337135561785675
-Abundant,TM,0.908820908536192
-Abundant,TM,0.9577699402005412
-Abundant,TM,0.1342917769046327
-Abundant,TM,0.0001097247750356
-Abundant,TM,0.3246844990544579
-Abundant,TM,2.642532941815653e-06
-Abundant,TM,0.0
-Abundant,TM,0.0194709346126829
-Abundant,TM,3.5183656592721734e-06
-Abundant,TM,0.5139291886367491
-Abundant,TM,0.5054938523668131
-Abundant,TM,0.0078410463213081
-Abundant,TM,0.3246844990544579
-Abundant,TM,0.0
-Abundant,TM,0.0025470503297549
-Abundant,TM,0.1492653122231556
-Abundant,TM,0.6654685078071929
-Abundant,TM,0.8485907459959909
-Abundant,TM,0.8166543254475753
-Abundant,TM,0.7297194125032282
-Abundant,TM,0.6892038535775534
-Abundant,TM,0.013723100139774
-Abundant,TM,0.4895273208360633
-Abundant,TM,0.0003766885295399
-Abundant,TM,0.6892038535775534
-Abundant,TM,0.0
-Abundant,TM,0.0005254286394387
-Abundant,TM,0.8660457076438808
-Abundant,TM,0.0078410463213081
-Abundant,TM,0.043312348454504
-Abundant,TM,0.8055908664419503
-Abundant,TM,0.1530389466446778
-Abundant,TM,0.9495671994741268
-Abundant,TM,0.0
-Abundant,TM,0.0001097247750356
-Abundant,TM,0.0
-Abundant,TM,0.1818836775528542
-Abundant,TM,0.4087731941387499
-Abundant,TM,0.8780115252012061
-Abundant,FM,0.3197430310176334
-Abundant,FM,0.8746524513434235
-Abundant,FM,0.0007987807684993
-Abundant,FM,0.7866650746886183
-Abundant,FM,0.8519776388717061
-Abundant,FM,0.29063658069309
-Abundant,FM,0.822192744574876
-Abundant,FM,0.7110993099814218
-Abundant,FM,0.3197430310176334
-Abundant,FM,0.3815223435086041
-Abundant,FM,0.2818507354224157
-Abundant,FM,0.7683740288865855
-Abundant,FM,0.0117422961617239
-Abundant,FM,0.0003004213431226
-Abundant,FM,0.2772387435847305
-Abundant,FM,0.3854935077837273
-Abundant,FM,0.2358117560269538
-Abundant,FM,0.1998814226217695
-Abundant,FM,0.2534813852177035
-Abundant,FM,0.602983834991355
-Abundant,FM,0.9321151072599204
-Abundant,FM,0.0117422961617239
-Abundant,FM,0.800891979697173
-Abundant,FM,0.9978802393245642
-Abundant,FM,0.349487109837968
-Abundant,FM,0.8164810759531581
-Abundant,FM,0.7702795218133704
-Abundant,FM,0.7110993099814218
-Abundant,FM,0.7153802032925525
-Abundant,FM,0.7372797302359363
-Abundant,FM,0.9589763001367052
-Abundant,FM,0.3280634828487885
-Abundant,FM,0.0089632529208389
-Abundant,FM,0.9708948864805924
-Abundant,FM,0.9515736305903538
-Abundant,FM,0.6577725037422903
-Abundant,FM,0.7702795218133704
-Abundant,FM,0.8841083345201178
-Abundant,FM,0.7866650746886183
-Abundant,FM,0.774655986037226
-Abundant,FM,0.774655986037226
-Abundant,FM,0.5339662012722314
-Abundant,FM,0.774655986037226
-Abundant,FM,0.9624037519236706
-Abundant,FM,0.232875359536854
-Abundant,FM,0.954631258171646
-Abundant,FM,0.6608521580299553
-Abundant,FM,0.1998814226217695
-Abundant,FM,0.9624037519236706
-Abundant,FM,0.4828954848316187
-Abundant,FM,0.7110993099814218
-Abundant,FM,0.9397158879006072
-Abundant,FM,0.4612677272750322
-Abundant,FM,0.6024955198933035
-Abundant,FM,0.6500274355911294
-Abundant,FM,0.0089632529208389
-Abundant,FM,0.7515794521417416
-Abundant,FM,0.5599279747287071
-Abundant,FM,0.6421831372174133
-Abundant,FM,0.0471706801949403
-Abundant,FM,0.602983834991355
-Abundant,FM,0.349487109837968
-Abundant,FM,0.981173480785886
-Abundant,FM,0.0012576096236263
-Abundant,FM,0.3649643889912385
-Abundant,FM,0.7702795218133704
-Abundant,FM,0.9357823997254416
-Abundant,FM,0.6046803673670118
-Abundant,FM,0.7127321292699379
-Abundant,FM,0.5339662012722314
-Abundant,FM,0.8009849386905126
-Abundant,FM,0.8836992333500165
-Abundant,FM,0.4656075130903673
-Abundant,FM,0.4744713206803461
-Abundant,FM,0.8753389616759444
-Abundant,FM,0.3854935077837273
-Abundant,FM,0.6500274355911294
-Abundant,FM,0.9321151072599204
-Abundant,FM,0.4919611137330388
-Abundant,FM,0.6165134301402915
-Abundant,FM,0.8041284835449839
-Abundant,FM,0.5391773686070148
-Abundant,FM,0.6165134301402915
-Abundant,FM,0.8281095482784199
-Abundant,FM,0.9942995415775996
-Abundant,FM,0.9709621709646424
-Abundant,FM,0.7637925609304986
-Abundant,FM,0.7659403116164881
-Abundant,FM,0.774655986037226
-Abundant,FM,0.5599279747287071
-Abundant,FM,0.0052696578722817
-Abundant,FM,0.9656843859400428
-Abundant,FM,0.7866650746886183
-Abundant,FM,0.4265348311903673
-Abundant,FM,0.8836992333500165
-Abundant,FM,0.774655986037226
-Abundant,FM,0.9936314019610232
-Abundant,FM,0.8841083345201178
-Abundant,FM,0.6561855251854875
-Abundant,FM,0.3649643889912385
+dataset,cell_type,model_display,abundance,model_group,MAP
+cross_coronary_sc_st,blood vessel smooth muscle cell,SCimilarity,Medium,FM,0.8530591519987518
+cross_coronary_sc_st,endothelial cell of artery,SCimilarity,Medium,FM,0.141192628195737
+cross_coronary_sc_st,fibroblast,SCimilarity,Abundant,FM,0.6940174563866857
+cross_coronary_sc_st,lymphocyte,SCimilarity,Rare,FM,0.3838720121944407
+cross_coronary_sc_st,macrophage,SCimilarity,Abundant,FM,0.2485755046242821
+cross_coronary_sc_st,microcirculation associated smooth muscle cell,SCimilarity,Rare,FM,0.0935513015109712
+cross_coronary_sc_st,blood vessel smooth muscle cell,scGPT,Medium,FM,0.4579764426113865
+cross_coronary_sc_st,endothelial cell of artery,scGPT,Medium,FM,0.1419815570535708
+cross_coronary_sc_st,fibroblast,scGPT,Abundant,FM,0.4619178807834073
+cross_coronary_sc_st,lymphocyte,scGPT,Rare,FM,0.4496321622342796
+cross_coronary_sc_st,macrophage,scGPT,Abundant,FM,0.0341330250106337
+cross_coronary_sc_st,microcirculation associated smooth muscle cell,scGPT,Rare,FM,0.1792419705860534
+cross_coronary_sc_st,blood vessel smooth muscle cell,scFoundation,Medium,FM,0.8857102435523232
+cross_coronary_sc_st,endothelial cell of artery,scFoundation,Medium,FM,0.3685319859567028
+cross_coronary_sc_st,fibroblast,scFoundation,Abundant,FM,0.6397898617397264
+cross_coronary_sc_st,lymphocyte,scFoundation,Rare,FM,0.2987081421176376
+cross_coronary_sc_st,macrophage,scFoundation,Abundant,FM,0.5965831236315208
+cross_coronary_sc_st,microcirculation associated smooth muscle cell,scFoundation,Rare,FM,0.0767823325912677
+cross_coronary_sc_st,blood vessel smooth muscle cell,scMuLan,Medium,FM,0.557661686121259
+cross_coronary_sc_st,endothelial cell of artery,scMuLan,Medium,FM,0.086224564353753
+cross_coronary_sc_st,fibroblast,scMuLan,Abundant,FM,0.4756034375910937
+cross_coronary_sc_st,lymphocyte,scMuLan,Rare,FM,0.5243217971891151
+cross_coronary_sc_st,macrophage,scMuLan,Abundant,FM,0.27359622903954
+cross_coronary_sc_st,microcirculation associated smooth muscle cell,scMuLan,Rare,FM,0.3525890913164632
+cross_coronary_sc_st,blood vessel smooth muscle cell,CellPLM,Medium,FM,0.8794211285360276
+cross_coronary_sc_st,endothelial cell of artery,CellPLM,Medium,FM,0.2613512055790978
+cross_coronary_sc_st,fibroblast,CellPLM,Abundant,FM,0.5035420137456508
+cross_coronary_sc_st,lymphocyte,CellPLM,Rare,FM,0.0689816834733472
+cross_coronary_sc_st,macrophage,CellPLM,Abundant,FM,0.2499911086109879
+cross_coronary_sc_st,microcirculation associated smooth muscle cell,CellPLM,Rare,FM,0.2761967921895338
+cross_coronary_sc_st,blood vessel smooth muscle cell,UCE,Medium,FM,0.89117102287255
+cross_coronary_sc_st,endothelial cell of artery,UCE,Medium,FM,0.2350876606321572
+cross_coronary_sc_st,fibroblast,UCE,Abundant,FM,0.6151374461879523
+cross_coronary_sc_st,lymphocyte,UCE,Rare,FM,0.2143629822937617
+cross_coronary_sc_st,macrophage,UCE,Abundant,FM,0.3521595574137108
+cross_coronary_sc_st,microcirculation associated smooth muscle cell,UCE,Rare,FM,0.2671472754316356
+cross_coronary_sc_st,blood vessel smooth muscle cell,Geneformer,Medium,FM,0.5381840756786901
+cross_coronary_sc_st,endothelial cell of artery,Geneformer,Medium,FM,0.4184189050918582
+cross_coronary_sc_st,fibroblast,Geneformer,Abundant,FM,0.3560706739672957
+cross_coronary_sc_st,lymphocyte,Geneformer,Rare,FM,0.3700257293084634
+cross_coronary_sc_st,macrophage,Geneformer,Abundant,FM,0.1544152706877413
+cross_coronary_sc_st,microcirculation associated smooth muscle cell,Geneformer,Rare,FM,0.2233357317276053
+cross_coronary_sc_st,blood vessel smooth muscle cell,PCA,Medium,TM,0.0
+cross_coronary_sc_st,endothelial cell of artery,PCA,Medium,TM,0.0
+cross_coronary_sc_st,fibroblast,PCA,Abundant,TM,0.0
+cross_coronary_sc_st,lymphocyte,PCA,Rare,TM,1.0
+cross_coronary_sc_st,macrophage,PCA,Abundant,TM,0.0
+cross_coronary_sc_st,microcirculation associated smooth muscle cell,PCA,Rare,TM,0.0
+cross_coronary_sc_st,blood vessel smooth muscle cell,CellBlast,Medium,TM,0.0987655341594815
+cross_coronary_sc_st,endothelial cell of artery,CellBlast,Medium,TM,0.7187603622494788
+cross_coronary_sc_st,fibroblast,CellBlast,Abundant,TM,0.5016280972647679
+cross_coronary_sc_st,lymphocyte,CellBlast,Rare,TM,0.4727983174697018
+cross_coronary_sc_st,macrophage,CellBlast,Abundant,TM,0.0129212416690874
+cross_coronary_sc_st,microcirculation associated smooth muscle cell,CellBlast,Rare,TM,0.1240971872235906
+cross_coronary_sc_st,blood vessel smooth muscle cell,scVI,Medium,TM,0.659217339362451
+cross_coronary_sc_st,endothelial cell of artery,scVI,Medium,TM,0.0992727517490689
+cross_coronary_sc_st,fibroblast,scVI,Abundant,TM,0.0778520876099792
+cross_coronary_sc_st,lymphocyte,scVI,Rare,TM,0.5407119206702946
+cross_coronary_sc_st,macrophage,scVI,Abundant,TM,0.100349433851949
+cross_coronary_sc_st,microcirculation associated smooth muscle cell,scVI,Rare,TM,0.239415311665648
+cross_coronary_sc_st,blood vessel smooth muscle cell,LDVAE,Medium,TM,0.0608830438883892
+cross_coronary_sc_st,endothelial cell of artery,LDVAE,Medium,TM,0.2020571517954961
+cross_coronary_sc_st,fibroblast,LDVAE,Abundant,TM,0.2807888424981861
+cross_coronary_sc_st,lymphocyte,LDVAE,Rare,TM,0.7182891876111354
+cross_coronary_sc_st,macrophage,LDVAE,Abundant,TM,0.4661442849326297
+cross_coronary_sc_st,microcirculation associated smooth muscle cell,LDVAE,Rare,TM,0.0082160297419791
+cross_coronary_sc_st,blood vessel smooth muscle cell,CellFishing.jl,Medium,TM,0.1767538061546104
+cross_coronary_sc_st,endothelial cell of artery,CellFishing.jl,Medium,TM,0.0718026358236457
+cross_coronary_sc_st,fibroblast,CellFishing.jl,Abundant,TM,0.1218647247924688
+cross_coronary_sc_st,lymphocyte,CellFishing.jl,Rare,TM,0.9739366648349376
+cross_coronary_sc_st,macrophage,CellFishing.jl,Abundant,TM,0.1149299314469721
+cross_coronary_sc_st,microcirculation associated smooth muscle cell,CellFishing.jl,Rare,TM,0.0571164110788245
+cross_aortia_sc_st,blood vessel smooth muscle cell,SCimilarity,Abundant,FM,0.5031027230236005
+cross_aortia_sc_st,endothelial cell of artery,SCimilarity,Abundant,FM,0.2916033888284484
+cross_aortia_sc_st,fibroblast,SCimilarity,Medium,FM,0.6864763331871138
+cross_aortia_sc_st,lymphocyte,SCimilarity,Rare,FM,0.1852177107570716
+cross_aortia_sc_st,macrophage,SCimilarity,Medium,FM,0.5795244204180487
+cross_aortia_sc_st,microcirculation associated smooth muscle cell,SCimilarity,Rare,FM,0.018515082459759
+cross_aortia_sc_st,unknown,SCimilarity,Rare,FM,0.0
+cross_aortia_sc_st,blood vessel smooth muscle cell,scGPT,Abundant,FM,0.3831303961691252
+cross_aortia_sc_st,endothelial cell of artery,scGPT,Abundant,FM,0.3366939999582957
+cross_aortia_sc_st,fibroblast,scGPT,Medium,FM,0.5596397885987267
+cross_aortia_sc_st,lymphocyte,scGPT,Rare,FM,0.309732717596956
+cross_aortia_sc_st,macrophage,scGPT,Medium,FM,0.0465703241793391
+cross_aortia_sc_st,microcirculation associated smooth muscle cell,scGPT,Rare,FM,0.1586206132106336
+cross_aortia_sc_st,unknown,scGPT,Rare,FM,0.5185185185185185
+cross_aortia_sc_st,blood vessel smooth muscle cell,scFoundation,Abundant,FM,0.7443874529573021
+cross_aortia_sc_st,endothelial cell of artery,scFoundation,Abundant,FM,0.5474683217942409
+cross_aortia_sc_st,fibroblast,scFoundation,Medium,FM,0.5833174738239769
+cross_aortia_sc_st,lymphocyte,scFoundation,Rare,FM,0.0860337613744365
+cross_aortia_sc_st,macrophage,scFoundation,Medium,FM,0.8099463621137666
+cross_aortia_sc_st,microcirculation associated smooth muscle cell,scFoundation,Rare,FM,0.0850302511562456
+cross_aortia_sc_st,unknown,scFoundation,Rare,FM,0.1032383334565497
+cross_aortia_sc_st,blood vessel smooth muscle cell,scMuLan,Abundant,FM,0.4021872381012724
+cross_aortia_sc_st,endothelial cell of artery,scMuLan,Abundant,FM,0.2205517075262488
+cross_aortia_sc_st,fibroblast,scMuLan,Medium,FM,0.4704001565979296
+cross_aortia_sc_st,lymphocyte,scMuLan,Rare,FM,0.3415335455287932
+cross_aortia_sc_st,macrophage,scMuLan,Medium,FM,0.5035576402988546
+cross_aortia_sc_st,microcirculation associated smooth muscle cell,scMuLan,Rare,FM,0.2757670828867795
+cross_aortia_sc_st,unknown,scMuLan,Rare,FM,0.0
+cross_aortia_sc_st,blood vessel smooth muscle cell,CellPLM,Abundant,FM,0.8432871335234531
+cross_aortia_sc_st,endothelial cell of artery,CellPLM,Abundant,FM,0.4774821093892285
+cross_aortia_sc_st,fibroblast,CellPLM,Medium,FM,0.425887804906673
+cross_aortia_sc_st,lymphocyte,CellPLM,Rare,FM,0.0285145923987071
+cross_aortia_sc_st,macrophage,CellPLM,Medium,FM,0.5107795926910783
+cross_aortia_sc_st,microcirculation associated smooth muscle cell,CellPLM,Rare,FM,0.176429333999383
+cross_aortia_sc_st,unknown,CellPLM,Rare,FM,0.0
+cross_aortia_sc_st,blood vessel smooth muscle cell,UCE,Abundant,FM,0.8884329639229244
+cross_aortia_sc_st,endothelial cell of artery,UCE,Abundant,FM,0.3833469028697256
+cross_aortia_sc_st,fibroblast,UCE,Medium,FM,0.4726938421330398
+cross_aortia_sc_st,lymphocyte,UCE,Rare,FM,0.0952742923222286
+cross_aortia_sc_st,macrophage,UCE,Medium,FM,0.4638227785316904
+cross_aortia_sc_st,microcirculation associated smooth muscle cell,UCE,Rare,FM,0.1475160935267665
+cross_aortia_sc_st,unknown,UCE,Rare,FM,0.0
+cross_aortia_sc_st,blood vessel smooth muscle cell,Geneformer,Abundant,FM,0.3788776277067154
+cross_aortia_sc_st,endothelial cell of artery,Geneformer,Abundant,FM,0.5255640503828823
+cross_aortia_sc_st,fibroblast,Geneformer,Medium,FM,0.4422320189949034
+cross_aortia_sc_st,lymphocyte,Geneformer,Rare,FM,0.0983016969003468
+cross_aortia_sc_st,macrophage,Geneformer,Medium,FM,0.5694750366076771
+cross_aortia_sc_st,microcirculation associated smooth muscle cell,Geneformer,Rare,FM,0.3231078992753713
+cross_aortia_sc_st,unknown,Geneformer,Rare,FM,0.0555801989338574
+cross_aortia_sc_st,blood vessel smooth muscle cell,PCA,Abundant,TM,0.0
+cross_aortia_sc_st,endothelial cell of artery,PCA,Abundant,TM,0.0
+cross_aortia_sc_st,fibroblast,PCA,Medium,TM,0.0
+cross_aortia_sc_st,lymphocyte,PCA,Rare,TM,1.0
+cross_aortia_sc_st,macrophage,PCA,Medium,TM,0.0
+cross_aortia_sc_st,microcirculation associated smooth muscle cell,PCA,Rare,TM,0.0
+cross_aortia_sc_st,unknown,PCA,Rare,TM,0.0
+cross_aortia_sc_st,blood vessel smooth muscle cell,CellBlast,Abundant,TM,0.4919184745551108
+cross_aortia_sc_st,endothelial cell of artery,CellBlast,Abundant,TM,0.0161872263753951
+cross_aortia_sc_st,fibroblast,CellBlast,Medium,TM,0.695649045069334
+cross_aortia_sc_st,lymphocyte,CellBlast,Rare,TM,0.460837541211439
+cross_aortia_sc_st,macrophage,CellBlast,Medium,TM,0.1439028978221134
+cross_aortia_sc_st,microcirculation associated smooth muscle cell,CellBlast,Rare,TM,0.0554571197086936
+cross_aortia_sc_st,unknown,CellBlast,Rare,TM,0.027063492063492
+cross_aortia_sc_st,blood vessel smooth muscle cell,scVI,Abundant,TM,0.0407666233699448
+cross_aortia_sc_st,endothelial cell of artery,scVI,Abundant,TM,0.6965064211851556
+cross_aortia_sc_st,fibroblast,scVI,Medium,TM,0.067948560157049
+cross_aortia_sc_st,lymphocyte,scVI,Rare,TM,0.5730560690391354
+cross_aortia_sc_st,macrophage,scVI,Medium,TM,0.1264268516501056
+cross_aortia_sc_st,microcirculation associated smooth muscle cell,scVI,Rare,TM,0.0026816499801911
+cross_aortia_sc_st,unknown,scVI,Rare,TM,0.0
+cross_aortia_sc_st,blood vessel smooth muscle cell,LDVAE,Abundant,TM,0.0282299383356285
+cross_aortia_sc_st,endothelial cell of artery,LDVAE,Abundant,TM,0.4144225839159466
+cross_aortia_sc_st,fibroblast,LDVAE,Medium,TM,0.1896868451331391
+cross_aortia_sc_st,lymphocyte,LDVAE,Rare,TM,0.7896868273391517
+cross_aortia_sc_st,macrophage,LDVAE,Medium,TM,0.049103139330998
+cross_aortia_sc_st,microcirculation associated smooth muscle cell,LDVAE,Rare,TM,0.0002921476534455
+cross_aortia_sc_st,unknown,LDVAE,Rare,TM,0.0
+cross_aortia_sc_st,blood vessel smooth muscle cell,CellFishing.jl,Abundant,TM,0.3180631141416188
+cross_aortia_sc_st,endothelial cell of artery,CellFishing.jl,Abundant,TM,0.0416996097934052
+cross_aortia_sc_st,fibroblast,CellFishing.jl,Medium,TM,0.1121275814916606
+cross_aortia_sc_st,lymphocyte,CellFishing.jl,Rare,TM,0.8083024824257755
+cross_aortia_sc_st,macrophage,CellFishing.jl,Medium,TM,0.094077361762917
+cross_aortia_sc_st,microcirculation associated smooth muscle cell,CellFishing.jl,Rare,TM,0.0088246397526522
+cross_aortia_sc_st,unknown,CellFishing.jl,Rare,TM,0.0
+cross_hindlimb_sc_st,Schwann cell,SCimilarity,Medium,FM,0.7916758638766083
+cross_hindlimb_sc_st,articular chondrocyte,SCimilarity,Rare,FM,0.1332726941568568
+cross_hindlimb_sc_st,basal cell,SCimilarity,Medium,FM,0.5312970205323898
+cross_hindlimb_sc_st,chondroblast,SCimilarity,Abundant,FM,0.1640465814814015
+cross_hindlimb_sc_st,chondrocyte,SCimilarity,Abundant,FM,0.159929566423395
+cross_hindlimb_sc_st,connective tissue cell,SCimilarity,Medium,FM,0.3744649398318503
+cross_hindlimb_sc_st,conventional dendritic cell,SCimilarity,Rare,FM,0.0
+cross_hindlimb_sc_st,endothelial cell of artery,SCimilarity,Rare,FM,0.4034565913332418
+cross_hindlimb_sc_st,endothelial cell of lymphatic vessel,SCimilarity,Rare,FM,0.7097202153057248
+cross_hindlimb_sc_st,fibroblast,SCimilarity,Abundant,FM,0.371927578210751
+cross_hindlimb_sc_st,fibroblast of dermis,SCimilarity,Abundant,FM,0.2232210313675854
+cross_hindlimb_sc_st,hypertrophic chondrocyte,SCimilarity,Rare,FM,0.0
+cross_hindlimb_sc_st,macrophage,SCimilarity,Rare,FM,0.0809702685593729
+cross_hindlimb_sc_st,megakaryocyte,SCimilarity,Rare,FM,0.0711405697730975
+cross_hindlimb_sc_st,mesenchymal cell,SCimilarity,Abundant,FM,0.5175025922202093
+cross_hindlimb_sc_st,muscle cell,SCimilarity,Abundant,FM,0.1644482473194676
+cross_hindlimb_sc_st,osteoblast,SCimilarity,Abundant,FM,0.0262494680955535
+cross_hindlimb_sc_st,pericyte,SCimilarity,Medium,FM,0.2527132518933456
+cross_hindlimb_sc_st,peridermal cell,SCimilarity,Medium,FM,0.8373278240055398
+cross_hindlimb_sc_st,primitive red blood cell,SCimilarity,Medium,FM,0.3874550785115497
+cross_hindlimb_sc_st,reticulocyte,SCimilarity,Rare,FM,0.0452320701328001
+cross_hindlimb_sc_st,skeletal muscle myoblast,SCimilarity,Abundant,FM,0.2340047005277293
+cross_hindlimb_sc_st,smooth muscle cell,SCimilarity,Medium,FM,0.2188936434248696
+cross_hindlimb_sc_st,tendon cell,SCimilarity,Rare,FM,0.1425052977260368
+cross_hindlimb_sc_st,vein endothelial cell,SCimilarity,Medium,FM,0.3163755139981739
+cross_hindlimb_sc_st,Schwann cell,scGPT,Medium,FM,0.6636030217057102
+cross_hindlimb_sc_st,articular chondrocyte,scGPT,Rare,FM,0.3627707329980661
+cross_hindlimb_sc_st,basal cell,scGPT,Medium,FM,0.3829129127514831
+cross_hindlimb_sc_st,chondroblast,scGPT,Abundant,FM,0.3084201988370978
+cross_hindlimb_sc_st,chondrocyte,scGPT,Abundant,FM,0.3145240316783175
+cross_hindlimb_sc_st,connective tissue cell,scGPT,Medium,FM,0.0097803431136764
+cross_hindlimb_sc_st,conventional dendritic cell,scGPT,Rare,FM,0.0
+cross_hindlimb_sc_st,endothelial cell of artery,scGPT,Rare,FM,0.2243329738263665
+cross_hindlimb_sc_st,endothelial cell of lymphatic vessel,scGPT,Rare,FM,0.0476190476190476
+cross_hindlimb_sc_st,fibroblast,scGPT,Abundant,FM,0.0445874216693735
+cross_hindlimb_sc_st,fibroblast of dermis,scGPT,Abundant,FM,0.1692023625078954
+cross_hindlimb_sc_st,hypertrophic chondrocyte,scGPT,Rare,FM,0.0
+cross_hindlimb_sc_st,macrophage,scGPT,Rare,FM,0.0125099208439457
+cross_hindlimb_sc_st,megakaryocyte,scGPT,Rare,FM,0.0
+cross_hindlimb_sc_st,mesenchymal cell,scGPT,Abundant,FM,0.6654277343033181
+cross_hindlimb_sc_st,muscle cell,scGPT,Abundant,FM,0.8177880218405605
+cross_hindlimb_sc_st,osteoblast,scGPT,Abundant,FM,0.2482930013659191
+cross_hindlimb_sc_st,pericyte,scGPT,Medium,FM,0.0903964158696024
+cross_hindlimb_sc_st,peridermal cell,scGPT,Medium,FM,0.3162002880300356
+cross_hindlimb_sc_st,primitive red blood cell,scGPT,Medium,FM,0.1080900702832509
+cross_hindlimb_sc_st,reticulocyte,scGPT,Rare,FM,0.0321933886749461
+cross_hindlimb_sc_st,skeletal muscle myoblast,scGPT,Abundant,FM,0.4143269781182091
+cross_hindlimb_sc_st,smooth muscle cell,scGPT,Medium,FM,0.1520531561016674
+cross_hindlimb_sc_st,tendon cell,scGPT,Rare,FM,0.0212744173056345
+cross_hindlimb_sc_st,vein endothelial cell,scGPT,Medium,FM,0.1688147695578514
+cross_hindlimb_sc_st,Schwann cell,scFoundation,Medium,FM,0.8892273036318761
+cross_hindlimb_sc_st,articular chondrocyte,scFoundation,Rare,FM,0.2161474746414306
+cross_hindlimb_sc_st,basal cell,scFoundation,Medium,FM,0.6722023393970272
+cross_hindlimb_sc_st,chondroblast,scFoundation,Abundant,FM,0.41602507574147
+cross_hindlimb_sc_st,chondrocyte,scFoundation,Abundant,FM,0.4221843675292174
+cross_hindlimb_sc_st,connective tissue cell,scFoundation,Medium,FM,0.0516570412611353
+cross_hindlimb_sc_st,conventional dendritic cell,scFoundation,Rare,FM,0.0
+cross_hindlimb_sc_st,endothelial cell of artery,scFoundation,Rare,FM,0.660274466508191
+cross_hindlimb_sc_st,endothelial cell of lymphatic vessel,scFoundation,Rare,FM,0.1364895825422141
+cross_hindlimb_sc_st,fibroblast,scFoundation,Abundant,FM,0.4895757847831797
+cross_hindlimb_sc_st,fibroblast of dermis,scFoundation,Abundant,FM,0.2449827435120564
+cross_hindlimb_sc_st,hypertrophic chondrocyte,scFoundation,Rare,FM,0.0856384319153658
+cross_hindlimb_sc_st,macrophage,scFoundation,Rare,FM,0.3456922504055789
+cross_hindlimb_sc_st,megakaryocyte,scFoundation,Rare,FM,0.4166666666666667
+cross_hindlimb_sc_st,mesenchymal cell,scFoundation,Abundant,FM,0.3713273374476595
+cross_hindlimb_sc_st,muscle cell,scFoundation,Abundant,FM,0.8038514613358101
+cross_hindlimb_sc_st,osteoblast,scFoundation,Abundant,FM,0.340816445965957
+cross_hindlimb_sc_st,pericyte,scFoundation,Medium,FM,0.0929972520436424
+cross_hindlimb_sc_st,peridermal cell,scFoundation,Medium,FM,0.8330302085598857
+cross_hindlimb_sc_st,primitive red blood cell,scFoundation,Medium,FM,0.2263579143632236
+cross_hindlimb_sc_st,reticulocyte,scFoundation,Rare,FM,0.1351756312497181
+cross_hindlimb_sc_st,skeletal muscle myoblast,scFoundation,Abundant,FM,0.0908037680230032
+cross_hindlimb_sc_st,smooth muscle cell,scFoundation,Medium,FM,0.1105489503208598
+cross_hindlimb_sc_st,tendon cell,scFoundation,Rare,FM,0.1109432718963649
+cross_hindlimb_sc_st,vein endothelial cell,scFoundation,Medium,FM,0.4752532896059057
+cross_hindlimb_sc_st,Schwann cell,scMuLan,Medium,FM,0.5992277295684582
+cross_hindlimb_sc_st,articular chondrocyte,scMuLan,Rare,FM,0.0655068234800547
+cross_hindlimb_sc_st,basal cell,scMuLan,Medium,FM,0.0836240430329324
+cross_hindlimb_sc_st,chondroblast,scMuLan,Abundant,FM,0.2721816383631529
+cross_hindlimb_sc_st,chondrocyte,scMuLan,Abundant,FM,0.0772203716544634
+cross_hindlimb_sc_st,connective tissue cell,scMuLan,Medium,FM,0.082887337220767
+cross_hindlimb_sc_st,conventional dendritic cell,scMuLan,Rare,FM,0.0
+cross_hindlimb_sc_st,endothelial cell of artery,scMuLan,Rare,FM,0.0533181883670926
+cross_hindlimb_sc_st,endothelial cell of lymphatic vessel,scMuLan,Rare,FM,0.0
+cross_hindlimb_sc_st,fibroblast,scMuLan,Abundant,FM,0.0942428394060063
+cross_hindlimb_sc_st,fibroblast of dermis,scMuLan,Abundant,FM,0.1111947166308561
+cross_hindlimb_sc_st,hypertrophic chondrocyte,scMuLan,Rare,FM,0.0022883295194508
+cross_hindlimb_sc_st,macrophage,scMuLan,Rare,FM,0.0
+cross_hindlimb_sc_st,megakaryocyte,scMuLan,Rare,FM,0.0839261517615176
+cross_hindlimb_sc_st,mesenchymal cell,scMuLan,Abundant,FM,0.4938274321045702
+cross_hindlimb_sc_st,muscle cell,scMuLan,Abundant,FM,0.1428824735785252
+cross_hindlimb_sc_st,osteoblast,scMuLan,Abundant,FM,0.0037491139464823
+cross_hindlimb_sc_st,pericyte,scMuLan,Medium,FM,0.3682999685867783
+cross_hindlimb_sc_st,peridermal cell,scMuLan,Medium,FM,0.0235626368137233
+cross_hindlimb_sc_st,primitive red blood cell,scMuLan,Medium,FM,0.6485688232508848
+cross_hindlimb_sc_st,reticulocyte,scMuLan,Rare,FM,0.0505854818406139
+cross_hindlimb_sc_st,skeletal muscle myoblast,scMuLan,Abundant,FM,0.4772158968095905
+cross_hindlimb_sc_st,smooth muscle cell,scMuLan,Medium,FM,0.0674750016860854
+cross_hindlimb_sc_st,tendon cell,scMuLan,Rare,FM,0.1204177478983705
+cross_hindlimb_sc_st,vein endothelial cell,scMuLan,Medium,FM,0.0608239916156302
+cross_hindlimb_sc_st,Schwann cell,CellPLM,Medium,FM,0.670153284821991
+cross_hindlimb_sc_st,articular chondrocyte,CellPLM,Rare,FM,0.1629923526625457
+cross_hindlimb_sc_st,basal cell,CellPLM,Medium,FM,0.1167472662317527
+cross_hindlimb_sc_st,chondroblast,CellPLM,Abundant,FM,0.1828167038336907
+cross_hindlimb_sc_st,chondrocyte,CellPLM,Abundant,FM,0.074784354510081
+cross_hindlimb_sc_st,connective tissue cell,CellPLM,Medium,FM,0.0472985465306012
+cross_hindlimb_sc_st,conventional dendritic cell,CellPLM,Rare,FM,0.0
+cross_hindlimb_sc_st,endothelial cell of artery,CellPLM,Rare,FM,0.307528912417365
+cross_hindlimb_sc_st,endothelial cell of lymphatic vessel,CellPLM,Rare,FM,0.0166666666666666
+cross_hindlimb_sc_st,fibroblast,CellPLM,Abundant,FM,0.493004462020678
+cross_hindlimb_sc_st,fibroblast of dermis,CellPLM,Abundant,FM,0.1379342784709342
+cross_hindlimb_sc_st,hypertrophic chondrocyte,CellPLM,Rare,FM,0.0223277101793725
+cross_hindlimb_sc_st,macrophage,CellPLM,Rare,FM,0.1561693968619577
+cross_hindlimb_sc_st,megakaryocyte,CellPLM,Rare,FM,0.0427519331394711
+cross_hindlimb_sc_st,mesenchymal cell,CellPLM,Abundant,FM,0.5384794434963498
+cross_hindlimb_sc_st,muscle cell,CellPLM,Abundant,FM,0.9083383858105284
+cross_hindlimb_sc_st,osteoblast,CellPLM,Abundant,FM,0.0343876447636706
+cross_hindlimb_sc_st,pericyte,CellPLM,Medium,FM,0.4001979573361419
+cross_hindlimb_sc_st,peridermal cell,CellPLM,Medium,FM,0.6300841474996522
+cross_hindlimb_sc_st,primitive red blood cell,CellPLM,Medium,FM,0.2001432991264339
+cross_hindlimb_sc_st,reticulocyte,CellPLM,Rare,FM,0.0914128231776669
+cross_hindlimb_sc_st,skeletal muscle myoblast,CellPLM,Abundant,FM,0.2170961804232936
+cross_hindlimb_sc_st,smooth muscle cell,CellPLM,Medium,FM,0.4086511108081521
+cross_hindlimb_sc_st,tendon cell,CellPLM,Rare,FM,0.106100218707738
+cross_hindlimb_sc_st,vein endothelial cell,CellPLM,Medium,FM,0.2684322747695623
+cross_hindlimb_sc_st,Schwann cell,UCE,Medium,FM,0.7719227309644943
+cross_hindlimb_sc_st,articular chondrocyte,UCE,Rare,FM,0.1499360571417525
+cross_hindlimb_sc_st,basal cell,UCE,Medium,FM,0.2685608688013562
+cross_hindlimb_sc_st,chondroblast,UCE,Abundant,FM,0.1301289578058691
+cross_hindlimb_sc_st,chondrocyte,UCE,Abundant,FM,0.1861039607840489
+cross_hindlimb_sc_st,connective tissue cell,UCE,Medium,FM,0.2272541291614482
+cross_hindlimb_sc_st,conventional dendritic cell,UCE,Rare,FM,0.0
+cross_hindlimb_sc_st,endothelial cell of artery,UCE,Rare,FM,0.3578693289810354
+cross_hindlimb_sc_st,endothelial cell of lymphatic vessel,UCE,Rare,FM,0.2823143097481992
+cross_hindlimb_sc_st,fibroblast,UCE,Abundant,FM,0.5652880630839957
+cross_hindlimb_sc_st,fibroblast of dermis,UCE,Abundant,FM,0.1782674352093717
+cross_hindlimb_sc_st,hypertrophic chondrocyte,UCE,Rare,FM,0.0028190087741429
+cross_hindlimb_sc_st,macrophage,UCE,Rare,FM,0.1992764089480557
+cross_hindlimb_sc_st,megakaryocyte,UCE,Rare,FM,0.0544871794871794
+cross_hindlimb_sc_st,mesenchymal cell,UCE,Abundant,FM,0.6943092863923516
+cross_hindlimb_sc_st,muscle cell,UCE,Abundant,FM,0.4718132210513557
+cross_hindlimb_sc_st,osteoblast,UCE,Abundant,FM,0.0966213031611541
+cross_hindlimb_sc_st,pericyte,UCE,Medium,FM,0.1789494653877467
+cross_hindlimb_sc_st,peridermal cell,UCE,Medium,FM,0.6938254284358373
+cross_hindlimb_sc_st,primitive red blood cell,UCE,Medium,FM,0.3133082194213066
+cross_hindlimb_sc_st,reticulocyte,UCE,Rare,FM,0.0582180837161857
+cross_hindlimb_sc_st,skeletal muscle myoblast,UCE,Abundant,FM,0.2851328308170041
+cross_hindlimb_sc_st,smooth muscle cell,UCE,Medium,FM,0.2864752866516715
+cross_hindlimb_sc_st,tendon cell,UCE,Rare,FM,0.1316828080887559
+cross_hindlimb_sc_st,vein endothelial cell,UCE,Medium,FM,0.4481369752229235
+cross_hindlimb_sc_st,Schwann cell,Geneformer,Medium,FM,0.005470629181896
+cross_hindlimb_sc_st,articular chondrocyte,Geneformer,Rare,FM,0.0138602657742706
+cross_hindlimb_sc_st,basal cell,Geneformer,Medium,FM,0.0180785895971576
+cross_hindlimb_sc_st,chondroblast,Geneformer,Abundant,FM,0.3208165122708969
+cross_hindlimb_sc_st,chondrocyte,Geneformer,Abundant,FM,0.0248737505609151
+cross_hindlimb_sc_st,connective tissue cell,Geneformer,Medium,FM,0.0080486768716695
+cross_hindlimb_sc_st,conventional dendritic cell,Geneformer,Rare,FM,0.0
+cross_hindlimb_sc_st,endothelial cell of artery,Geneformer,Rare,FM,0.1006756789554126
+cross_hindlimb_sc_st,endothelial cell of lymphatic vessel,Geneformer,Rare,FM,0.020679012345679
+cross_hindlimb_sc_st,fibroblast,Geneformer,Abundant,FM,0.0582106453575551
+cross_hindlimb_sc_st,fibroblast of dermis,Geneformer,Abundant,FM,0.4702035394192059
+cross_hindlimb_sc_st,hypertrophic chondrocyte,Geneformer,Rare,FM,0.0
+cross_hindlimb_sc_st,macrophage,Geneformer,Rare,FM,0.0
+cross_hindlimb_sc_st,megakaryocyte,Geneformer,Rare,FM,0.0325287090301319
+cross_hindlimb_sc_st,mesenchymal cell,Geneformer,Abundant,FM,0.1835364605547664
+cross_hindlimb_sc_st,muscle cell,Geneformer,Abundant,FM,0.000399167657795
+cross_hindlimb_sc_st,osteoblast,Geneformer,Abundant,FM,0.068659716481663
+cross_hindlimb_sc_st,pericyte,Geneformer,Medium,FM,0.1232160175702551
+cross_hindlimb_sc_st,peridermal cell,Geneformer,Medium,FM,0.1170208553523559
+cross_hindlimb_sc_st,primitive red blood cell,Geneformer,Medium,FM,0.0736783741701142
+cross_hindlimb_sc_st,reticulocyte,Geneformer,Rare,FM,0.1177665116219206
+cross_hindlimb_sc_st,skeletal muscle myoblast,Geneformer,Abundant,FM,0.2494819507172977
+cross_hindlimb_sc_st,smooth muscle cell,Geneformer,Medium,FM,0.0140823174102744
+cross_hindlimb_sc_st,tendon cell,Geneformer,Rare,FM,0.0011240501159939
+cross_hindlimb_sc_st,vein endothelial cell,Geneformer,Medium,FM,0.0
+cross_hindlimb_sc_st,Schwann cell,PCA,Medium,TM,0.0189551068307462
+cross_hindlimb_sc_st,articular chondrocyte,PCA,Rare,TM,0.0375157012205688
+cross_hindlimb_sc_st,basal cell,PCA,Medium,TM,0.0595469009642674
+cross_hindlimb_sc_st,chondroblast,PCA,Abundant,TM,0.2154917571450309
+cross_hindlimb_sc_st,chondrocyte,PCA,Abundant,TM,0.0932219305611783
+cross_hindlimb_sc_st,connective tissue cell,PCA,Medium,TM,0.4481599628552449
+cross_hindlimb_sc_st,conventional dendritic cell,PCA,Rare,TM,0.0
+cross_hindlimb_sc_st,endothelial cell of artery,PCA,Rare,TM,0.0184311454938726
+cross_hindlimb_sc_st,endothelial cell of lymphatic vessel,PCA,Rare,TM,0.0328657228657228
+cross_hindlimb_sc_st,fibroblast,PCA,Abundant,TM,0.2615642942116641
+cross_hindlimb_sc_st,fibroblast of dermis,PCA,Abundant,TM,0.2618305596141851
+cross_hindlimb_sc_st,hypertrophic chondrocyte,PCA,Rare,TM,0.0
+cross_hindlimb_sc_st,macrophage,PCA,Rare,TM,0.0
+cross_hindlimb_sc_st,megakaryocyte,PCA,Rare,TM,0.0
+cross_hindlimb_sc_st,mesenchymal cell,PCA,Abundant,TM,0.4805969796084983
+cross_hindlimb_sc_st,muscle cell,PCA,Abundant,TM,0.169539780275649
+cross_hindlimb_sc_st,osteoblast,PCA,Abundant,TM,0.0013354216988727
+cross_hindlimb_sc_st,pericyte,PCA,Medium,TM,0.0449623678397698
+cross_hindlimb_sc_st,peridermal cell,PCA,Medium,TM,0.1054669432385044
+cross_hindlimb_sc_st,primitive red blood cell,PCA,Medium,TM,0.9603009343610166
+cross_hindlimb_sc_st,reticulocyte,PCA,Rare,TM,0.7959227508838416
+cross_hindlimb_sc_st,skeletal muscle myoblast,PCA,Abundant,TM,0.7083811565545141
+cross_hindlimb_sc_st,smooth muscle cell,PCA,Medium,TM,0.0643338914241222
+cross_hindlimb_sc_st,tendon cell,PCA,Rare,TM,0.1048099022683555
+cross_hindlimb_sc_st,vein endothelial cell,PCA,Medium,TM,0.0
+cross_hindlimb_sc_st,Schwann cell,CellBlast,Medium,TM,0.223942861061129
+cross_hindlimb_sc_st,articular chondrocyte,CellBlast,Rare,TM,0.0940700281195913
+cross_hindlimb_sc_st,basal cell,CellBlast,Medium,TM,0.1692913044138088
+cross_hindlimb_sc_st,chondroblast,CellBlast,Abundant,TM,0.0050855157843719
+cross_hindlimb_sc_st,chondrocyte,CellBlast,Abundant,TM,0.1893610013685986
+cross_hindlimb_sc_st,connective tissue cell,CellBlast,Medium,TM,0.0298110761081366
+cross_hindlimb_sc_st,conventional dendritic cell,CellBlast,Rare,TM,0.0
+cross_hindlimb_sc_st,endothelial cell of artery,CellBlast,Rare,TM,0.1491361288561355
+cross_hindlimb_sc_st,endothelial cell of lymphatic vessel,CellBlast,Rare,TM,0.1226548359987376
+cross_hindlimb_sc_st,fibroblast,CellBlast,Abundant,TM,0.16284618900174
+cross_hindlimb_sc_st,fibroblast of dermis,CellBlast,Abundant,TM,0.200660530621389
+cross_hindlimb_sc_st,hypertrophic chondrocyte,CellBlast,Rare,TM,0.0
+cross_hindlimb_sc_st,macrophage,CellBlast,Rare,TM,0.0457812591358309
+cross_hindlimb_sc_st,megakaryocyte,CellBlast,Rare,TM,0.0
+cross_hindlimb_sc_st,mesenchymal cell,CellBlast,Abundant,TM,0.6527218798959735
+cross_hindlimb_sc_st,muscle cell,CellBlast,Abundant,TM,0.1356227767041694
+cross_hindlimb_sc_st,osteoblast,CellBlast,Abundant,TM,0.2137469444403481
+cross_hindlimb_sc_st,pericyte,CellBlast,Medium,TM,0.2277414012271613
+cross_hindlimb_sc_st,peridermal cell,CellBlast,Medium,TM,0.15830539699045
+cross_hindlimb_sc_st,primitive red blood cell,CellBlast,Medium,TM,0.0706523886207476
+cross_hindlimb_sc_st,reticulocyte,CellBlast,Rare,TM,0.0295948921241992
+cross_hindlimb_sc_st,skeletal muscle myoblast,CellBlast,Abundant,TM,0.6960234009411489
+cross_hindlimb_sc_st,smooth muscle cell,CellBlast,Medium,TM,0.0218257794089132
+cross_hindlimb_sc_st,tendon cell,CellBlast,Rare,TM,0.0572451462183951
+cross_hindlimb_sc_st,vein endothelial cell,CellBlast,Medium,TM,0.5730288920334309
+cross_hindlimb_sc_st,Schwann cell,scVI,Medium,TM,0.9069001232857776
+cross_hindlimb_sc_st,articular chondrocyte,scVI,Rare,TM,0.4573918841396692
+cross_hindlimb_sc_st,basal cell,scVI,Medium,TM,0.4868828892330711
+cross_hindlimb_sc_st,chondroblast,scVI,Abundant,TM,0.1024043769751259
+cross_hindlimb_sc_st,chondrocyte,scVI,Abundant,TM,0.3684162321726336
+cross_hindlimb_sc_st,connective tissue cell,scVI,Medium,TM,0.5158640371387049
+cross_hindlimb_sc_st,conventional dendritic cell,scVI,Rare,TM,0.0
+cross_hindlimb_sc_st,endothelial cell of artery,scVI,Rare,TM,0.2069565139046863
+cross_hindlimb_sc_st,endothelial cell of lymphatic vessel,scVI,Rare,TM,0.2032442585232273
+cross_hindlimb_sc_st,fibroblast,scVI,Abundant,TM,0.5526796848767732
+cross_hindlimb_sc_st,fibroblast of dermis,scVI,Abundant,TM,0.4704006530697883
+cross_hindlimb_sc_st,hypertrophic chondrocyte,scVI,Rare,TM,0.001207729468599
+cross_hindlimb_sc_st,macrophage,scVI,Rare,TM,0.1644137284424793
+cross_hindlimb_sc_st,megakaryocyte,scVI,Rare,TM,0.2715821560668052
+cross_hindlimb_sc_st,mesenchymal cell,scVI,Abundant,TM,0.7416853402672539
+cross_hindlimb_sc_st,muscle cell,scVI,Abundant,TM,0.5094577590300435
+cross_hindlimb_sc_st,osteoblast,scVI,Abundant,TM,0.1460445870267114
+cross_hindlimb_sc_st,pericyte,scVI,Medium,TM,0.1861533394646942
+cross_hindlimb_sc_st,peridermal cell,scVI,Medium,TM,0.9365009253011224
+cross_hindlimb_sc_st,primitive red blood cell,scVI,Medium,TM,0.474388131996435
+cross_hindlimb_sc_st,reticulocyte,scVI,Rare,TM,0.3451942185847088
+cross_hindlimb_sc_st,skeletal muscle myoblast,scVI,Abundant,TM,0.2985933072021614
+cross_hindlimb_sc_st,smooth muscle cell,scVI,Medium,TM,0.2414760652054486
+cross_hindlimb_sc_st,tendon cell,scVI,Rare,TM,0.181603704458881
+cross_hindlimb_sc_st,vein endothelial cell,scVI,Medium,TM,0.7677834088813164
+cross_hindlimb_sc_st,Schwann cell,LDVAE,Medium,TM,0.8345767285044168
+cross_hindlimb_sc_st,articular chondrocyte,LDVAE,Rare,TM,0.2501591037781313
+cross_hindlimb_sc_st,basal cell,LDVAE,Medium,TM,0.3580500040898116
+cross_hindlimb_sc_st,chondroblast,LDVAE,Abundant,TM,0.2244467065767922
+cross_hindlimb_sc_st,chondrocyte,LDVAE,Abundant,TM,0.2796177647254177
+cross_hindlimb_sc_st,connective tissue cell,LDVAE,Medium,TM,0.3087150482780655
+cross_hindlimb_sc_st,conventional dendritic cell,LDVAE,Rare,TM,0.0
+cross_hindlimb_sc_st,endothelial cell of artery,LDVAE,Rare,TM,0.0472087344866119
+cross_hindlimb_sc_st,endothelial cell of lymphatic vessel,LDVAE,Rare,TM,0.1223225997419545
+cross_hindlimb_sc_st,fibroblast,LDVAE,Abundant,TM,0.5545154694627649
+cross_hindlimb_sc_st,fibroblast of dermis,LDVAE,Abundant,TM,0.1087234182711093
+cross_hindlimb_sc_st,hypertrophic chondrocyte,LDVAE,Rare,TM,0.0
+cross_hindlimb_sc_st,macrophage,LDVAE,Rare,TM,0.0535241704085511
+cross_hindlimb_sc_st,megakaryocyte,LDVAE,Rare,TM,0.0159595959595959
+cross_hindlimb_sc_st,mesenchymal cell,LDVAE,Abundant,TM,0.6810028371988057
+cross_hindlimb_sc_st,muscle cell,LDVAE,Abundant,TM,0.3729097920028255
+cross_hindlimb_sc_st,osteoblast,LDVAE,Abundant,TM,0.0326803527648783
+cross_hindlimb_sc_st,pericyte,LDVAE,Medium,TM,0.3840764586266308
+cross_hindlimb_sc_st,peridermal cell,LDVAE,Medium,TM,0.7793676072247077
+cross_hindlimb_sc_st,primitive red blood cell,LDVAE,Medium,TM,0.19603999346168
+cross_hindlimb_sc_st,reticulocyte,LDVAE,Rare,TM,0.2321614556292559
+cross_hindlimb_sc_st,skeletal muscle myoblast,LDVAE,Abundant,TM,0.3075085889463064
+cross_hindlimb_sc_st,smooth muscle cell,LDVAE,Medium,TM,0.4487773146002212
+cross_hindlimb_sc_st,tendon cell,LDVAE,Rare,TM,0.1199904248814303
+cross_hindlimb_sc_st,vein endothelial cell,LDVAE,Medium,TM,0.0265699098424171
+cross_hindlimb_sc_st,Schwann cell,CellFishing.jl,Medium,TM,0.8939678654580514
+cross_hindlimb_sc_st,articular chondrocyte,CellFishing.jl,Rare,TM,0.4237473654030841
+cross_hindlimb_sc_st,basal cell,CellFishing.jl,Medium,TM,0.6416169552713114
+cross_hindlimb_sc_st,chondroblast,CellFishing.jl,Abundant,TM,0.3448792676513758
+cross_hindlimb_sc_st,chondrocyte,CellFishing.jl,Abundant,TM,0.4374448480958482
+cross_hindlimb_sc_st,connective tissue cell,CellFishing.jl,Medium,TM,0.7320351703226239
+cross_hindlimb_sc_st,conventional dendritic cell,CellFishing.jl,Rare,TM,0.9959227331080444
+cross_hindlimb_sc_st,endothelial cell of artery,CellFishing.jl,Rare,TM,0.6756001503607488
+cross_hindlimb_sc_st,endothelial cell of lymphatic vessel,CellFishing.jl,Rare,TM,0.8907762361523952
+cross_hindlimb_sc_st,fibroblast,CellFishing.jl,Abundant,TM,0.5698856775154197
+cross_hindlimb_sc_st,fibroblast of dermis,CellFishing.jl,Abundant,TM,0.3327842776531307
+cross_hindlimb_sc_st,hypertrophic chondrocyte,CellFishing.jl,Rare,TM,0.0434782608695652
+cross_hindlimb_sc_st,macrophage,CellFishing.jl,Rare,TM,0.6434552096838059
+cross_hindlimb_sc_st,megakaryocyte,CellFishing.jl,Rare,TM,0.3521729079268762
+cross_hindlimb_sc_st,mesenchymal cell,CellFishing.jl,Abundant,TM,0.7281452002959397
+cross_hindlimb_sc_st,muscle cell,CellFishing.jl,Abundant,TM,0.7768727074778817
+cross_hindlimb_sc_st,osteoblast,CellFishing.jl,Abundant,TM,0.1247517784329431
+cross_hindlimb_sc_st,pericyte,CellFishing.jl,Medium,TM,0.1426177899617537
+cross_hindlimb_sc_st,peridermal cell,CellFishing.jl,Medium,TM,0.8527346569421018
+cross_hindlimb_sc_st,primitive red blood cell,CellFishing.jl,Medium,TM,0.8689489670091372
+cross_hindlimb_sc_st,reticulocyte,CellFishing.jl,Rare,TM,0.5321976807737278
+cross_hindlimb_sc_st,skeletal muscle myoblast,CellFishing.jl,Abundant,TM,0.3562280538144596
+cross_hindlimb_sc_st,smooth muscle cell,CellFishing.jl,Medium,TM,0.192189715072581
+cross_hindlimb_sc_st,tendon cell,CellFishing.jl,Rare,TM,0.1881426181177287
+cross_hindlimb_sc_st,vein endothelial cell,CellFishing.jl,Medium,TM,0.7356990293543186
+cross_species_human_mouse_cere,Bergmann glial cell,SCimilarity,Medium,FM,0.7159638180638854
+cross_species_human_mouse_cere,GABAergic neuron,SCimilarity,Medium,FM,0.1944425352237962
+cross_species_human_mouse_cere,Purkinje cell,SCimilarity,Abundant,FM,0.5941298590926087
+cross_species_human_mouse_cere,brain vascular cell,SCimilarity,Rare,FM,0.6974363812600536
+cross_species_human_mouse_cere,central nervous system macrophage,SCimilarity,Rare,FM,0.0487366301892734
+cross_species_human_mouse_cere,cerebellar granule cell,SCimilarity,Abundant,FM,0.6903585921011153
+cross_species_human_mouse_cere,cerebellar granule cell precursor,SCimilarity,Medium,FM,0.125214412265173
+cross_species_human_mouse_cere,erythroid lineage cell,SCimilarity,Rare,FM,0.0858991713335938
+cross_species_human_mouse_cere,glioblast,SCimilarity,Rare,FM,0.2804052644519967
+cross_species_human_mouse_cere,glutamatergic neuron,SCimilarity,Medium,FM,0.0474214081658134
+cross_species_human_mouse_cere,immature astrocyte,SCimilarity,Rare,FM,0.0549265680625629
+cross_species_human_mouse_cere,interneuron,SCimilarity,Medium,FM,0.2917747644734809
+cross_species_human_mouse_cere,macroglial cell,SCimilarity,Abundant,FM,0.8502587177307231
+cross_species_human_mouse_cere,meningeal macrophage,SCimilarity,Rare,FM,0.4418212810082166
+cross_species_human_mouse_cere,microglial cell,SCimilarity,Medium,FM,0.6441422734311976
+cross_species_human_mouse_cere,neuroblast (sensu Vertebrata),SCimilarity,Abundant,FM,0.4309672896412286
+cross_species_human_mouse_cere,noradrenergic cell,SCimilarity,Rare,FM,0.0050011486771068
+cross_species_human_mouse_cere,oligodendrocyte,SCimilarity,Abundant,FM,0.2420971683468742
+cross_species_human_mouse_cere,unipolar brush cell,SCimilarity,Medium,FM,0.1454491962174872
+cross_species_human_mouse_cere,unknown,SCimilarity,Abundant,FM,0.1883408384852926
+cross_species_human_mouse_cere,Bergmann glial cell,scGPT,Medium,FM,0.6677686765094998
+cross_species_human_mouse_cere,GABAergic neuron,scGPT,Medium,FM,0.4906003746917247
+cross_species_human_mouse_cere,Purkinje cell,scGPT,Abundant,FM,0.6973348684135865
+cross_species_human_mouse_cere,brain vascular cell,scGPT,Rare,FM,0.5516020359548257
+cross_species_human_mouse_cere,central nervous system macrophage,scGPT,Rare,FM,0.0514223768053147
+cross_species_human_mouse_cere,cerebellar granule cell,scGPT,Abundant,FM,0.8576633890657165
+cross_species_human_mouse_cere,cerebellar granule cell precursor,scGPT,Medium,FM,0.2756488921546152
+cross_species_human_mouse_cere,erythroid lineage cell,scGPT,Rare,FM,0.0898994369278912
+cross_species_human_mouse_cere,glioblast,scGPT,Rare,FM,0.4503719065811562
+cross_species_human_mouse_cere,glutamatergic neuron,scGPT,Medium,FM,0.2090185571964823
+cross_species_human_mouse_cere,immature astrocyte,scGPT,Rare,FM,0.0193806988469339
+cross_species_human_mouse_cere,interneuron,scGPT,Medium,FM,0.6870210542196977
+cross_species_human_mouse_cere,macroglial cell,scGPT,Abundant,FM,0.8404263076772878
+cross_species_human_mouse_cere,meningeal macrophage,scGPT,Rare,FM,0.2377189412337227
+cross_species_human_mouse_cere,microglial cell,scGPT,Medium,FM,0.6012124011414631
+cross_species_human_mouse_cere,neuroblast (sensu Vertebrata),scGPT,Abundant,FM,0.5071597262994743
+cross_species_human_mouse_cere,noradrenergic cell,scGPT,Rare,FM,0.0
+cross_species_human_mouse_cere,oligodendrocyte,scGPT,Abundant,FM,0.1674795219763687
+cross_species_human_mouse_cere,unipolar brush cell,scGPT,Medium,FM,0.2142932525642148
+cross_species_human_mouse_cere,unknown,scGPT,Abundant,FM,0.3194685457758358
+cross_species_human_mouse_cere,Bergmann glial cell,scFoundation,Medium,FM,0.931735354184455
+cross_species_human_mouse_cere,GABAergic neuron,scFoundation,Medium,FM,0.2924533695060261
+cross_species_human_mouse_cere,Purkinje cell,scFoundation,Abundant,FM,0.6955740834440979
+cross_species_human_mouse_cere,brain vascular cell,scFoundation,Rare,FM,0.5861348446541005
+cross_species_human_mouse_cere,central nervous system macrophage,scFoundation,Rare,FM,0.0534361496734069
+cross_species_human_mouse_cere,cerebellar granule cell,scFoundation,Abundant,FM,0.7343867875905632
+cross_species_human_mouse_cere,cerebellar granule cell precursor,scFoundation,Medium,FM,0.2541476962731758
+cross_species_human_mouse_cere,erythroid lineage cell,scFoundation,Rare,FM,0.0171194272066295
+cross_species_human_mouse_cere,glioblast,scFoundation,Rare,FM,0.2881113317572563
+cross_species_human_mouse_cere,glutamatergic neuron,scFoundation,Medium,FM,0.1123586691114409
+cross_species_human_mouse_cere,immature astrocyte,scFoundation,Rare,FM,0.0097900086435898
+cross_species_human_mouse_cere,interneuron,scFoundation,Medium,FM,0.4147474867928019
+cross_species_human_mouse_cere,macroglial cell,scFoundation,Abundant,FM,0.8683842255870268
+cross_species_human_mouse_cere,meningeal macrophage,scFoundation,Rare,FM,0.2352190541812609
+cross_species_human_mouse_cere,microglial cell,scFoundation,Medium,FM,0.7148162289805113
+cross_species_human_mouse_cere,neuroblast (sensu Vertebrata),scFoundation,Abundant,FM,0.6025970376757325
+cross_species_human_mouse_cere,noradrenergic cell,scFoundation,Rare,FM,0.0
+cross_species_human_mouse_cere,oligodendrocyte,scFoundation,Abundant,FM,0.1973306703764198
+cross_species_human_mouse_cere,unipolar brush cell,scFoundation,Medium,FM,0.2130382452779211
+cross_species_human_mouse_cere,unknown,scFoundation,Abundant,FM,0.1733189842737713
+cross_species_human_mouse_cere,Bergmann glial cell,scMuLan,Medium,FM,0.495228880709508
+cross_species_human_mouse_cere,GABAergic neuron,scMuLan,Medium,FM,0.5223602824315856
+cross_species_human_mouse_cere,Purkinje cell,scMuLan,Abundant,FM,0.749885455266763
+cross_species_human_mouse_cere,brain vascular cell,scMuLan,Rare,FM,0.420283878794542
+cross_species_human_mouse_cere,central nervous system macrophage,scMuLan,Rare,FM,0.037151853658471
+cross_species_human_mouse_cere,cerebellar granule cell,scMuLan,Abundant,FM,0.7959486022928857
+cross_species_human_mouse_cere,cerebellar granule cell precursor,scMuLan,Medium,FM,0.1632544120689559
+cross_species_human_mouse_cere,erythroid lineage cell,scMuLan,Rare,FM,0.0607557590255885
+cross_species_human_mouse_cere,glioblast,scMuLan,Rare,FM,0.2011851590339753
+cross_species_human_mouse_cere,glutamatergic neuron,scMuLan,Medium,FM,0.3824995181565306
+cross_species_human_mouse_cere,immature astrocyte,scMuLan,Rare,FM,0.0362918508092519
+cross_species_human_mouse_cere,interneuron,scMuLan,Medium,FM,0.4961691159815544
+cross_species_human_mouse_cere,macroglial cell,scMuLan,Abundant,FM,0.8156013152211562
+cross_species_human_mouse_cere,meningeal macrophage,scMuLan,Rare,FM,0.3648591960207248
+cross_species_human_mouse_cere,microglial cell,scMuLan,Medium,FM,0.6273315787556611
+cross_species_human_mouse_cere,neuroblast (sensu Vertebrata),scMuLan,Abundant,FM,0.5337748249687582
+cross_species_human_mouse_cere,noradrenergic cell,scMuLan,Rare,FM,0.0019159395336514
+cross_species_human_mouse_cere,oligodendrocyte,scMuLan,Abundant,FM,0.1691968067517776
+cross_species_human_mouse_cere,unipolar brush cell,scMuLan,Medium,FM,0.2719253595043862
+cross_species_human_mouse_cere,unknown,scMuLan,Abundant,FM,0.2892590137228278
+cross_species_human_mouse_cere,Bergmann glial cell,CellPLM,Medium,FM,0.8964341766326592
+cross_species_human_mouse_cere,GABAergic neuron,CellPLM,Medium,FM,0.4079877817845908
+cross_species_human_mouse_cere,Purkinje cell,CellPLM,Abundant,FM,0.1543490567807881
+cross_species_human_mouse_cere,brain vascular cell,CellPLM,Rare,FM,0.6030528067368898
+cross_species_human_mouse_cere,central nervous system macrophage,CellPLM,Rare,FM,0.0281378705241369
+cross_species_human_mouse_cere,cerebellar granule cell,CellPLM,Abundant,FM,0.6725294972687015
+cross_species_human_mouse_cere,cerebellar granule cell precursor,CellPLM,Medium,FM,0.2948142196489649
+cross_species_human_mouse_cere,erythroid lineage cell,CellPLM,Rare,FM,0.0536100170038295
+cross_species_human_mouse_cere,glioblast,CellPLM,Rare,FM,0.280053226189135
+cross_species_human_mouse_cere,glutamatergic neuron,CellPLM,Medium,FM,0.0857643487918929
+cross_species_human_mouse_cere,immature astrocyte,CellPLM,Rare,FM,0.0173479585095737
+cross_species_human_mouse_cere,interneuron,CellPLM,Medium,FM,0.2516313989309115
+cross_species_human_mouse_cere,macroglial cell,CellPLM,Abundant,FM,0.8400806721493169
+cross_species_human_mouse_cere,meningeal macrophage,CellPLM,Rare,FM,0.1798572874828142
+cross_species_human_mouse_cere,microglial cell,CellPLM,Medium,FM,0.7018560222292582
+cross_species_human_mouse_cere,neuroblast (sensu Vertebrata),CellPLM,Abundant,FM,0.4743298226022877
+cross_species_human_mouse_cere,noradrenergic cell,CellPLM,Rare,FM,0.0057543041753568
+cross_species_human_mouse_cere,oligodendrocyte,CellPLM,Abundant,FM,0.2114210072034296
+cross_species_human_mouse_cere,unipolar brush cell,CellPLM,Medium,FM,0.0614880457428437
+cross_species_human_mouse_cere,unknown,CellPLM,Abundant,FM,0.3827285729454221
+cross_species_human_mouse_cere,Bergmann glial cell,UCE,Medium,FM,0.861801140985339
+cross_species_human_mouse_cere,GABAergic neuron,UCE,Medium,FM,0.2326724098382327
+cross_species_human_mouse_cere,Purkinje cell,UCE,Abundant,FM,0.5274596613888282
+cross_species_human_mouse_cere,brain vascular cell,UCE,Rare,FM,0.6196273375524507
+cross_species_human_mouse_cere,central nervous system macrophage,UCE,Rare,FM,0.0355311555685085
+cross_species_human_mouse_cere,cerebellar granule cell,UCE,Abundant,FM,0.8384486270237032
+cross_species_human_mouse_cere,cerebellar granule cell precursor,UCE,Medium,FM,0.3028973580528262
+cross_species_human_mouse_cere,erythroid lineage cell,UCE,Rare,FM,0.0284413337438216
+cross_species_human_mouse_cere,glioblast,UCE,Rare,FM,0.2089791762914568
+cross_species_human_mouse_cere,glutamatergic neuron,UCE,Medium,FM,0.0981767545077173
+cross_species_human_mouse_cere,immature astrocyte,UCE,Rare,FM,0.027700129524912
+cross_species_human_mouse_cere,interneuron,UCE,Medium,FM,0.4024020940408816
+cross_species_human_mouse_cere,macroglial cell,UCE,Abundant,FM,0.8618202543498035
+cross_species_human_mouse_cere,meningeal macrophage,UCE,Rare,FM,0.2425796954468802
+cross_species_human_mouse_cere,microglial cell,UCE,Medium,FM,0.6556216403481978
+cross_species_human_mouse_cere,neuroblast (sensu Vertebrata),UCE,Abundant,FM,0.437140135019141
+cross_species_human_mouse_cere,noradrenergic cell,UCE,Rare,FM,0.0006562065385594
+cross_species_human_mouse_cere,oligodendrocyte,UCE,Abundant,FM,0.222831744758889
+cross_species_human_mouse_cere,unipolar brush cell,UCE,Medium,FM,0.1632119298943351
+cross_species_human_mouse_cere,unknown,UCE,Abundant,FM,0.200879159424717
+cross_species_human_mouse_cere,Bergmann glial cell,Geneformer,Medium,FM,0.5467315360637595
+cross_species_human_mouse_cere,GABAergic neuron,Geneformer,Medium,FM,0.508174373059581
+cross_species_human_mouse_cere,Purkinje cell,Geneformer,Abundant,FM,0.77876096119903
+cross_species_human_mouse_cere,brain vascular cell,Geneformer,Rare,FM,0.2739121968881337
+cross_species_human_mouse_cere,central nervous system macrophage,Geneformer,Rare,FM,0.0210473277786931
+cross_species_human_mouse_cere,cerebellar granule cell,Geneformer,Abundant,FM,0.8074650962683468
+cross_species_human_mouse_cere,cerebellar granule cell precursor,Geneformer,Medium,FM,0.1737096674961133
+cross_species_human_mouse_cere,erythroid lineage cell,Geneformer,Rare,FM,0.0496964984265321
+cross_species_human_mouse_cere,glioblast,Geneformer,Rare,FM,0.130569514290488
+cross_species_human_mouse_cere,glutamatergic neuron,Geneformer,Medium,FM,0.1837827821874972
+cross_species_human_mouse_cere,immature astrocyte,Geneformer,Rare,FM,0.0170812335593359
+cross_species_human_mouse_cere,interneuron,Geneformer,Medium,FM,0.485249223446945
+cross_species_human_mouse_cere,macroglial cell,Geneformer,Abundant,FM,0.6971283670920847
+cross_species_human_mouse_cere,meningeal macrophage,Geneformer,Rare,FM,0.1359350544065717
+cross_species_human_mouse_cere,microglial cell,Geneformer,Medium,FM,0.5405460567530449
+cross_species_human_mouse_cere,neuroblast (sensu Vertebrata),Geneformer,Abundant,FM,0.4223845496140863
+cross_species_human_mouse_cere,noradrenergic cell,Geneformer,Rare,FM,0.0
+cross_species_human_mouse_cere,oligodendrocyte,Geneformer,Abundant,FM,0.1679562459279879
+cross_species_human_mouse_cere,unipolar brush cell,Geneformer,Medium,FM,0.4273979751362173
+cross_species_human_mouse_cere,unknown,Geneformer,Abundant,FM,0.2138333291508034
+cross_species_human_mouse_cere,Bergmann glial cell,PCA,Medium,TM,0.6534312278114456
+cross_species_human_mouse_cere,GABAergic neuron,PCA,Medium,TM,0.5133912842641917
+cross_species_human_mouse_cere,Purkinje cell,PCA,Abundant,TM,0.7560071174762216
+cross_species_human_mouse_cere,brain vascular cell,PCA,Rare,TM,0.1612506704050992
+cross_species_human_mouse_cere,central nervous system macrophage,PCA,Rare,TM,0.0198029043615383
+cross_species_human_mouse_cere,cerebellar granule cell,PCA,Abundant,TM,0.7649119645786561
+cross_species_human_mouse_cere,cerebellar granule cell precursor,PCA,Medium,TM,0.2065967063805209
+cross_species_human_mouse_cere,erythroid lineage cell,PCA,Rare,TM,0.0298761502806545
+cross_species_human_mouse_cere,glioblast,PCA,Rare,TM,0.1457393639170618
+cross_species_human_mouse_cere,glutamatergic neuron,PCA,Medium,TM,0.2534754830055139
+cross_species_human_mouse_cere,immature astrocyte,PCA,Rare,TM,0.0223108810473217
+cross_species_human_mouse_cere,interneuron,PCA,Medium,TM,0.6663299312551143
+cross_species_human_mouse_cere,macroglial cell,PCA,Abundant,TM,0.7174008225226249
+cross_species_human_mouse_cere,meningeal macrophage,PCA,Rare,TM,0.0800778191839695
+cross_species_human_mouse_cere,microglial cell,PCA,Medium,TM,0.5363008478287298
+cross_species_human_mouse_cere,neuroblast (sensu Vertebrata),PCA,Abundant,TM,0.7925776672370418
+cross_species_human_mouse_cere,noradrenergic cell,PCA,Rare,TM,0.0018315018315018
+cross_species_human_mouse_cere,oligodendrocyte,PCA,Abundant,TM,0.2553210540246058
+cross_species_human_mouse_cere,unipolar brush cell,PCA,Medium,TM,0.4914380715008957
+cross_species_human_mouse_cere,unknown,PCA,Abundant,TM,0.3048504921392724
+cross_species_human_mouse_cere,Bergmann glial cell,CellBlast,Medium,TM,0.4258445425358707
+cross_species_human_mouse_cere,GABAergic neuron,CellBlast,Medium,TM,0.5505922904836675
+cross_species_human_mouse_cere,Purkinje cell,CellBlast,Abundant,TM,0.9025733225578358
+cross_species_human_mouse_cere,brain vascular cell,CellBlast,Rare,TM,0.159972528681756
+cross_species_human_mouse_cere,central nervous system macrophage,CellBlast,Rare,TM,0.0110786012318076
+cross_species_human_mouse_cere,cerebellar granule cell,CellBlast,Abundant,TM,0.9030466584903764
+cross_species_human_mouse_cere,cerebellar granule cell precursor,CellBlast,Medium,TM,0.2370155643931074
+cross_species_human_mouse_cere,erythroid lineage cell,CellBlast,Rare,TM,0.0089695942034431
+cross_species_human_mouse_cere,glioblast,CellBlast,Rare,TM,0.1200872756745436
+cross_species_human_mouse_cere,glutamatergic neuron,CellBlast,Medium,TM,0.1835389699322253
+cross_species_human_mouse_cere,immature astrocyte,CellBlast,Rare,TM,0.0139239571055868
+cross_species_human_mouse_cere,interneuron,CellBlast,Medium,TM,0.7459442052107769
+cross_species_human_mouse_cere,macroglial cell,CellBlast,Abundant,TM,0.6505446402710646
+cross_species_human_mouse_cere,meningeal macrophage,CellBlast,Rare,TM,0.2032771048527288
+cross_species_human_mouse_cere,microglial cell,CellBlast,Medium,TM,0.7373169289546311
+cross_species_human_mouse_cere,neuroblast (sensu Vertebrata),CellBlast,Abundant,TM,0.5291673331477598
+cross_species_human_mouse_cere,noradrenergic cell,CellBlast,Rare,TM,0.0006313562214183
+cross_species_human_mouse_cere,oligodendrocyte,CellBlast,Abundant,TM,0.3216465478619318
+cross_species_human_mouse_cere,unipolar brush cell,CellBlast,Medium,TM,0.5440432938259252
+cross_species_human_mouse_cere,unknown,CellBlast,Abundant,TM,0.2191043497462682
+cross_species_human_mouse_cere,Bergmann glial cell,scVI,Medium,TM,0.8965879635675837
+cross_species_human_mouse_cere,GABAergic neuron,scVI,Medium,TM,0.5032898114040796
+cross_species_human_mouse_cere,Purkinje cell,scVI,Abundant,TM,0.6432961637678631
+cross_species_human_mouse_cere,brain vascular cell,scVI,Rare,TM,0.225090161896417
+cross_species_human_mouse_cere,central nervous system macrophage,scVI,Rare,TM,0.0176774107481515
+cross_species_human_mouse_cere,cerebellar granule cell,scVI,Abundant,TM,0.7690663488959765
+cross_species_human_mouse_cere,cerebellar granule cell precursor,scVI,Medium,TM,0.3110126372390353
+cross_species_human_mouse_cere,erythroid lineage cell,scVI,Rare,TM,0.0152073225305007
+cross_species_human_mouse_cere,glioblast,scVI,Rare,TM,0.4038458703647119
+cross_species_human_mouse_cere,glutamatergic neuron,scVI,Medium,TM,0.1863941220881783
+cross_species_human_mouse_cere,immature astrocyte,scVI,Rare,TM,0.023839713489494
+cross_species_human_mouse_cere,interneuron,scVI,Medium,TM,0.8429431072317811
+cross_species_human_mouse_cere,macroglial cell,scVI,Abundant,TM,0.8676277778274349
+cross_species_human_mouse_cere,meningeal macrophage,scVI,Rare,TM,0.1989169601928514
+cross_species_human_mouse_cere,microglial cell,scVI,Medium,TM,0.7566789430060183
+cross_species_human_mouse_cere,neuroblast (sensu Vertebrata),scVI,Abundant,TM,0.665584427467159
+cross_species_human_mouse_cere,noradrenergic cell,scVI,Rare,TM,0.0
+cross_species_human_mouse_cere,oligodendrocyte,scVI,Abundant,TM,0.3079017943664657
+cross_species_human_mouse_cere,unipolar brush cell,scVI,Medium,TM,0.626187081743613
+cross_species_human_mouse_cere,unknown,scVI,Abundant,TM,0.5116283473387839
+cross_species_human_mouse_cere,Bergmann glial cell,LDVAE,Medium,TM,0.35769286117754
+cross_species_human_mouse_cere,GABAergic neuron,LDVAE,Medium,TM,0.2653634978569484
+cross_species_human_mouse_cere,Purkinje cell,LDVAE,Abundant,TM,0.4143721530376902
+cross_species_human_mouse_cere,brain vascular cell,LDVAE,Rare,TM,0.3737851594751998
+cross_species_human_mouse_cere,central nervous system macrophage,LDVAE,Rare,TM,0.0171480499900749
+cross_species_human_mouse_cere,cerebellar granule cell,LDVAE,Abundant,TM,0.7256138071814153
+cross_species_human_mouse_cere,cerebellar granule cell precursor,LDVAE,Medium,TM,0.5977232277413363
+cross_species_human_mouse_cere,erythroid lineage cell,LDVAE,Rare,TM,0.0480568224250901
+cross_species_human_mouse_cere,glioblast,LDVAE,Rare,TM,0.2933088776841186
+cross_species_human_mouse_cere,glutamatergic neuron,LDVAE,Medium,TM,0.2657752383991006
+cross_species_human_mouse_cere,immature astrocyte,LDVAE,Rare,TM,0.0173587014766859
+cross_species_human_mouse_cere,interneuron,LDVAE,Medium,TM,0.773595716497133
+cross_species_human_mouse_cere,macroglial cell,LDVAE,Abundant,TM,0.7982132351938305
+cross_species_human_mouse_cere,meningeal macrophage,LDVAE,Rare,TM,0.267766781419051
+cross_species_human_mouse_cere,microglial cell,LDVAE,Medium,TM,0.7296476035860344
+cross_species_human_mouse_cere,neuroblast (sensu Vertebrata),LDVAE,Abundant,TM,0.5352203921080777
+cross_species_human_mouse_cere,noradrenergic cell,LDVAE,Rare,TM,0.0
+cross_species_human_mouse_cere,oligodendrocyte,LDVAE,Abundant,TM,0.2833601794739401
+cross_species_human_mouse_cere,unipolar brush cell,LDVAE,Medium,TM,0.2767970612684337
+cross_species_human_mouse_cere,unknown,LDVAE,Abundant,TM,0.3840964938669735
+cross_species_human_mouse_cere,Bergmann glial cell,CellFishing.jl,Medium,TM,0.8639366676082796
+cross_species_human_mouse_cere,GABAergic neuron,CellFishing.jl,Medium,TM,0.7541412367591023
+cross_species_human_mouse_cere,Purkinje cell,CellFishing.jl,Abundant,TM,0.7634033238637331
+cross_species_human_mouse_cere,brain vascular cell,CellFishing.jl,Rare,TM,0.3936773183996698
+cross_species_human_mouse_cere,central nervous system macrophage,CellFishing.jl,Rare,TM,0.0506082910930338
+cross_species_human_mouse_cere,cerebellar granule cell,CellFishing.jl,Abundant,TM,0.909205044646114
+cross_species_human_mouse_cere,cerebellar granule cell precursor,CellFishing.jl,Medium,TM,0.3843626625965155
+cross_species_human_mouse_cere,erythroid lineage cell,CellFishing.jl,Rare,TM,0.0818371284256879
+cross_species_human_mouse_cere,glioblast,CellFishing.jl,Rare,TM,0.5190231638549204
+cross_species_human_mouse_cere,glutamatergic neuron,CellFishing.jl,Medium,TM,0.4538624419349993
+cross_species_human_mouse_cere,immature astrocyte,CellFishing.jl,Rare,TM,0.0593438723378178
+cross_species_human_mouse_cere,interneuron,CellFishing.jl,Medium,TM,0.7006942419097564
+cross_species_human_mouse_cere,macroglial cell,CellFishing.jl,Abundant,TM,0.7331293213760475
+cross_species_human_mouse_cere,meningeal macrophage,CellFishing.jl,Rare,TM,0.5017524926600271
+cross_species_human_mouse_cere,microglial cell,CellFishing.jl,Medium,TM,0.6736743915650948
+cross_species_human_mouse_cere,neuroblast (sensu Vertebrata),CellFishing.jl,Abundant,TM,0.5779313523493833
+cross_species_human_mouse_cere,noradrenergic cell,CellFishing.jl,Rare,TM,0.0003052503052503
+cross_species_human_mouse_cere,oligodendrocyte,CellFishing.jl,Abundant,TM,0.3038603570544225
+cross_species_human_mouse_cere,unipolar brush cell,CellFishing.jl,Medium,TM,0.744293318971276
+cross_species_human_mouse_cere,unknown,CellFishing.jl,Abundant,TM,0.5255156123835993
+cross_species_human_mouse_clean,B cell,SCimilarity,Rare,FM,0.3186417111383662
+cross_species_human_mouse_clean,adipocyte,SCimilarity,Rare,FM,0.5495385305382706
+cross_species_human_mouse_clean,capillary endothelial cell,SCimilarity,Medium,FM,0.9890741821005502
+cross_species_human_mouse_clean,endothelial cell of artery,SCimilarity,Rare,FM,0.3937157556543898
+cross_species_human_mouse_clean,endothelial cell of lymphatic vessel,SCimilarity,Rare,FM,0.7617147725137077
+cross_species_human_mouse_clean,erythrocyte,SCimilarity,Rare,FM,0.0083180882078986
+cross_species_human_mouse_clean,fibroblast,SCimilarity,Abundant,FM,0.86562165873354
+cross_species_human_mouse_clean,macrophage,SCimilarity,Abundant,FM,0.901258485451125
+cross_species_human_mouse_clean,muscle cell,SCimilarity,Medium,FM,0.1380270781483616
+cross_species_human_mouse_clean,myelinating Schwann cell,SCimilarity,Medium,FM,0.6906818228768673
+cross_species_human_mouse_clean,non-myelinating Schwann cell,SCimilarity,Rare,FM,0.458154826592607
+cross_species_human_mouse_clean,pericyte,SCimilarity,Medium,FM,0.2899405153725301
+cross_species_human_mouse_clean,skeletal muscle satellite stem cell,SCimilarity,Abundant,FM,0.92018975901698
+cross_species_human_mouse_clean,smooth muscle cell,SCimilarity,Abundant,FM,0.9764988329394668
+cross_species_human_mouse_clean,tendon cell,SCimilarity,Medium,FM,0.3646140393572737
+cross_species_human_mouse_clean,type I muscle cell,SCimilarity,Abundant,FM,0.6995598154094456
+cross_species_human_mouse_clean,type II muscle cell,SCimilarity,Abundant,FM,0.9245346423589492
+cross_species_human_mouse_clean,vein endothelial cell,SCimilarity,Medium,FM,0.3948938647016354
+cross_species_human_mouse_clean,B cell,scGPT,Rare,FM,0.0805131353803974
+cross_species_human_mouse_clean,adipocyte,scGPT,Rare,FM,0.5958312596982009
+cross_species_human_mouse_clean,capillary endothelial cell,scGPT,Medium,FM,0.940742930574652
+cross_species_human_mouse_clean,endothelial cell of artery,scGPT,Rare,FM,0.1164853737147441
+cross_species_human_mouse_clean,endothelial cell of lymphatic vessel,scGPT,Rare,FM,0.1867525217024277
+cross_species_human_mouse_clean,erythrocyte,scGPT,Rare,FM,0.0329906968631134
+cross_species_human_mouse_clean,fibroblast,scGPT,Abundant,FM,0.8867017614770217
+cross_species_human_mouse_clean,macrophage,scGPT,Abundant,FM,0.8298345217907905
+cross_species_human_mouse_clean,muscle cell,scGPT,Medium,FM,0.1219735040799822
+cross_species_human_mouse_clean,myelinating Schwann cell,scGPT,Medium,FM,0.6332110833065896
+cross_species_human_mouse_clean,non-myelinating Schwann cell,scGPT,Rare,FM,0.1236812116625069
+cross_species_human_mouse_clean,pericyte,scGPT,Medium,FM,0.5410654812810114
+cross_species_human_mouse_clean,skeletal muscle satellite stem cell,scGPT,Abundant,FM,0.4982765327597755
+cross_species_human_mouse_clean,smooth muscle cell,scGPT,Abundant,FM,0.7043230272263669
+cross_species_human_mouse_clean,tendon cell,scGPT,Medium,FM,0.3266770401185773
+cross_species_human_mouse_clean,type I muscle cell,scGPT,Abundant,FM,0.7832365554695381
+cross_species_human_mouse_clean,type II muscle cell,scGPT,Abundant,FM,0.732604774692715
+cross_species_human_mouse_clean,vein endothelial cell,scGPT,Medium,FM,0.0833866511365099
+cross_species_human_mouse_clean,B cell,scFoundation,Rare,FM,0.2242197878091379
+cross_species_human_mouse_clean,adipocyte,scFoundation,Rare,FM,0.6469028245159814
+cross_species_human_mouse_clean,capillary endothelial cell,scFoundation,Medium,FM,0.9843349671831386
+cross_species_human_mouse_clean,endothelial cell of artery,scFoundation,Rare,FM,0.1519726147077758
+cross_species_human_mouse_clean,endothelial cell of lymphatic vessel,scFoundation,Rare,FM,0.6006968697779445
+cross_species_human_mouse_clean,erythrocyte,scFoundation,Rare,FM,0.0032459591626258
+cross_species_human_mouse_clean,fibroblast,scFoundation,Abundant,FM,0.948789401127475
+cross_species_human_mouse_clean,macrophage,scFoundation,Abundant,FM,0.9141421938689828
+cross_species_human_mouse_clean,muscle cell,scFoundation,Medium,FM,0.2306844076317662
+cross_species_human_mouse_clean,myelinating Schwann cell,scFoundation,Medium,FM,0.7222219551660967
+cross_species_human_mouse_clean,non-myelinating Schwann cell,scFoundation,Rare,FM,0.4965724980503729
+cross_species_human_mouse_clean,pericyte,scFoundation,Medium,FM,0.2679764089857098
+cross_species_human_mouse_clean,skeletal muscle satellite stem cell,scFoundation,Abundant,FM,0.8926913604737221
+cross_species_human_mouse_clean,smooth muscle cell,scFoundation,Abundant,FM,0.959405335174469
+cross_species_human_mouse_clean,tendon cell,scFoundation,Medium,FM,0.3151892555000792
+cross_species_human_mouse_clean,type I muscle cell,scFoundation,Abundant,FM,0.6529262008393824
+cross_species_human_mouse_clean,type II muscle cell,scFoundation,Abundant,FM,0.612040867265757
+cross_species_human_mouse_clean,vein endothelial cell,scFoundation,Medium,FM,0.5011770102629501
+cross_species_human_mouse_clean,B cell,scMuLan,Rare,FM,0.2029261495480105
+cross_species_human_mouse_clean,adipocyte,scMuLan,Rare,FM,0.1930037911676865
+cross_species_human_mouse_clean,capillary endothelial cell,scMuLan,Medium,FM,0.9670822274642986
+cross_species_human_mouse_clean,endothelial cell of artery,scMuLan,Rare,FM,0.1937358513573494
+cross_species_human_mouse_clean,endothelial cell of lymphatic vessel,scMuLan,Rare,FM,0.5158195816753254
+cross_species_human_mouse_clean,erythrocyte,scMuLan,Rare,FM,0.0045700733200733
+cross_species_human_mouse_clean,fibroblast,scMuLan,Abundant,FM,0.9001950842850486
+cross_species_human_mouse_clean,macrophage,scMuLan,Abundant,FM,0.9003197074738247
+cross_species_human_mouse_clean,muscle cell,scMuLan,Medium,FM,0.0921494187059143
+cross_species_human_mouse_clean,myelinating Schwann cell,scMuLan,Medium,FM,0.3247582299987591
+cross_species_human_mouse_clean,non-myelinating Schwann cell,scMuLan,Rare,FM,0.5325789567060146
+cross_species_human_mouse_clean,pericyte,scMuLan,Medium,FM,0.2920234391911205
+cross_species_human_mouse_clean,skeletal muscle satellite stem cell,scMuLan,Abundant,FM,0.8036421483472137
+cross_species_human_mouse_clean,smooth muscle cell,scMuLan,Abundant,FM,0.963556059018092
+cross_species_human_mouse_clean,tendon cell,scMuLan,Medium,FM,0.1453488963554702
+cross_species_human_mouse_clean,type I muscle cell,scMuLan,Abundant,FM,0.6122773958291302
+cross_species_human_mouse_clean,type II muscle cell,scMuLan,Abundant,FM,0.5705588493089164
+cross_species_human_mouse_clean,vein endothelial cell,scMuLan,Medium,FM,0.4540748003067781
+cross_species_human_mouse_clean,B cell,CellPLM,Rare,FM,0.0914695393099121
+cross_species_human_mouse_clean,adipocyte,CellPLM,Rare,FM,0.7380182037448542
+cross_species_human_mouse_clean,capillary endothelial cell,CellPLM,Medium,FM,0.9394765871390026
+cross_species_human_mouse_clean,endothelial cell of artery,CellPLM,Rare,FM,0.2160122164964606
+cross_species_human_mouse_clean,endothelial cell of lymphatic vessel,CellPLM,Rare,FM,0.6729670793847192
+cross_species_human_mouse_clean,erythrocyte,CellPLM,Rare,FM,0.0131129451087434
+cross_species_human_mouse_clean,fibroblast,CellPLM,Abundant,FM,0.8821030308899723
+cross_species_human_mouse_clean,macrophage,CellPLM,Abundant,FM,0.8414985706562176
+cross_species_human_mouse_clean,muscle cell,CellPLM,Medium,FM,0.1759286417284382
+cross_species_human_mouse_clean,myelinating Schwann cell,CellPLM,Medium,FM,0.7542819506013859
+cross_species_human_mouse_clean,non-myelinating Schwann cell,CellPLM,Rare,FM,0.5542334481575855
+cross_species_human_mouse_clean,pericyte,CellPLM,Medium,FM,0.3300304263195267
+cross_species_human_mouse_clean,skeletal muscle satellite stem cell,CellPLM,Abundant,FM,0.8648827507205032
+cross_species_human_mouse_clean,smooth muscle cell,CellPLM,Abundant,FM,0.9000286946101811
+cross_species_human_mouse_clean,tendon cell,CellPLM,Medium,FM,0.1069266384289297
+cross_species_human_mouse_clean,type I muscle cell,CellPLM,Abundant,FM,0.6295833841248017
+cross_species_human_mouse_clean,type II muscle cell,CellPLM,Abundant,FM,0.4981707277953814
+cross_species_human_mouse_clean,vein endothelial cell,CellPLM,Medium,FM,0.2990582665815611
+cross_species_human_mouse_clean,B cell,UCE,Rare,FM,0.2150217259133842
+cross_species_human_mouse_clean,adipocyte,UCE,Rare,FM,0.9054100015537688
+cross_species_human_mouse_clean,capillary endothelial cell,UCE,Medium,FM,0.9746393050027776
+cross_species_human_mouse_clean,endothelial cell of artery,UCE,Rare,FM,0.3753130042081144
+cross_species_human_mouse_clean,endothelial cell of lymphatic vessel,UCE,Rare,FM,0.8429188752684069
+cross_species_human_mouse_clean,erythrocyte,UCE,Rare,FM,0.005348984393102
+cross_species_human_mouse_clean,fibroblast,UCE,Abundant,FM,0.9339175029184916
+cross_species_human_mouse_clean,macrophage,UCE,Abundant,FM,0.903011876619456
+cross_species_human_mouse_clean,muscle cell,UCE,Medium,FM,0.2251250033871251
+cross_species_human_mouse_clean,myelinating Schwann cell,UCE,Medium,FM,0.8095460131245703
+cross_species_human_mouse_clean,non-myelinating Schwann cell,UCE,Rare,FM,0.6420470048662485
+cross_species_human_mouse_clean,pericyte,UCE,Medium,FM,0.2625405093006602
+cross_species_human_mouse_clean,skeletal muscle satellite stem cell,UCE,Abundant,FM,0.933701396299334
+cross_species_human_mouse_clean,smooth muscle cell,UCE,Abundant,FM,0.9624119835310152
+cross_species_human_mouse_clean,tendon cell,UCE,Medium,FM,0.6514084311424303
+cross_species_human_mouse_clean,type I muscle cell,UCE,Abundant,FM,0.7764184117315273
+cross_species_human_mouse_clean,type II muscle cell,UCE,Abundant,FM,0.2612912473825647
+cross_species_human_mouse_clean,vein endothelial cell,UCE,Medium,FM,0.5451484793916991
+cross_species_human_mouse_clean,B cell,Geneformer,Rare,FM,0.0
+cross_species_human_mouse_clean,adipocyte,Geneformer,Rare,FM,0.0347616815108139
+cross_species_human_mouse_clean,capillary endothelial cell,Geneformer,Medium,FM,0.7408300252389269
+cross_species_human_mouse_clean,endothelial cell of artery,Geneformer,Rare,FM,0.2375301782753154
+cross_species_human_mouse_clean,endothelial cell of lymphatic vessel,Geneformer,Rare,FM,0.1933828117533119
+cross_species_human_mouse_clean,erythrocyte,Geneformer,Rare,FM,0.0027027027027027
+cross_species_human_mouse_clean,fibroblast,Geneformer,Abundant,FM,0.720317568986317
+cross_species_human_mouse_clean,macrophage,Geneformer,Abundant,FM,0.7725251811120568
+cross_species_human_mouse_clean,muscle cell,Geneformer,Medium,FM,0.0634290809864029
+cross_species_human_mouse_clean,myelinating Schwann cell,Geneformer,Medium,FM,0.7823202179852963
+cross_species_human_mouse_clean,non-myelinating Schwann cell,Geneformer,Rare,FM,0.2501622178616357
+cross_species_human_mouse_clean,pericyte,Geneformer,Medium,FM,0.2215874809831639
+cross_species_human_mouse_clean,skeletal muscle satellite stem cell,Geneformer,Abundant,FM,0.8398981744650679
+cross_species_human_mouse_clean,smooth muscle cell,Geneformer,Abundant,FM,0.9176681022035814
+cross_species_human_mouse_clean,tendon cell,Geneformer,Medium,FM,0.1544576569512591
+cross_species_human_mouse_clean,type I muscle cell,Geneformer,Abundant,FM,0.6775812478604377
+cross_species_human_mouse_clean,type II muscle cell,Geneformer,Abundant,FM,0.6731154077182401
+cross_species_human_mouse_clean,vein endothelial cell,Geneformer,Medium,FM,0.3461307740098059
+cross_species_human_mouse_clean,B cell,PCA,Rare,TM,0.0831956794724338
+cross_species_human_mouse_clean,adipocyte,PCA,Rare,TM,0.3471288539122018
+cross_species_human_mouse_clean,capillary endothelial cell,PCA,Medium,TM,0.9532246540027368
+cross_species_human_mouse_clean,endothelial cell of artery,PCA,Rare,TM,0.1763491818950196
+cross_species_human_mouse_clean,endothelial cell of lymphatic vessel,PCA,Rare,TM,0.5321698080660894
+cross_species_human_mouse_clean,erythrocyte,PCA,Rare,TM,0.171653644896819
+cross_species_human_mouse_clean,fibroblast,PCA,Abundant,TM,0.8592745316791809
+cross_species_human_mouse_clean,macrophage,PCA,Abundant,TM,0.8945609494944489
+cross_species_human_mouse_clean,muscle cell,PCA,Medium,TM,0.1855247066453476
+cross_species_human_mouse_clean,myelinating Schwann cell,PCA,Medium,TM,0.697471376465809
+cross_species_human_mouse_clean,non-myelinating Schwann cell,PCA,Rare,TM,0.3910439889565598
+cross_species_human_mouse_clean,pericyte,PCA,Medium,TM,0.2634417203726166
+cross_species_human_mouse_clean,skeletal muscle satellite stem cell,PCA,Abundant,TM,0.8844665712882751
+cross_species_human_mouse_clean,smooth muscle cell,PCA,Abundant,TM,0.9789476796453748
+cross_species_human_mouse_clean,tendon cell,PCA,Medium,TM,0.0886572272284991
+cross_species_human_mouse_clean,type I muscle cell,PCA,Abundant,TM,0.8352027915239422
+cross_species_human_mouse_clean,type II muscle cell,PCA,Abundant,TM,0.9260900169833834
+cross_species_human_mouse_clean,vein endothelial cell,PCA,Medium,TM,0.2314286493724816
+cross_species_human_mouse_clean,B cell,CellBlast,Rare,TM,0.4053469026341569
+cross_species_human_mouse_clean,adipocyte,CellBlast,Rare,TM,0.1355523297007781
+cross_species_human_mouse_clean,capillary endothelial cell,CellBlast,Medium,TM,0.9754057436067116
+cross_species_human_mouse_clean,endothelial cell of artery,CellBlast,Rare,TM,0.1523849468460517
+cross_species_human_mouse_clean,endothelial cell of lymphatic vessel,CellBlast,Rare,TM,0.4766042046803073
+cross_species_human_mouse_clean,erythrocyte,CellBlast,Rare,TM,0.0046650489954061
+cross_species_human_mouse_clean,fibroblast,CellBlast,Abundant,TM,0.8562947342201467
+cross_species_human_mouse_clean,macrophage,CellBlast,Abundant,TM,0.8943069122270414
+cross_species_human_mouse_clean,muscle cell,CellBlast,Medium,TM,0.5712611487116978
+cross_species_human_mouse_clean,myelinating Schwann cell,CellBlast,Medium,TM,0.767407593320165
+cross_species_human_mouse_clean,non-myelinating Schwann cell,CellBlast,Rare,TM,0.5662488763335453
+cross_species_human_mouse_clean,pericyte,CellBlast,Medium,TM,0.3020058671097128
+cross_species_human_mouse_clean,skeletal muscle satellite stem cell,CellBlast,Abundant,TM,0.7352875855580508
+cross_species_human_mouse_clean,smooth muscle cell,CellBlast,Abundant,TM,0.936971137801368
+cross_species_human_mouse_clean,tendon cell,CellBlast,Medium,TM,0.2445810664627348
+cross_species_human_mouse_clean,type I muscle cell,CellBlast,Abundant,TM,0.6099485631700625
+cross_species_human_mouse_clean,type II muscle cell,CellBlast,Abundant,TM,0.6109699000375952
+cross_species_human_mouse_clean,vein endothelial cell,CellBlast,Medium,TM,0.2753490883253828
+cross_species_human_mouse_clean,B cell,scVI,Rare,TM,0.0170306675118461
+cross_species_human_mouse_clean,adipocyte,scVI,Rare,TM,0.2851348934619588
+cross_species_human_mouse_clean,capillary endothelial cell,scVI,Medium,TM,0.9617434072558724
+cross_species_human_mouse_clean,endothelial cell of artery,scVI,Rare,TM,0.2046379099336867
+cross_species_human_mouse_clean,endothelial cell of lymphatic vessel,scVI,Rare,TM,0.6732791070669915
+cross_species_human_mouse_clean,erythrocyte,scVI,Rare,TM,0.0008558558558558
+cross_species_human_mouse_clean,fibroblast,scVI,Abundant,TM,0.9005572438145841
+cross_species_human_mouse_clean,macrophage,scVI,Abundant,TM,0.9249876063191376
+cross_species_human_mouse_clean,muscle cell,scVI,Medium,TM,0.2032444318606408
+cross_species_human_mouse_clean,myelinating Schwann cell,scVI,Medium,TM,0.7826229803782189
+cross_species_human_mouse_clean,non-myelinating Schwann cell,scVI,Rare,TM,0.8312910988664334
+cross_species_human_mouse_clean,pericyte,scVI,Medium,TM,0.3385465544257377
+cross_species_human_mouse_clean,skeletal muscle satellite stem cell,scVI,Abundant,TM,0.9081939526250028
+cross_species_human_mouse_clean,smooth muscle cell,scVI,Abundant,TM,0.97654046491714
+cross_species_human_mouse_clean,tendon cell,scVI,Medium,TM,0.2904354815838911
+cross_species_human_mouse_clean,type I muscle cell,scVI,Abundant,TM,0.8538436443335459
+cross_species_human_mouse_clean,type II muscle cell,scVI,Abundant,TM,0.781448867137079
+cross_species_human_mouse_clean,vein endothelial cell,scVI,Medium,TM,0.3477443882864422
+cross_species_human_mouse_clean,B cell,LDVAE,Rare,TM,0.0068689250310997
+cross_species_human_mouse_clean,adipocyte,LDVAE,Rare,TM,0.3036525382803061
+cross_species_human_mouse_clean,capillary endothelial cell,LDVAE,Medium,TM,0.6404453388389274
+cross_species_human_mouse_clean,endothelial cell of artery,LDVAE,Rare,TM,0.5034117881140641
+cross_species_human_mouse_clean,endothelial cell of lymphatic vessel,LDVAE,Rare,TM,0.5800435341370105
+cross_species_human_mouse_clean,erythrocyte,LDVAE,Rare,TM,0.0
+cross_species_human_mouse_clean,fibroblast,LDVAE,Abundant,TM,0.8572020526001493
+cross_species_human_mouse_clean,macrophage,LDVAE,Abundant,TM,0.9151947816486352
+cross_species_human_mouse_clean,muscle cell,LDVAE,Medium,TM,0.4249929655395262
+cross_species_human_mouse_clean,myelinating Schwann cell,LDVAE,Medium,TM,0.704389747478078
+cross_species_human_mouse_clean,non-myelinating Schwann cell,LDVAE,Rare,TM,0.7106165568872838
+cross_species_human_mouse_clean,pericyte,LDVAE,Medium,TM,0.3454434903290083
+cross_species_human_mouse_clean,skeletal muscle satellite stem cell,LDVAE,Abundant,TM,0.9072916774720672
+cross_species_human_mouse_clean,smooth muscle cell,LDVAE,Abundant,TM,0.9242666447128026
+cross_species_human_mouse_clean,tendon cell,LDVAE,Medium,TM,0.2322386396364974
+cross_species_human_mouse_clean,type I muscle cell,LDVAE,Abundant,TM,0.8154690157680823
+cross_species_human_mouse_clean,type II muscle cell,LDVAE,Abundant,TM,0.7176735652248153
+cross_species_human_mouse_clean,vein endothelial cell,LDVAE,Medium,TM,0.1402322913804968
+cross_species_human_mouse_clean,B cell,CellFishing.jl,Rare,TM,0.2261458757909158
+cross_species_human_mouse_clean,adipocyte,CellFishing.jl,Rare,TM,0.3549033740360438
+cross_species_human_mouse_clean,capillary endothelial cell,CellFishing.jl,Medium,TM,0.7715923726930741
+cross_species_human_mouse_clean,endothelial cell of artery,CellFishing.jl,Rare,TM,0.2405623079817932
+cross_species_human_mouse_clean,endothelial cell of lymphatic vessel,CellFishing.jl,Rare,TM,0.5883647244766163
+cross_species_human_mouse_clean,erythrocyte,CellFishing.jl,Rare,TM,0.016082661230872
+cross_species_human_mouse_clean,fibroblast,CellFishing.jl,Abundant,TM,0.8771603596171808
+cross_species_human_mouse_clean,macrophage,CellFishing.jl,Abundant,TM,0.9122988950860212
+cross_species_human_mouse_clean,muscle cell,CellFishing.jl,Medium,TM,0.2025451048709577
+cross_species_human_mouse_clean,myelinating Schwann cell,CellFishing.jl,Medium,TM,0.7862803572940417
+cross_species_human_mouse_clean,non-myelinating Schwann cell,CellFishing.jl,Rare,TM,0.6862741479682251
+cross_species_human_mouse_clean,pericyte,CellFishing.jl,Medium,TM,0.3121017610239182
+cross_species_human_mouse_clean,skeletal muscle satellite stem cell,CellFishing.jl,Abundant,TM,0.9176540983145894
+cross_species_human_mouse_clean,smooth muscle cell,CellFishing.jl,Abundant,TM,0.9861066328084876
+cross_species_human_mouse_clean,tendon cell,CellFishing.jl,Medium,TM,0.8006607271024521
+cross_species_human_mouse_clean,type I muscle cell,CellFishing.jl,Abundant,TM,0.8943947036039772
+cross_species_human_mouse_clean,type II muscle cell,CellFishing.jl,Abundant,TM,0.9638763178736778
+cross_species_human_mouse_clean,vein endothelial cell,CellFishing.jl,Medium,TM,0.470493951978904
+pancreas_cell_type,acinar,SCimilarity,Abundant,FM,0.9262633813185897
+pancreas_cell_type,activated_stellate,SCimilarity,Medium,FM,0.9612518208565668
+pancreas_cell_type,alpha,SCimilarity,Abundant,FM,0.9685795653672182
+pancreas_cell_type,beta,SCimilarity,Abundant,FM,0.8612102355582567
+pancreas_cell_type,delta,SCimilarity,Medium,FM,0.8095221875042506
+pancreas_cell_type,ductal,SCimilarity,Abundant,FM,0.937826336897394
+pancreas_cell_type,endothelial,SCimilarity,Medium,FM,0.8860632521830802
+pancreas_cell_type,epsilon,SCimilarity,Rare,FM,0.1270082312256404
+pancreas_cell_type,gamma,SCimilarity,Medium,FM,0.7902234525799161
+pancreas_cell_type,macrophage,SCimilarity,Rare,FM,0.6973814240455107
+pancreas_cell_type,mast,SCimilarity,Rare,FM,0.578954081632653
+pancreas_cell_type,quiescent_stellate,SCimilarity,Rare,FM,0.6017089879908073
+pancreas_cell_type,schwann,SCimilarity,Rare,FM,0.7219710153315841
+pancreas_cell_type,acinar,scGPT,Abundant,FM,0.9378948940988808
+pancreas_cell_type,activated_stellate,scGPT,Medium,FM,0.9496588921364836
+pancreas_cell_type,alpha,scGPT,Abundant,FM,0.7866650746886183
+pancreas_cell_type,beta,scGPT,Abundant,FM,0.7127321292699379
+pancreas_cell_type,delta,scGPT,Medium,FM,0.3880266028521745
+pancreas_cell_type,ductal,scGPT,Abundant,FM,0.9119452263089048
+pancreas_cell_type,endothelial,scGPT,Medium,FM,0.8666763550659866
+pancreas_cell_type,epsilon,scGPT,Rare,FM,0.0240471869328493
+pancreas_cell_type,gamma,scGPT,Medium,FM,0.2957044123222373
+pancreas_cell_type,macrophage,scGPT,Rare,FM,0.6042877832515194
+pancreas_cell_type,mast,scGPT,Rare,FM,0.3538026169722598
+pancreas_cell_type,quiescent_stellate,scGPT,Rare,FM,0.2356631117332067
+pancreas_cell_type,schwann,scGPT,Rare,FM,0.6728378157665504
+pancreas_cell_type,acinar,scFoundation,Abundant,FM,0.929036361313349
+pancreas_cell_type,activated_stellate,scFoundation,Medium,FM,0.9660413607654256
+pancreas_cell_type,alpha,scFoundation,Abundant,FM,0.8756465311747207
+pancreas_cell_type,beta,scFoundation,Abundant,FM,0.6421831372174134
+pancreas_cell_type,delta,scFoundation,Medium,FM,0.4766646314687941
+pancreas_cell_type,ductal,scFoundation,Abundant,FM,0.9321151072599204
+pancreas_cell_type,endothelial,scFoundation,Medium,FM,0.8398650199550852
+pancreas_cell_type,epsilon,scFoundation,Rare,FM,0.2734375
+pancreas_cell_type,gamma,scFoundation,Medium,FM,0.5172170164211201
+pancreas_cell_type,macrophage,scFoundation,Rare,FM,0.4289878746277277
+pancreas_cell_type,mast,scFoundation,Rare,FM,0.3802736361800612
+pancreas_cell_type,quiescent_stellate,scFoundation,Rare,FM,0.2552898255263112
+pancreas_cell_type,schwann,scFoundation,Rare,FM,0.8461805555555555
+pancreas_cell_type,acinar,scMuLan,Abundant,FM,0.7739401516911615
+pancreas_cell_type,activated_stellate,scMuLan,Medium,FM,0.817183034897625
+pancreas_cell_type,alpha,scMuLan,Abundant,FM,0.8490321651012525
+pancreas_cell_type,beta,scMuLan,Abundant,FM,0.5741831953303431
+pancreas_cell_type,delta,scMuLan,Medium,FM,0.6308387913438
+pancreas_cell_type,ductal,scMuLan,Abundant,FM,0.8151941548628515
+pancreas_cell_type,endothelial,scMuLan,Medium,FM,0.9920900136300018
+pancreas_cell_type,epsilon,scMuLan,Rare,FM,0.169651462495056
+pancreas_cell_type,gamma,scMuLan,Medium,FM,0.3175330819748515
+pancreas_cell_type,macrophage,scMuLan,Rare,FM,0.8417789896229257
+pancreas_cell_type,mast,scMuLan,Rare,FM,0.4278806750338841
+pancreas_cell_type,quiescent_stellate,scMuLan,Rare,FM,0.4733358396780189
+pancreas_cell_type,schwann,scMuLan,Rare,FM,0.7113095238095238
+pancreas_cell_type,acinar,CellPLM,Abundant,FM,0.83641994621587
+pancreas_cell_type,activated_stellate,CellPLM,Medium,FM,0.9099783420224202
+pancreas_cell_type,alpha,CellPLM,Abundant,FM,0.7301123272582712
+pancreas_cell_type,beta,CellPLM,Abundant,FM,0.5108881541126455
+pancreas_cell_type,delta,CellPLM,Medium,FM,0.1928264546249994
+pancreas_cell_type,ductal,CellPLM,Abundant,FM,0.8736450414162793
+pancreas_cell_type,endothelial,CellPLM,Medium,FM,0.8057392774068693
+pancreas_cell_type,epsilon,CellPLM,Rare,FM,0.0372023809523809
+pancreas_cell_type,gamma,CellPLM,Medium,FM,0.2754840625156211
+pancreas_cell_type,macrophage,CellPLM,Rare,FM,0.3563475524400898
+pancreas_cell_type,mast,CellPLM,Rare,FM,0.5804041781756305
+pancreas_cell_type,quiescent_stellate,CellPLM,Rare,FM,0.2211633112162524
+pancreas_cell_type,schwann,CellPLM,Rare,FM,0.5238780782225904
+pancreas_cell_type,acinar,UCE,Abundant,FM,0.8648117488528608
+pancreas_cell_type,activated_stellate,UCE,Medium,FM,0.896690978370821
+pancreas_cell_type,alpha,UCE,Abundant,FM,0.7111310676674614
+pancreas_cell_type,beta,UCE,Abundant,FM,0.5599343905631204
+pancreas_cell_type,delta,UCE,Medium,FM,0.1637164219678808
+pancreas_cell_type,ductal,UCE,Abundant,FM,0.9129703540661156
+pancreas_cell_type,endothelial,UCE,Medium,FM,0.8372238094457376
+pancreas_cell_type,epsilon,UCE,Rare,FM,0.0206394473581973
+pancreas_cell_type,gamma,UCE,Medium,FM,0.2061542488208833
+pancreas_cell_type,macrophage,UCE,Rare,FM,0.3630517543278509
+pancreas_cell_type,mast,UCE,Rare,FM,0.4399509803921568
+pancreas_cell_type,quiescent_stellate,UCE,Rare,FM,0.2987268608482938
+pancreas_cell_type,schwann,UCE,Rare,FM,0.7333333333333333
+pancreas_cell_type,acinar,Geneformer,Abundant,FM,0.5976599909318078
+pancreas_cell_type,activated_stellate,Geneformer,Medium,FM,0.5833767706594839
+pancreas_cell_type,alpha,Geneformer,Abundant,FM,0.6024940575733846
+pancreas_cell_type,beta,Geneformer,Abundant,FM,0.3786028769680617
+pancreas_cell_type,delta,Geneformer,Medium,FM,0.1988489908767953
+pancreas_cell_type,ductal,Geneformer,Abundant,FM,0.5391853354547751
+pancreas_cell_type,endothelial,Geneformer,Medium,FM,0.3769902593705954
+pancreas_cell_type,epsilon,Geneformer,Rare,FM,0.0785124956461163
+pancreas_cell_type,gamma,Geneformer,Medium,FM,0.2395753079249917
+pancreas_cell_type,macrophage,Geneformer,Rare,FM,0.1608829420786703
+pancreas_cell_type,mast,Geneformer,Rare,FM,0.0418181818181818
+pancreas_cell_type,quiescent_stellate,Geneformer,Rare,FM,0.190822904555469
+pancreas_cell_type,schwann,Geneformer,Rare,FM,0.0608068885448916
+pancreas_cell_type,acinar,PCA,Abundant,TM,0.9121505943492226
+pancreas_cell_type,activated_stellate,PCA,Medium,TM,0.7687554747595575
+pancreas_cell_type,alpha,PCA,Abundant,TM,0.957713141772725
+pancreas_cell_type,beta,PCA,Abundant,TM,0.8480851665036157
+pancreas_cell_type,delta,PCA,Medium,TM,0.8346160594999699
+pancreas_cell_type,ductal,PCA,Abundant,TM,0.7194598337383629
+pancreas_cell_type,endothelial,PCA,Medium,TM,0.2497855930058346
+pancreas_cell_type,epsilon,PCA,Rare,TM,0.625
+pancreas_cell_type,gamma,PCA,Medium,TM,0.8984263836917497
+pancreas_cell_type,macrophage,PCA,Rare,TM,0.2657555299447714
+pancreas_cell_type,mast,PCA,Rare,TM,0.0462912087912087
+pancreas_cell_type,quiescent_stellate,PCA,Rare,TM,0.3905142897858519
+pancreas_cell_type,schwann,PCA,Rare,TM,0.0377777777777777
+pancreas_cell_type,acinar,CellBlast,Abundant,TM,0.1760976906865625
+pancreas_cell_type,activated_stellate,CellBlast,Medium,TM,0.0974163836456615
+pancreas_cell_type,alpha,CellBlast,Abundant,TM,0.3246850348406966
+pancreas_cell_type,beta,CellBlast,Abundant,TM,0.2587240271119298
+pancreas_cell_type,delta,CellBlast,Medium,TM,0.116246064699989
+pancreas_cell_type,ductal,CellBlast,Abundant,TM,0.866045707643881
+pancreas_cell_type,endothelial,CellBlast,Medium,TM,0.1665103415006751
+pancreas_cell_type,epsilon,CellBlast,Rare,TM,0.0
+pancreas_cell_type,gamma,CellBlast,Medium,TM,0.0788885979212066
+pancreas_cell_type,macrophage,CellBlast,Rare,TM,0.0
+pancreas_cell_type,mast,CellBlast,Rare,TM,0.0231045072619911
+pancreas_cell_type,quiescent_stellate,CellBlast,Rare,TM,0.0090773809523809
+pancreas_cell_type,schwann,CellBlast,Rare,TM,0.0067233201581027
+pancreas_cell_type,acinar,scVI,Abundant,TM,0.9422506437538116
+pancreas_cell_type,activated_stellate,scVI,Medium,TM,0.8824354461913048
+pancreas_cell_type,alpha,scVI,Abundant,TM,0.973774712073886
+pancreas_cell_type,beta,scVI,Abundant,TM,0.902687386217401
+pancreas_cell_type,delta,scVI,Medium,TM,0.8439981612106289
+pancreas_cell_type,ductal,scVI,Abundant,TM,0.8766551790606447
+pancreas_cell_type,endothelial,scVI,Medium,TM,0.6577846005168494
+pancreas_cell_type,epsilon,scVI,Rare,TM,0.1483574585137085
+pancreas_cell_type,gamma,scVI,Medium,TM,0.6439024863947552
+pancreas_cell_type,macrophage,scVI,Rare,TM,0.3239606577887576
+pancreas_cell_type,mast,scVI,Rare,TM,0.1730819056326335
+pancreas_cell_type,quiescent_stellate,scVI,Rare,TM,0.2736989223522899
+pancreas_cell_type,schwann,scVI,Rare,TM,0.1186222342472342
+pancreas_cell_type,acinar,LDVAE,Abundant,TM,0.9346977361036346
+pancreas_cell_type,activated_stellate,LDVAE,Medium,TM,0.6766147194686758
+pancreas_cell_type,alpha,LDVAE,Abundant,TM,0.9422561055084188
+pancreas_cell_type,beta,LDVAE,Abundant,TM,0.8043335438952037
+pancreas_cell_type,delta,LDVAE,Medium,TM,0.4525160263422232
+pancreas_cell_type,ductal,LDVAE,Abundant,TM,0.874469788260596
+pancreas_cell_type,endothelial,LDVAE,Medium,TM,0.3140295210187089
+pancreas_cell_type,epsilon,LDVAE,Rare,TM,0.0446397957551098
+pancreas_cell_type,gamma,LDVAE,Medium,TM,0.6430281025898323
+pancreas_cell_type,macrophage,LDVAE,Rare,TM,0.2248173993553129
+pancreas_cell_type,mast,LDVAE,Rare,TM,0.0263888888888888
+pancreas_cell_type,quiescent_stellate,LDVAE,Rare,TM,0.1113253301315276
+pancreas_cell_type,schwann,LDVAE,Rare,TM,0.0777369191468234
+pancreas_cell_type,acinar,CellFishing.jl,Abundant,TM,0.987846167139768
+pancreas_cell_type,activated_stellate,CellFishing.jl,Medium,TM,0.9862866064304794
+pancreas_cell_type,alpha,CellFishing.jl,Abundant,TM,0.9456116574832364
+pancreas_cell_type,beta,CellFishing.jl,Abundant,TM,0.9366471186054316
+pancreas_cell_type,delta,CellFishing.jl,Medium,TM,0.8015484974983258
+pancreas_cell_type,ductal,CellFishing.jl,Abundant,TM,0.9319371420090684
+pancreas_cell_type,endothelial,CellFishing.jl,Medium,TM,0.9442681087902228
+pancreas_cell_type,epsilon,CellFishing.jl,Rare,TM,0.7206171999523716
+pancreas_cell_type,gamma,CellFishing.jl,Medium,TM,0.8820454330423766
+pancreas_cell_type,macrophage,CellFishing.jl,Rare,TM,0.7198037178841996
+pancreas_cell_type,mast,CellFishing.jl,Rare,TM,0.8982836025981187
+pancreas_cell_type,quiescent_stellate,CellFishing.jl,Rare,TM,0.2689927667655163
+pancreas_cell_type,schwann,CellFishing.jl,Rare,TM,0.7595038845200189
+pbmc_cell_type,B cell,SCimilarity,Medium,FM,0.9821524307750616
+pbmc_cell_type,CD14+ monocyte,SCimilarity,Abundant,FM,0.8819563370432492
+pbmc_cell_type,CD16+ monocyte,SCimilarity,Rare,FM,0.7941675397892902
+pbmc_cell_type,CD4+ T cell,SCimilarity,Abundant,FM,0.8319673212650068
+pbmc_cell_type,Cytotoxic T cell,SCimilarity,Abundant,FM,0.8164826801072008
+pbmc_cell_type,Dendritic cell,SCimilarity,Rare,FM,0.7231454489833791
+pbmc_cell_type,Megakaryocyte,SCimilarity,Medium,FM,0.9515014059044888
+pbmc_cell_type,Natural killer cell,SCimilarity,Medium,FM,0.7777139271628077
+pbmc_cell_type,Plasmacytoid dendritic cell,SCimilarity,Rare,FM,0.7748074022563237
+pbmc_cell_type,Unassigned,SCimilarity,Rare,FM,0.0
+pbmc_cell_type,B cell,scGPT,Medium,FM,0.9696294798765536
+pbmc_cell_type,CD14+ monocyte,scGPT,Abundant,FM,0.8605888928711413
+pbmc_cell_type,CD16+ monocyte,scGPT,Rare,FM,0.724824588066046
+pbmc_cell_type,CD4+ T cell,scGPT,Abundant,FM,0.7553253715049943
+pbmc_cell_type,Cytotoxic T cell,scGPT,Abundant,FM,0.7746555075019556
+pbmc_cell_type,Dendritic cell,scGPT,Rare,FM,0.6376563728704153
+pbmc_cell_type,Megakaryocyte,scGPT,Medium,FM,0.9229744759858292
+pbmc_cell_type,Natural killer cell,scGPT,Medium,FM,0.5625613593340746
+pbmc_cell_type,Plasmacytoid dendritic cell,scGPT,Rare,FM,0.8301132274081451
+pbmc_cell_type,Unassigned,scGPT,Rare,FM,0.0
+pbmc_cell_type,B cell,scFoundation,Medium,FM,0.9826033179922994
+pbmc_cell_type,CD14+ monocyte,scFoundation,Abundant,FM,0.8797876566181313
+pbmc_cell_type,CD16+ monocyte,scFoundation,Rare,FM,0.8149463104946183
+pbmc_cell_type,CD4+ T cell,scFoundation,Abundant,FM,0.8100182062199749
+pbmc_cell_type,Cytotoxic T cell,scFoundation,Abundant,FM,0.8281104295095136
+pbmc_cell_type,Dendritic cell,scFoundation,Rare,FM,0.6839344671997186
+pbmc_cell_type,Megakaryocyte,scFoundation,Medium,FM,0.9755632843333928
+pbmc_cell_type,Natural killer cell,scFoundation,Medium,FM,0.7150497150660434
+pbmc_cell_type,Plasmacytoid dendritic cell,scFoundation,Rare,FM,0.8894827990242421
+pbmc_cell_type,Unassigned,scFoundation,Rare,FM,0.0
+pbmc_cell_type,B cell,CellPLM,Medium,FM,0.9690035484249192
+pbmc_cell_type,CD14+ monocyte,CellPLM,Abundant,FM,0.8592516997631002
+pbmc_cell_type,CD16+ monocyte,CellPLM,Rare,FM,0.6898327035824315
+pbmc_cell_type,CD4+ T cell,CellPLM,Abundant,FM,0.7702791756714235
+pbmc_cell_type,Cytotoxic T cell,CellPLM,Abundant,FM,0.8134320167239959
+pbmc_cell_type,Dendritic cell,CellPLM,Rare,FM,0.6797393386052665
+pbmc_cell_type,Megakaryocyte,CellPLM,Medium,FM,0.9731960957939282
+pbmc_cell_type,Natural killer cell,CellPLM,Medium,FM,0.5053084216960874
+pbmc_cell_type,Plasmacytoid dendritic cell,CellPLM,Rare,FM,0.7817566213135231
+pbmc_cell_type,Unassigned,CellPLM,Rare,FM,0.0
+pbmc_cell_type,B cell,UCE,Medium,FM,0.984641428775204
+pbmc_cell_type,CD14+ monocyte,UCE,Abundant,FM,0.8783623193993156
+pbmc_cell_type,CD16+ monocyte,UCE,Rare,FM,0.8352044169761998
+pbmc_cell_type,CD4+ T cell,UCE,Abundant,FM,0.8221770664034418
+pbmc_cell_type,Cytotoxic T cell,UCE,Abundant,FM,0.809523323153639
+pbmc_cell_type,Dendritic cell,UCE,Rare,FM,0.6952183438969289
+pbmc_cell_type,Megakaryocyte,UCE,Medium,FM,0.958762401482027
+pbmc_cell_type,Natural killer cell,UCE,Medium,FM,0.7603978231002014
+pbmc_cell_type,Plasmacytoid dendritic cell,UCE,Rare,FM,0.8551457867005117
+pbmc_cell_type,Unassigned,UCE,Rare,FM,0.0
+pbmc_cell_type,B cell,Geneformer,Medium,FM,0.9072992600281862
+pbmc_cell_type,CD14+ monocyte,Geneformer,Abundant,FM,0.7754873272639151
+pbmc_cell_type,CD16+ monocyte,Geneformer,Rare,FM,0.4420352363787188
+pbmc_cell_type,CD4+ T cell,Geneformer,Abundant,FM,0.7561187022817633
+pbmc_cell_type,Cytotoxic T cell,Geneformer,Abundant,FM,0.7332290949165429
+pbmc_cell_type,Dendritic cell,Geneformer,Rare,FM,0.4885997551230875
+pbmc_cell_type,Megakaryocyte,Geneformer,Medium,FM,0.9094577838289843
+pbmc_cell_type,Natural killer cell,Geneformer,Medium,FM,0.5643931492075823
+pbmc_cell_type,Plasmacytoid dendritic cell,Geneformer,Rare,FM,0.3253807876818284
+pbmc_cell_type,Unassigned,Geneformer,Rare,FM,0.0
+pbmc_cell_type,B cell,PCA,Medium,TM,0.629139074860986
+pbmc_cell_type,CD14+ monocyte,PCA,Abundant,TM,0.7297107710955354
+pbmc_cell_type,CD16+ monocyte,PCA,Rare,TM,0.503553211959042
+pbmc_cell_type,CD4+ T cell,PCA,Abundant,TM,0.57731528425199
+pbmc_cell_type,Cytotoxic T cell,PCA,Abundant,TM,0.4895221236225556
+pbmc_cell_type,Dendritic cell,PCA,Rare,TM,0.5706652427400146
+pbmc_cell_type,Megakaryocyte,PCA,Medium,TM,0.7930348164679717
+pbmc_cell_type,Natural killer cell,PCA,Medium,TM,0.3325580413653237
+pbmc_cell_type,Plasmacytoid dendritic cell,PCA,Rare,TM,0.2209579092873118
+pbmc_cell_type,Unassigned,PCA,Rare,TM,0.0
+pbmc_cell_type,B cell,CellBlast,Medium,TM,0.9536033137629728
+pbmc_cell_type,CD14+ monocyte,CellBlast,Abundant,TM,0.7770572846805808
+pbmc_cell_type,CD16+ monocyte,CellBlast,Rare,TM,0.5119739444191557
+pbmc_cell_type,CD4+ T cell,CellBlast,Abundant,TM,0.8055908664419503
+pbmc_cell_type,Cytotoxic T cell,CellBlast,Abundant,TM,0.7085083434044441
+pbmc_cell_type,Dendritic cell,CellBlast,Rare,TM,0.527398755855691
+pbmc_cell_type,Megakaryocyte,CellBlast,Medium,TM,0.9379705756794235
+pbmc_cell_type,Natural killer cell,CellBlast,Medium,TM,0.4923826830959115
+pbmc_cell_type,Plasmacytoid dendritic cell,CellBlast,Rare,TM,0.3398910269012307
+pbmc_cell_type,Unassigned,CellBlast,Rare,TM,0.0
+pbmc_cell_type,B cell,scVI,Medium,TM,0.9458688388903996
+pbmc_cell_type,CD14+ monocyte,scVI,Abundant,TM,0.8716277492412242
+pbmc_cell_type,CD16+ monocyte,scVI,Rare,TM,0.748332450513038
+pbmc_cell_type,CD4+ T cell,scVI,Abundant,TM,0.7777757470164008
+pbmc_cell_type,Cytotoxic T cell,scVI,Abundant,TM,0.704555662239824
+pbmc_cell_type,Dendritic cell,scVI,Rare,TM,0.5792559618502423
+pbmc_cell_type,Megakaryocyte,scVI,Medium,TM,0.9114331327669518
+pbmc_cell_type,Natural killer cell,scVI,Medium,TM,0.6532858104601768
+pbmc_cell_type,Plasmacytoid dendritic cell,scVI,Rare,TM,0.5747687030273176
+pbmc_cell_type,Unassigned,scVI,Rare,TM,0.0
+pbmc_cell_type,B cell,LDVAE,Medium,TM,0.9722517420892356
+pbmc_cell_type,CD14+ monocyte,LDVAE,Abundant,TM,0.8438830704562796
+pbmc_cell_type,CD16+ monocyte,LDVAE,Rare,TM,0.3625716295905178
+pbmc_cell_type,CD4+ T cell,LDVAE,Abundant,TM,0.7928790783403468
+pbmc_cell_type,Cytotoxic T cell,LDVAE,Abundant,TM,0.6892211017841315
+pbmc_cell_type,Dendritic cell,LDVAE,Rare,TM,0.437383621255775
+pbmc_cell_type,Megakaryocyte,LDVAE,Medium,TM,0.9546975618440742
+pbmc_cell_type,Natural killer cell,LDVAE,Medium,TM,0.4590379373505664
+pbmc_cell_type,Plasmacytoid dendritic cell,LDVAE,Rare,TM,0.5505798340655239
+pbmc_cell_type,Unassigned,LDVAE,Rare,TM,0.0
+pbmc_cell_type,B cell,CellFishing.jl,Medium,TM,0.9725537512446566
+pbmc_cell_type,CD14+ monocyte,CellFishing.jl,Abundant,TM,0.8861471512128125
+pbmc_cell_type,CD16+ monocyte,CellFishing.jl,Rare,TM,0.8001185079669054
+pbmc_cell_type,CD4+ T cell,CellFishing.jl,Abundant,TM,0.8287557526841135
+pbmc_cell_type,Cytotoxic T cell,CellFishing.jl,Abundant,TM,0.6966255723299676
+pbmc_cell_type,Dendritic cell,CellFishing.jl,Rare,TM,0.70133103436351
+pbmc_cell_type,Megakaryocyte,CellFishing.jl,Medium,TM,0.9858090322363778
+pbmc_cell_type,Natural killer cell,CellFishing.jl,Medium,TM,0.7777009796905229
+pbmc_cell_type,Plasmacytoid dendritic cell,CellFishing.jl,Rare,TM,0.7777840231846603
+pbmc_cell_type,Unassigned,CellFishing.jl,Rare,TM,0.0
+pbmc_cell_type,B cell,scMuLan,Medium,FM,0.9662775280195948
+pbmc_cell_type,CD14+ monocyte,scMuLan,Abundant,FM,0.8746477636601679
+pbmc_cell_type,CD16+ monocyte,scMuLan,Rare,FM,0.7483706755446319
+pbmc_cell_type,CD4+ T cell,scMuLan,Abundant,FM,0.802456159021558
+pbmc_cell_type,Cytotoxic T cell,scMuLan,Abundant,FM,0.767678801548059
+pbmc_cell_type,Dendritic cell,scMuLan,Rare,FM,0.6599599767992567
+pbmc_cell_type,Megakaryocyte,scMuLan,Medium,FM,0.9613637292444034
+pbmc_cell_type,Natural killer cell,scMuLan,Medium,FM,0.6980940461805571
+pbmc_cell_type,Plasmacytoid dendritic cell,scMuLan,Rare,FM,0.7183723345653008
+pbmc_cell_type,Unassigned,scMuLan,Rare,FM,0.0

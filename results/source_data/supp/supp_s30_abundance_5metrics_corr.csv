@@ -1,0 +1,421 @@
+dataset,method,pearson_r,metric
+cross_aortia_sc_st,UCE,0.9110017650128456,MAP
+cross_coronary_sc_st,UCE,0.5774645334071064,MAP
+cross_hindlimb_sc_st,UCE,0.38641818372595643,MAP
+cross_species_human_mouse_cere,UCE,0.45995478278587537,MAP
+cross_species_human_mouse_clean,UCE,0.37208310065036687,MAP
+pancreas_cell_type,UCE,0.3542408602133485,MAP
+pbmc_cell_type,UCE,0.5382659369341626,MAP
+cross_aortia_sc_st,CellPLM,0.9394880356930954,MAP
+cross_coronary_sc_st,CellPLM,0.5107212734367035,MAP
+cross_hindlimb_sc_st,CellPLM,0.3489550624292659,MAP
+cross_species_human_mouse_cere,CellPLM,0.3358322923537228,MAP
+cross_species_human_mouse_clean,CellPLM,0.5065670930468487,MAP
+pancreas_cell_type,CellPLM,0.42284347883771806,MAP
+pbmc_cell_type,CellPLM,0.5499961488363849,MAP
+cross_aortia_sc_st,CellFishing.jl,-0.12657421161936633,MAP
+cross_coronary_sc_st,CellFishing.jl,-0.598188656803063,MAP
+cross_hindlimb_sc_st,CellFishing.jl,-0.11314263460556334,MAP
+cross_species_human_mouse_cere,CellFishing.jl,0.6818289800146978,MAP
+cross_species_human_mouse_clean,CellFishing.jl,0.7268915547903795,MAP
+pancreas_cell_type,CellFishing.jl,0.5073803683980644,MAP
+pbmc_cell_type,CellFishing.jl,0.5167222725615879,MAP
+cross_aortia_sc_st,scMuLan,0.5197198791254186,MAP
+cross_coronary_sc_st,scMuLan,-0.0027299979790577195,MAP
+cross_hindlimb_sc_st,scMuLan,0.388852955107249,MAP
+cross_species_human_mouse_cere,scMuLan,0.6735434708233347,MAP
+cross_species_human_mouse_clean,scMuLan,0.6839690215192175,MAP
+pancreas_cell_type,scMuLan,0.373636831501693,MAP
+pbmc_cell_type,scMuLan,0.6003649130653012,MAP
+cross_aortia_sc_st,scGPT,0.02054787785925684,MAP
+cross_coronary_sc_st,scGPT,-0.016184314756483315,MAP
+cross_hindlimb_sc_st,scGPT,0.48607822479393226,MAP
+cross_species_human_mouse_cere,scGPT,0.5950020316381294,MAP
+cross_species_human_mouse_clean,scGPT,0.6946042328323889,MAP
+pancreas_cell_type,scGPT,0.522645815063237,MAP
+pbmc_cell_type,scGPT,0.5271312237197726,MAP
+cross_aortia_sc_st,scFoundation,0.8000071857347707,MAP
+cross_coronary_sc_st,scFoundation,0.7046115077416754,MAP
+cross_hindlimb_sc_st,scFoundation,0.13944344781743376,MAP
+cross_species_human_mouse_cere,scFoundation,0.4706855944111822,MAP
+cross_species_human_mouse_clean,scFoundation,0.6159637994138881,MAP
+pancreas_cell_type,scFoundation,0.48440133258792933,MAP
+pbmc_cell_type,scFoundation,0.5257148408830503,MAP
+cross_aortia_sc_st,PCA,-0.408248290463863,MAP
+cross_coronary_sc_st,PCA,-0.6546536707079772,MAP
+cross_hindlimb_sc_st,PCA,0.30591484237667727,MAP
+cross_species_human_mouse_cere,PCA,0.7815288093597408,MAP
+cross_species_human_mouse_clean,PCA,0.7503011003458272,MAP
+pancreas_cell_type,PCA,0.8027394473186362,MAP
+pbmc_cell_type,PCA,0.5810909686389133,MAP
+cross_aortia_sc_st,SCimilarity,0.6752978138809946,MAP
+cross_coronary_sc_st,SCimilarity,0.47266110971757785,MAP
+cross_hindlimb_sc_st,SCimilarity,0.10746305638666628,MAP
+cross_species_human_mouse_cere,SCimilarity,0.36738156500134805,MAP
+cross_species_human_mouse_clean,SCimilarity,0.641793417128664,MAP
+pancreas_cell_type,SCimilarity,0.7142397987971445,MAP
+pbmc_cell_type,SCimilarity,0.592190367473723,MAP
+cross_aortia_sc_st,scVI,0.11483923660392036,MAP
+cross_coronary_sc_st,scVI,-0.4595441007971658,MAP
+cross_hindlimb_sc_st,scVI,0.36617781741556044,MAP
+cross_species_human_mouse_cere,scVI,0.7035744430638768,MAP
+cross_species_human_mouse_clean,scVI,0.6807219505119608,MAP
+pancreas_cell_type,scVI,0.9339927153434375,MAP
+pbmc_cell_type,scVI,0.6476578887127724,MAP
+cross_aortia_sc_st,LDVAE,-0.12423746143579725,MAP
+cross_coronary_sc_st,LDVAE,-0.19177756720232444,MAP
+cross_hindlimb_sc_st,LDVAE,0.4113461591529424,MAP
+cross_species_human_mouse_cere,LDVAE,0.6484708024721467,MAP
+cross_species_human_mouse_clean,LDVAE,0.7082854604488659,MAP
+pancreas_cell_type,LDVAE,0.936202806763328,MAP
+pbmc_cell_type,LDVAE,0.6791282781611365,MAP
+cross_aortia_sc_st,CellBlast,0.3219055594668958,MAP
+cross_coronary_sc_st,CellBlast,-0.15354329242630713,MAP
+cross_hindlimb_sc_st,CellBlast,0.5644249149709737,MAP
+cross_species_human_mouse_cere,CellBlast,0.7719269073533906,MAP
+cross_species_human_mouse_clean,CellBlast,0.6497630300608491,MAP
+pancreas_cell_type,CellBlast,0.6566210576022906,MAP
+pbmc_cell_type,CellBlast,0.734849429569969,MAP
+cross_aortia_sc_st,Geneformer,0.7518878527706784,MAP
+cross_coronary_sc_st,Geneformer,-0.060931815204732794,MAP
+cross_hindlimb_sc_st,Geneformer,0.5017643278370897,MAP
+cross_species_human_mouse_cere,Geneformer,0.7243680859504643,MAP
+cross_species_human_mouse_clean,Geneformer,0.7813336367181862,MAP
+pancreas_cell_type,Geneformer,0.7923377126179814,MAP
+pbmc_cell_type,Geneformer,0.7762616696051818,MAP
+cross_aortia_sc_st,CellPLM,0.9010184547813979,Vote Acc
+cross_coronary_sc_st,CellPLM,0.5168666278952483,Vote Acc
+cross_hindlimb_sc_st,CellPLM,0.29050400293320217,Vote Acc
+cross_species_human_mouse_cere,CellPLM,0.4302480962923342,Vote Acc
+cross_species_human_mouse_clean,CellPLM,0.580336380114698,Vote Acc
+pancreas_cell_type,CellPLM,0.6947724713109218,Vote Acc
+pbmc_cell_type,CellPLM,0.5183073166255293,Vote Acc
+cross_aortia_sc_st,CellFishing.jl,-0.3431828676068684,Vote Acc
+cross_coronary_sc_st,CellFishing.jl,-0.6094413696325957,Vote Acc
+cross_hindlimb_sc_st,CellFishing.jl,-0.061300527472737266,Vote Acc
+cross_species_human_mouse_cere,CellFishing.jl,0.681479459002365,Vote Acc
+cross_species_human_mouse_clean,CellFishing.jl,0.7167159944606174,Vote Acc
+pancreas_cell_type,CellFishing.jl,0.8653942480148926,Vote Acc
+pbmc_cell_type,CellFishing.jl,0.5231885108387532,Vote Acc
+cross_aortia_sc_st,UCE,0.8947222955704357,Vote Acc
+cross_coronary_sc_st,UCE,0.570174464688838,Vote Acc
+cross_hindlimb_sc_st,UCE,0.4234341226161747,Vote Acc
+cross_species_human_mouse_cere,UCE,0.5493304548682635,Vote Acc
+cross_species_human_mouse_clean,UCE,0.38656757548161375,Vote Acc
+pancreas_cell_type,UCE,0.6601859921256941,Vote Acc
+pbmc_cell_type,UCE,0.5207869029856933,Vote Acc
+cross_aortia_sc_st,SCimilarity,0.6027994400377799,Vote Acc
+cross_coronary_sc_st,SCimilarity,0.5281648499435369,Vote Acc
+cross_hindlimb_sc_st,SCimilarity,0.15871592464453754,Vote Acc
+cross_species_human_mouse_cere,SCimilarity,0.43737661792714844,Vote Acc
+cross_species_human_mouse_clean,SCimilarity,0.6884155243470188,Vote Acc
+pancreas_cell_type,SCimilarity,0.8741382512519161,Vote Acc
+pbmc_cell_type,SCimilarity,0.561840103843916,Vote Acc
+cross_aortia_sc_st,CellBlast,0.40301145156206125,Vote Acc
+cross_coronary_sc_st,CellBlast,-0.4271124676991033,Vote Acc
+cross_hindlimb_sc_st,CellBlast,0.6061963647161391,Vote Acc
+cross_species_human_mouse_cere,CellBlast,0.7544022369998424,Vote Acc
+cross_species_human_mouse_clean,CellBlast,0.7420034653749858,Vote Acc
+pancreas_cell_type,CellBlast,0.6173769440370334,Vote Acc
+pbmc_cell_type,CellBlast,0.778231030414615,Vote Acc
+cross_aortia_sc_st,scGPT,0.5919433729393219,Vote Acc
+cross_coronary_sc_st,scGPT,0.1313262453153378,Vote Acc
+cross_hindlimb_sc_st,scGPT,0.43985177770795086,Vote Acc
+cross_species_human_mouse_cere,scGPT,0.7329663123164853,Vote Acc
+cross_species_human_mouse_clean,scGPT,0.7067655009898717,Vote Acc
+pancreas_cell_type,scGPT,0.7740499918254702,Vote Acc
+pbmc_cell_type,scGPT,0.6428991473639573,Vote Acc
+cross_aortia_sc_st,scMuLan,0.45457761631147403,Vote Acc
+cross_coronary_sc_st,scMuLan,0.14981814955307723,Vote Acc
+cross_hindlimb_sc_st,scMuLan,0.43073838251809005,Vote Acc
+cross_species_human_mouse_cere,scMuLan,0.7116085522841042,Vote Acc
+cross_species_human_mouse_clean,scMuLan,0.7466581033399879,Vote Acc
+pancreas_cell_type,scMuLan,0.7401948045420148,Vote Acc
+pbmc_cell_type,scMuLan,0.6439665154909838,Vote Acc
+cross_aortia_sc_st,scFoundation,0.8060579886427987,Vote Acc
+cross_coronary_sc_st,scFoundation,0.7303605779042162,Vote Acc
+cross_hindlimb_sc_st,scFoundation,0.2246979580209143,Vote Acc
+cross_species_human_mouse_cere,scFoundation,0.5460859601428018,Vote Acc
+cross_species_human_mouse_clean,scFoundation,0.649563266530652,Vote Acc
+pancreas_cell_type,scFoundation,0.8120341052185277,Vote Acc
+pbmc_cell_type,scFoundation,0.5393083748935137,Vote Acc
+cross_aortia_sc_st,LDVAE,-0.0950487030494811,Vote Acc
+cross_coronary_sc_st,LDVAE,-0.5496755919369759,Vote Acc
+cross_hindlimb_sc_st,LDVAE,0.3623517367422241,Vote Acc
+cross_species_human_mouse_cere,LDVAE,0.66661919556713,Vote Acc
+cross_species_human_mouse_clean,LDVAE,0.7603391832648616,Vote Acc
+pancreas_cell_type,LDVAE,0.8836250628809711,Vote Acc
+pbmc_cell_type,LDVAE,0.7455387250114067,Vote Acc
+cross_aortia_sc_st,PCA,-0.408248290463863,Vote Acc
+cross_coronary_sc_st,PCA,-0.6546536707079772,Vote Acc
+cross_hindlimb_sc_st,PCA,0.25487332297858867,Vote Acc
+cross_species_human_mouse_cere,PCA,0.7588499426354918,Vote Acc
+cross_species_human_mouse_clean,PCA,0.8068370767122942,Vote Acc
+pancreas_cell_type,PCA,0.8946800235909202,Vote Acc
+pbmc_cell_type,PCA,0.6866819710781681,Vote Acc
+cross_aortia_sc_st,scVI,0.2797708412253021,Vote Acc
+cross_coronary_sc_st,scVI,-0.30534896031532327,Vote Acc
+cross_hindlimb_sc_st,scVI,0.4107897567161764,Vote Acc
+cross_species_human_mouse_cere,scVI,0.7136564438285842,Vote Acc
+cross_species_human_mouse_clean,scVI,0.6907284132892333,Vote Acc
+pancreas_cell_type,scVI,0.9048766566159868,Vote Acc
+pbmc_cell_type,scVI,0.7155375471193035,Vote Acc
+cross_aortia_sc_st,Geneformer,0.6545259094076447,Vote Acc
+cross_coronary_sc_st,Geneformer,-0.07252922055605551,Vote Acc
+cross_hindlimb_sc_st,Geneformer,0.32391760629195226,Vote Acc
+cross_species_human_mouse_cere,Geneformer,0.7419363791638037,Vote Acc
+cross_species_human_mouse_clean,Geneformer,0.8032252547292495,Vote Acc
+pancreas_cell_type,Geneformer,0.7571740917376545,Vote Acc
+pbmc_cell_type,Geneformer,0.8786431685409977,Vote Acc
+cross_aortia_sc_st,CellFishing.jl,-0.18399326611999406,Avg Acc
+cross_coronary_sc_st,CellFishing.jl,-0.592378961272902,Avg Acc
+cross_hindlimb_sc_st,CellFishing.jl,-0.08072508524978332,Avg Acc
+cross_species_human_mouse_cere,CellFishing.jl,0.7040989260999637,Avg Acc
+cross_species_human_mouse_clean,CellFishing.jl,0.7493938568679847,Avg Acc
+pancreas_cell_type,CellFishing.jl,0.8678681957153287,Avg Acc
+pbmc_cell_type,CellFishing.jl,0.5163588815033204,Avg Acc
+cross_aortia_sc_st,CellPLM,0.9304846191681849,Avg Acc
+cross_coronary_sc_st,CellPLM,0.5142074327915443,Avg Acc
+cross_hindlimb_sc_st,CellPLM,0.3532668611790174,Avg Acc
+cross_species_human_mouse_cere,CellPLM,0.43785567457128466,Avg Acc
+cross_species_human_mouse_clean,CellPLM,0.6047012878586013,Avg Acc
+pancreas_cell_type,CellPLM,0.7038248009354691,Avg Acc
+pbmc_cell_type,CellPLM,0.5447323289665086,Avg Acc
+cross_aortia_sc_st,UCE,0.9016146730015282,Avg Acc
+cross_coronary_sc_st,UCE,0.571917553912844,Avg Acc
+cross_hindlimb_sc_st,UCE,0.42161836895501875,Avg Acc
+cross_species_human_mouse_cere,UCE,0.5365681036879608,Avg Acc
+cross_species_human_mouse_clean,UCE,0.4630760228268048,Avg Acc
+pancreas_cell_type,UCE,0.6748271961861766,Avg Acc
+pbmc_cell_type,UCE,0.5466011012022565,Avg Acc
+cross_aortia_sc_st,SCimilarity,0.657453356284372,Avg Acc
+cross_coronary_sc_st,SCimilarity,0.5034388647043532,Avg Acc
+cross_hindlimb_sc_st,SCimilarity,0.11337539936391727,Avg Acc
+cross_species_human_mouse_cere,SCimilarity,0.46029511424581426,Avg Acc
+cross_species_human_mouse_clean,SCimilarity,0.6997433685801071,Avg Acc
+pancreas_cell_type,SCimilarity,0.8843296090014187,Avg Acc
+pbmc_cell_type,SCimilarity,0.5956941641446909,Avg Acc
+cross_aortia_sc_st,PCA,-0.408248290463863,Avg Acc
+cross_coronary_sc_st,PCA,-0.6546536707079772,Avg Acc
+cross_hindlimb_sc_st,PCA,0.25897715000798915,Avg Acc
+cross_species_human_mouse_cere,PCA,0.7899929933833627,Avg Acc
+cross_species_human_mouse_clean,PCA,0.8092133961161015,Avg Acc
+pancreas_cell_type,PCA,0.9211701387892991,Avg Acc
+pbmc_cell_type,PCA,0.6254782385994311,Avg Acc
+cross_aortia_sc_st,scMuLan,0.5644993739314452,Avg Acc
+cross_coronary_sc_st,scMuLan,0.07262737457617595,Avg Acc
+cross_hindlimb_sc_st,scMuLan,0.4500880722954434,Avg Acc
+cross_species_human_mouse_cere,scMuLan,0.7425978210342193,Avg Acc
+cross_species_human_mouse_clean,scMuLan,0.7218098544014621,Avg Acc
+pancreas_cell_type,scMuLan,0.745622900836425,Avg Acc
+pbmc_cell_type,scMuLan,0.6378337392397245,Avg Acc
+cross_aortia_sc_st,CellBlast,0.3956728634922982,Avg Acc
+cross_coronary_sc_st,CellBlast,-0.5103419463287816,Avg Acc
+cross_hindlimb_sc_st,CellBlast,0.5534890152828558,Avg Acc
+cross_species_human_mouse_cere,CellBlast,0.7654418259905418,Avg Acc
+cross_species_human_mouse_clean,CellBlast,0.7175781444388739,Avg Acc
+pancreas_cell_type,CellBlast,0.6389799940099669,Avg Acc
+pbmc_cell_type,CellBlast,0.7500477263196293,Avg Acc
+cross_aortia_sc_st,scFoundation,0.7848889919915246,Avg Acc
+cross_coronary_sc_st,scFoundation,0.7067345348730831,Avg Acc
+cross_hindlimb_sc_st,scFoundation,0.24275315760648536,Avg Acc
+cross_species_human_mouse_cere,scFoundation,0.535296998193387,Avg Acc
+cross_species_human_mouse_clean,scFoundation,0.6559646958743967,Avg Acc
+pancreas_cell_type,scFoundation,0.7971903781768306,Avg Acc
+pbmc_cell_type,scFoundation,0.5486086146333456,Avg Acc
+cross_aortia_sc_st,scGPT,0.6612215516170371,Avg Acc
+cross_coronary_sc_st,scGPT,0.05023839769108406,Avg Acc
+cross_hindlimb_sc_st,scGPT,0.4869741482976833,Avg Acc
+cross_species_human_mouse_cere,scGPT,0.7327221196451221,Avg Acc
+cross_species_human_mouse_clean,scGPT,0.7254830598029377,Avg Acc
+pancreas_cell_type,scGPT,0.7854338764462554,Avg Acc
+pbmc_cell_type,scGPT,0.6427127324956532,Avg Acc
+cross_aortia_sc_st,LDVAE,0.04208393313790391,Avg Acc
+cross_coronary_sc_st,LDVAE,-0.21435106249485392,Avg Acc
+cross_hindlimb_sc_st,LDVAE,0.39586527722362264,Avg Acc
+cross_species_human_mouse_cere,LDVAE,0.6650807610447259,Avg Acc
+cross_species_human_mouse_clean,LDVAE,0.7754436659684176,Avg Acc
+pancreas_cell_type,LDVAE,0.9261924761691827,Avg Acc
+pbmc_cell_type,LDVAE,0.7209613805934287,Avg Acc
+cross_aortia_sc_st,scVI,0.19389850683897206,Avg Acc
+cross_coronary_sc_st,scVI,-0.4733278432023687,Avg Acc
+cross_hindlimb_sc_st,scVI,0.38128907474636886,Avg Acc
+cross_species_human_mouse_cere,scVI,0.6997147689297551,Avg Acc
+cross_species_human_mouse_clean,scVI,0.7049435102731325,Avg Acc
+pancreas_cell_type,scVI,0.9273645833997395,Avg Acc
+pbmc_cell_type,scVI,0.6838218285640469,Avg Acc
+cross_aortia_sc_st,Geneformer,0.7041893301844231,Avg Acc
+cross_coronary_sc_st,Geneformer,-0.2534077501617533,Avg Acc
+cross_hindlimb_sc_st,Geneformer,0.5628807611159612,Avg Acc
+cross_species_human_mouse_cere,Geneformer,0.7596150605987458,Avg Acc
+cross_species_human_mouse_clean,Geneformer,0.7870146038215615,Avg Acc
+pancreas_cell_type,Geneformer,0.8727570257535054,Avg Acc
+pbmc_cell_type,Geneformer,0.8244603217562843,Avg Acc
+cross_aortia_sc_st,CellFishing.jl,-0.17192086248625918,nDCG
+cross_coronary_sc_st,CellFishing.jl,-0.5968421656087508,nDCG
+cross_hindlimb_sc_st,CellFishing.jl,-0.09774544338422525,nDCG
+cross_species_human_mouse_cere,CellFishing.jl,0.7034476767156752,nDCG
+cross_species_human_mouse_clean,CellFishing.jl,0.7268388338835794,nDCG
+pancreas_cell_type,CellFishing.jl,0.5748849556984743,nDCG
+pbmc_cell_type,CellFishing.jl,0.10443617988346493,nDCG
+cross_aortia_sc_st,PCA,-0.408248290463863,nDCG
+cross_coronary_sc_st,PCA,-0.6546536707079772,nDCG
+cross_hindlimb_sc_st,PCA,0.2603092366376096,nDCG
+cross_species_human_mouse_cere,PCA,0.7877070413970966,nDCG
+cross_species_human_mouse_clean,PCA,0.7903804948864656,nDCG
+pancreas_cell_type,PCA,0.8987631429584911,nDCG
+pbmc_cell_type,PCA,0.42199535813277395,nDCG
+cross_aortia_sc_st,UCE,0.9041337457403359,nDCG
+cross_coronary_sc_st,UCE,0.56805959836372,nDCG
+cross_hindlimb_sc_st,UCE,0.4064958842761604,nDCG
+cross_species_human_mouse_cere,UCE,0.5137414004058438,nDCG
+cross_species_human_mouse_clean,UCE,0.42040541607266557,nDCG
+pancreas_cell_type,UCE,0.4643365224869534,nDCG
+pbmc_cell_type,UCE,0.18724492193999207,nDCG
+cross_aortia_sc_st,SCimilarity,0.6619230035505927,nDCG
+cross_coronary_sc_st,SCimilarity,0.4888543864653073,nDCG
+cross_hindlimb_sc_st,SCimilarity,0.0938086967965134,nDCG
+cross_species_human_mouse_cere,SCimilarity,0.43037541620689485,nDCG
+cross_species_human_mouse_clean,SCimilarity,0.6517216333610805,nDCG
+pancreas_cell_type,SCimilarity,0.7358895299417015,nDCG
+pbmc_cell_type,SCimilarity,0.3726867334592745,nDCG
+cross_aortia_sc_st,scVI,0.16490464213520908,nDCG
+cross_coronary_sc_st,scVI,-0.44807830026677686,nDCG
+cross_hindlimb_sc_st,scVI,0.37594542540125037,nDCG
+cross_species_human_mouse_cere,scVI,0.7000119471531577,nDCG
+cross_species_human_mouse_clean,scVI,0.6940676964786971,nDCG
+pancreas_cell_type,scVI,0.933643433414189,nDCG
+pbmc_cell_type,scVI,0.49986683456878594,nDCG
+cross_aortia_sc_st,CellPLM,0.9321275841341549,nDCG
+cross_coronary_sc_st,CellPLM,0.5093517555204815,nDCG
+cross_hindlimb_sc_st,CellPLM,0.34665673439385586,nDCG
+cross_species_human_mouse_cere,CellPLM,0.40882630310025736,nDCG
+cross_species_human_mouse_clean,CellPLM,0.5743345540691728,nDCG
+pancreas_cell_type,CellPLM,0.5440283218982037,nDCG
+pbmc_cell_type,CellPLM,0.22348593618228074,nDCG
+cross_aortia_sc_st,scMuLan,0.5560762550313308,nDCG
+cross_coronary_sc_st,scMuLan,0.04318760042252822,nDCG
+cross_hindlimb_sc_st,scMuLan,0.439040609306584,nDCG
+cross_species_human_mouse_cere,scMuLan,0.7294650037744241,nDCG
+cross_species_human_mouse_clean,scMuLan,0.7016776477373218,nDCG
+pancreas_cell_type,scMuLan,0.5207361851368515,nDCG
+pbmc_cell_type,scMuLan,0.4264450791094716,nDCG
+cross_aortia_sc_st,LDVAE,-0.06094926817276427,nDCG
+cross_coronary_sc_st,LDVAE,-0.2578240041646998,nDCG
+cross_hindlimb_sc_st,LDVAE,0.3924226675161669,nDCG
+cross_species_human_mouse_cere,LDVAE,0.6604529507966166,nDCG
+cross_species_human_mouse_clean,LDVAE,0.7540888029588659,nDCG
+pancreas_cell_type,LDVAE,0.9234785137528386,nDCG
+pbmc_cell_type,LDVAE,0.5700337075427843,nDCG
+cross_aortia_sc_st,scFoundation,0.7970218320030199,nDCG
+cross_coronary_sc_st,scFoundation,0.7052893233560811,nDCG
+cross_hindlimb_sc_st,scFoundation,0.21811719395544305,nDCG
+cross_species_human_mouse_cere,scFoundation,0.5204402445459877,nDCG
+cross_species_human_mouse_clean,scFoundation,0.6308359613105193,nDCG
+pancreas_cell_type,scFoundation,0.598037094189089,nDCG
+pbmc_cell_type,scFoundation,0.17637608887768016,nDCG
+cross_aortia_sc_st,CellBlast,0.3818018667069546,nDCG
+cross_coronary_sc_st,CellBlast,-0.511581880879869,nDCG
+cross_hindlimb_sc_st,CellBlast,0.5551493210678218,nDCG
+cross_species_human_mouse_cere,CellBlast,0.7653138779143626,nDCG
+cross_species_human_mouse_clean,CellBlast,0.655414445083049,nDCG
+pancreas_cell_type,CellBlast,0.6207189400349105,nDCG
+pbmc_cell_type,CellBlast,0.6264483896526735,nDCG
+cross_aortia_sc_st,scGPT,0.6304770762651482,nDCG
+cross_coronary_sc_st,scGPT,0.03334058490912434,nDCG
+cross_hindlimb_sc_st,scGPT,0.4768885978624005,nDCG
+cross_species_human_mouse_cere,scGPT,0.7051868994500385,nDCG
+cross_species_human_mouse_clean,scGPT,0.7124331983799939,nDCG
+pancreas_cell_type,scGPT,0.6601634339350694,nDCG
+pbmc_cell_type,scGPT,0.3834430988736624,nDCG
+cross_aortia_sc_st,Geneformer,0.7216417204150052,nDCG
+cross_coronary_sc_st,Geneformer,-0.17140960792244514,nDCG
+cross_hindlimb_sc_st,Geneformer,0.5421344963560502,nDCG
+cross_species_human_mouse_cere,Geneformer,0.7516191262861616,nDCG
+cross_species_human_mouse_clean,Geneformer,0.7827254477454847,nDCG
+pancreas_cell_type,Geneformer,0.8356947115629284,nDCG
+pbmc_cell_type,Geneformer,0.7363915449983276,nDCG
+cross_aortia_sc_st,CellFishing.jl,0.24305544670482304,MRR
+cross_coronary_sc_st,CellFishing.jl,-0.6010021798277647,MRR
+cross_hindlimb_sc_st,CellFishing.jl,-0.0429296562721247,MRR
+cross_species_human_mouse_cere,CellFishing.jl,0.6696207985417406,MRR
+cross_species_human_mouse_clean,CellFishing.jl,0.701846616820846,MRR
+pancreas_cell_type,CellFishing.jl,0.4353905107581245,MRR
+pbmc_cell_type,CellFishing.jl,0.5505828371500283,MRR
+cross_aortia_sc_st,UCE,0.9215244743000153,MRR
+cross_coronary_sc_st,UCE,0.5837422260477151,MRR
+cross_hindlimb_sc_st,UCE,0.3640887129264491,MRR
+cross_species_human_mouse_cere,UCE,0.48957782894890367,MRR
+cross_species_human_mouse_clean,UCE,0.38830668534290275,MRR
+pancreas_cell_type,UCE,0.44528564529367043,MRR
+pbmc_cell_type,UCE,0.5463730383159485,MRR
+cross_aortia_sc_st,CellPLM,0.9291391916385902,MRR
+cross_coronary_sc_st,CellPLM,0.5085043153353433,MRR
+cross_hindlimb_sc_st,CellPLM,0.39845587033320984,MRR
+cross_species_human_mouse_cere,CellPLM,0.3416434965049887,MRR
+cross_species_human_mouse_clean,CellPLM,0.4942175183118309,MRR
+pancreas_cell_type,CellPLM,0.4110123028160719,MRR
+pbmc_cell_type,CellPLM,0.5480627610009114,MRR
+cross_aortia_sc_st,scMuLan,0.5229925783190784,MRR
+cross_coronary_sc_st,scMuLan,-0.0587253266260441,MRR
+cross_hindlimb_sc_st,scMuLan,0.3970935068359123,MRR
+cross_species_human_mouse_cere,scMuLan,0.6465590620122322,MRR
+cross_species_human_mouse_clean,scMuLan,0.7110180323649999,MRR
+pancreas_cell_type,scMuLan,0.4810388726109204,MRR
+pbmc_cell_type,scMuLan,0.6119811316261679,MRR
+cross_aortia_sc_st,scFoundation,0.8409145867450105,MRR
+cross_coronary_sc_st,scFoundation,0.7354842084281034,MRR
+cross_hindlimb_sc_st,scFoundation,0.1869100041513163,MRR
+cross_species_human_mouse_cere,scFoundation,0.512583225496952,MRR
+cross_species_human_mouse_clean,scFoundation,0.6060355227295251,MRR
+pancreas_cell_type,scFoundation,0.5470624503127895,MRR
+pbmc_cell_type,scFoundation,0.512825867309196,MRR
+cross_aortia_sc_st,scGPT,0.08595295393386494,MRR
+cross_coronary_sc_st,scGPT,0.07068643666072531,MRR
+cross_hindlimb_sc_st,scGPT,0.4831857333728894,MRR
+cross_species_human_mouse_cere,scGPT,0.5581771255390513,MRR
+cross_species_human_mouse_clean,scGPT,0.6776199930802184,MRR
+pancreas_cell_type,scGPT,0.5870179927661381,MRR
+pbmc_cell_type,scGPT,0.5489581577148206,MRR
+cross_aortia_sc_st,SCimilarity,0.6961063596557834,MRR
+cross_coronary_sc_st,SCimilarity,0.43176381782610884,MRR
+cross_hindlimb_sc_st,SCimilarity,0.13504969472286288,MRR
+cross_species_human_mouse_cere,SCimilarity,0.40174006396034184,MRR
+cross_species_human_mouse_clean,SCimilarity,0.605157228215611,MRR
+pancreas_cell_type,SCimilarity,0.6525671086553143,MRR
+pbmc_cell_type,SCimilarity,0.5828542480863261,MRR
+cross_aortia_sc_st,PCA,-0.408248290463863,MRR
+cross_coronary_sc_st,PCA,-0.6546536707079772,MRR
+cross_hindlimb_sc_st,PCA,0.3885758191328583,MRR
+cross_species_human_mouse_cere,PCA,0.7731724412542318,MRR
+cross_species_human_mouse_clean,PCA,0.6586075686751378,MRR
+pancreas_cell_type,PCA,0.8376810685324411,MRR
+pbmc_cell_type,PCA,0.6268678325716053,MRR
+cross_aortia_sc_st,LDVAE,-0.22791060114561398,MRR
+cross_coronary_sc_st,LDVAE,-0.17899642545108466,MRR
+cross_hindlimb_sc_st,LDVAE,0.4476828897366778,MRR
+cross_species_human_mouse_cere,LDVAE,0.654941411940023,MRR
+cross_species_human_mouse_clean,LDVAE,0.6318700917756763,MRR
+pancreas_cell_type,LDVAE,0.9450401635112752,MRR
+pbmc_cell_type,LDVAE,0.6637435753325657,MRR
+cross_aortia_sc_st,scVI,0.14101227254799295,MRR
+cross_coronary_sc_st,scVI,-0.36115190092680427,MRR
+cross_hindlimb_sc_st,scVI,0.35390204877165804,MRR
+cross_species_human_mouse_cere,scVI,0.7250960818657015,MRR
+cross_species_human_mouse_clean,scVI,0.6809178059912432,MRR
+pancreas_cell_type,scVI,0.9035477622690432,MRR
+pbmc_cell_type,scVI,0.6418048738335447,MRR
+cross_aortia_sc_st,CellBlast,0.35203383637835756,MRR
+cross_coronary_sc_st,CellBlast,-0.2875698348788519,MRR
+cross_hindlimb_sc_st,CellBlast,0.5756245479972953,MRR
+cross_species_human_mouse_cere,CellBlast,0.7726080067755015,MRR
+cross_species_human_mouse_clean,CellBlast,0.6471735737947908,MRR
+pancreas_cell_type,CellBlast,0.6919059839675757,MRR
+pbmc_cell_type,CellBlast,0.7662049599958685,MRR
+cross_aortia_sc_st,Geneformer,0.8269437152002848,MRR
+cross_coronary_sc_st,Geneformer,0.05826496052976633,MRR
+cross_hindlimb_sc_st,Geneformer,0.4409791776499852,MRR
+cross_species_human_mouse_cere,Geneformer,0.7071524390333415,MRR
+cross_species_human_mouse_clean,Geneformer,0.7827443363747687,MRR
+pancreas_cell_type,Geneformer,0.8076687853891114,MRR
+pbmc_cell_type,Geneformer,0.7484985972810583,MRR

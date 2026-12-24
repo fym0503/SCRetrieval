@@ -62,8 +62,9 @@ Dual-triangle pairwise Jaccard Similarity Score (JSS) heatmap comparing Top-100 
 :link-type: doc
 :class-body: thumb-card
 
-*Requires raw `.h5ad` / upstream archive (standalone script & CLI documented inside).*
-
+```{image} ../../_static/reproduced/fig3/fig3e_deg_proportions.png
+:alt: Figure 3e: DEG Detection Proportions (Top-3 FMs vs. VAE-TMs)
+```
 Comparison of per-cell DEG detection proportions (mean ± SD) between the Top-3 Foundation Models (UCE, SCimilarity, scMuLan) and VAE-based Traditional Methods (scVI, LDVAE, CellBlast) across 8 cell-type marker genes in Cytotoxic T, NK, CD14+ monocyte, and B cells.
 :::
 

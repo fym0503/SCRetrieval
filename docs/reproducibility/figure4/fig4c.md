@@ -29,7 +29,15 @@ python scripts/figures/fig4/fig4c_auroc_benchmarks.py \
 
 :::{tab-item} Upstream Regeneration
 ```bash
-bash scripts/reproduce/reproduce_fig4.sh --mode full
+# Re-compute all 4-dataset AUROC tables directly from per-cell distance outputs
+# (model_seen_unseen_result, novel_discovery_pancreas, disease_novel, ioncyte):
+bash scripts/reproduce/reproduce_fig4.sh --mode full \
+  --result-base-dir /path/to/result_base
+
+# Or invoke the standalone aggregator directly:
+python scripts/aggregation/aggregate_fig4_novel.py \
+  --result-base-dir /path/to/result_base \
+  --output-dir results/source_data/fig4
 ```
 :::
 

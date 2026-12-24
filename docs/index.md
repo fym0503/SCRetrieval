@@ -83,6 +83,7 @@ reproducibility/figure3/index
 reproducibility/figure4/index
 reproducibility/figure5/index
 reproducibility/figure6/index
+reproducibility/supplementary/index
 reproducibility/r2_validations
 ```
 

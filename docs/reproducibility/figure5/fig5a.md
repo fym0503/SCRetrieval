@@ -29,6 +29,14 @@ python scripts/figures/fig5/fig5a_abundance_corr.py \
 
 :::{tab-item} Upstream Regeneration
 ```bash
+# Re-aggregate Fig 5a/5b & S30/S31 from per-cell-type retrieval metrics
+# (using R1-corrected nDCG and R2 Major Comment #2 post-fix TM outputs):
+python scripts/aggregation/aggregate_fig5_rarity.py \
+  --celltype-metrics results/source_data/supp/all_celltype_metrics_postfix.csv \
+  --fig5-out-dir results/source_data/fig5 \
+  --supp-out-dir results/source_data/supp
+
+# Also render the nDCG variant:
 python scripts/figures/fig5/fig5a_abundance_corr.py --metric nDCG --out results/figures/fig5/fig5a_ndcg.pdf
 ```
 :::

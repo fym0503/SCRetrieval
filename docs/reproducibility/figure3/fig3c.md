@@ -29,7 +29,12 @@ python scripts/figures/fig3/fig3c_critical_difference.py \
 
 :::{tab-item} Upstream Regeneration
 ```bash
-cd downstream_analysis/deg_detection/Panel_benchmark_marker_detection_accuracy && bash run_all.sh
+# Re-aggregate Top-100 recall directly from per-cell Wilcoxon DEG outputs,
+# then re-compute the Friedman + Conover-Friedman Critical Difference diagram:
+bash scripts/reproduce/reproduce_fig3.sh --mode full \
+  --pred-deg-dir /path/to/predicted_deg \
+  --marker-dir /path/to/marker_annotations \
+  --pbmc-h5ad /path/to/PBMC-Ding.h5ad
 ```
 :::
 

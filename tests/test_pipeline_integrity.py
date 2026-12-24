@@ -84,7 +84,7 @@ class PipelineIntegrityTests(unittest.TestCase):
                         self.assertNotIn(bad, text, f"Hardcoded path {bad!r} found in {path.relative_to(ROOT)}")
 
     def test_model_inference_figures_and_r2_scripts_compile(self):
-        for sub in ("model_inference", "r2_benchmarks", "scripts/figures"):
+        for sub in ("model_inference", "r2_benchmarks", "scripts/figures", "scripts/aggregation"):
             py_files = sorted((ROOT / sub).rglob("*.py"))
             self.assertGreater(len(py_files), 0, f"No Python scripts found in {sub}")
             for py in py_files:
@@ -239,6 +239,20 @@ class PipelineIntegrityTests(unittest.TestCase):
             "reproducibility/figure6/fig6h.md",
             "reproducibility/figure6/fig6i.md",
             "reproducibility/figure6/fig6j.md",
+            "reproducibility/supplementary/index.md",
+            "reproducibility/supplementary/supp_s01_s03.md",
+            "reproducibility/supplementary/supp_s04.md",
+            "reproducibility/supplementary/supp_s05_s06.md",
+            "reproducibility/supplementary/supp_s11_s13.md",
+            "reproducibility/supplementary/supp_s14.md",
+            "reproducibility/supplementary/supp_s20_s21.md",
+            "reproducibility/supplementary/supp_s30_s31.md",
+            "reproducibility/supplementary/supp_s32_s33.md",
+            "reproducibility/supplementary/supp_s39_s40.md",
+            "reproducibility/supplementary/supp_r2_end2end.md",
+            "reproducibility/supplementary/supp_r2_merfish.md",
+            "reproducibility/supplementary/supp_r2_diversity.md",
+            "reproducibility/supplementary/supp_r2_ad_validation.md",
             "reproducibility/r2_validations.md",
             "downstream/tasks.md",
             "cli_reference.md",

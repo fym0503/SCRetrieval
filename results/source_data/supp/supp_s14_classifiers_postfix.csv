@@ -1,0 +1,133 @@
+dataset,classifier,method,accuracy
+PBMC-Ding,FAISS Top-50 Vote,UCE,0.8887
+PBMC-Ding,FAISS Top-50 Vote,scFoundation,0.8873
+PBMC-Ding,FAISS Top-50 Vote,SCimilarity,0.886
+PBMC-Ding,FAISS Top-50 Vote,CellPLM,0.8635
+PBMC-Ding,FAISS Top-50 Vote,scMuLan,0.8582
+PBMC-Ding,FAISS Top-50 Vote,scGPT,0.8444
+PBMC-Ding,FAISS Top-50 Vote,scVI,0.8252
+PBMC-Ding,FAISS Top-50 Vote,Geneformer,0.8194
+PBMC-Ding,FAISS Top-50 Vote,CellBlast,0.8118
+PBMC-Ding,FAISS Top-50 Vote,LDVAE,0.8042
+PBMC-Ding,FAISS Top-50 Vote,PCA,0.6207
+PBMC-Ding,Multinomial Logistic,SCimilarity,0.8864
+PBMC-Ding,Multinomial Logistic,scFoundation,0.8849
+PBMC-Ding,Multinomial Logistic,UCE,0.8781
+PBMC-Ding,Multinomial Logistic,CellPLM,0.8707
+PBMC-Ding,Multinomial Logistic,scMuLan,0.8701
+PBMC-Ding,Multinomial Logistic,scGPT,0.866
+PBMC-Ding,Multinomial Logistic,scVI,0.8502
+PBMC-Ding,Multinomial Logistic,Geneformer,0.8326
+PBMC-Ding,Multinomial Logistic,CellBlast,0.8306
+PBMC-Ding,Multinomial Logistic,LDVAE,0.8099
+PBMC-Ding,Multinomial Logistic,PCA,0.7483
+PBMC-Ding,MLP,SCimilarity,0.889
+PBMC-Ding,MLP,scMuLan,0.8811
+PBMC-Ding,MLP,scFoundation,0.8785
+PBMC-Ding,MLP,scGPT,0.8767
+PBMC-Ding,MLP,CellPLM,0.8761
+PBMC-Ding,MLP,UCE,0.8748
+PBMC-Ding,MLP,scVI,0.8513
+PBMC-Ding,MLP,Geneformer,0.8502
+PBMC-Ding,MLP,CellBlast,0.845
+PBMC-Ding,MLP,LDVAE,0.8226
+PBMC-Ding,MLP,PCA,0.7748
+PBMC-Ding,Prototype,scFoundation,0.8428
+PBMC-Ding,Prototype,UCE,0.8343
+PBMC-Ding,Prototype,SCimilarity,0.8183
+PBMC-Ding,Prototype,scMuLan,0.782
+PBMC-Ding,Prototype,CellPLM,0.7485
+PBMC-Ding,Prototype,scGPT,0.7421
+PBMC-Ding,Prototype,scVI,0.6948
+PBMC-Ding,Prototype,CellBlast,0.6788
+PBMC-Ding,Prototype,Geneformer,0.5929
+PBMC-Ding,Prototype,LDVAE,0.5855
+PBMC-Ding,Prototype,PCA,0.2273
+Arterial-Aorta,FAISS Top-50 Vote,scFoundation,0.6729
+Arterial-Aorta,FAISS Top-50 Vote,UCE,0.6545
+Arterial-Aorta,FAISS Top-50 Vote,CellPLM,0.6521
+Arterial-Aorta,FAISS Top-50 Vote,SCimilarity,0.4964
+Arterial-Aorta,FAISS Top-50 Vote,Geneformer,0.4417
+Arterial-Aorta,FAISS Top-50 Vote,CellBlast,0.4367
+Arterial-Aorta,FAISS Top-50 Vote,scMuLan,0.4202
+Arterial-Aorta,FAISS Top-50 Vote,scGPT,0.3823
+Arterial-Aorta,FAISS Top-50 Vote,LDVAE,0.1075
+Arterial-Aorta,FAISS Top-50 Vote,PCA,0.0418
+Arterial-Aorta,FAISS Top-50 Vote,scVI,0.1413
+Arterial-Aorta,Multinomial Logistic,CellPLM,0.6182
+Arterial-Aorta,Multinomial Logistic,scFoundation,0.5926
+Arterial-Aorta,Multinomial Logistic,UCE,0.5192
+Arterial-Aorta,Multinomial Logistic,scMuLan,0.4318
+Arterial-Aorta,Multinomial Logistic,CellBlast,0.3709
+Arterial-Aorta,Multinomial Logistic,SCimilarity,0.3701
+Arterial-Aorta,Multinomial Logistic,Geneformer,0.2281
+Arterial-Aorta,Multinomial Logistic,LDVAE,0.0479
+Arterial-Aorta,Multinomial Logistic,scGPT,0.1096
+Arterial-Aorta,Multinomial Logistic,PCA,0.0418
+Arterial-Aorta,Multinomial Logistic,scVI,0.0466
+Arterial-Aorta,MLP,scFoundation,0.6173
+Arterial-Aorta,MLP,CellPLM,0.5935
+Arterial-Aorta,MLP,UCE,0.4999
+Arterial-Aorta,MLP,scMuLan,0.3515
+Arterial-Aorta,MLP,CellBlast,0.3258
+Arterial-Aorta,MLP,Geneformer,0.2635
+Arterial-Aorta,MLP,scGPT,0.2044
+Arterial-Aorta,MLP,SCimilarity,0.1603
+Arterial-Aorta,MLP,LDVAE,0.0568
+Arterial-Aorta,MLP,PCA,0.0418
+Arterial-Aorta,MLP,scVI,0.048
+Arterial-Aorta,Prototype,UCE,0.6459
+Arterial-Aorta,Prototype,CellPLM,0.6171
+Arterial-Aorta,Prototype,scFoundation,0.474
+Arterial-Aorta,Prototype,SCimilarity,0.3571
+Arterial-Aorta,Prototype,scMuLan,0.1703
+Arterial-Aorta,Prototype,CellBlast,0.1545
+Arterial-Aorta,Prototype,scGPT,0.0866
+Arterial-Aorta,Prototype,Geneformer,0.0418
+Arterial-Aorta,Prototype,LDVAE,0.0541
+Arterial-Aorta,Prototype,PCA,0.0418
+Arterial-Aorta,Prototype,scVI,0.0435
+Cerebellum-dev,FAISS Top-50 Vote,scMuLan,0.8566
+Cerebellum-dev,FAISS Top-50 Vote,scGPT,0.8021
+Cerebellum-dev,FAISS Top-50 Vote,UCE,0.7679
+Cerebellum-dev,FAISS Top-50 Vote,Geneformer,0.7652
+Cerebellum-dev,FAISS Top-50 Vote,SCimilarity,0.7047
+Cerebellum-dev,FAISS Top-50 Vote,CellPLM,0.6955
+Cerebellum-dev,FAISS Top-50 Vote,PCA,0.6945
+Cerebellum-dev,FAISS Top-50 Vote,scFoundation,0.6911
+Cerebellum-dev,FAISS Top-50 Vote,CellBlast,0.6843
+Cerebellum-dev,FAISS Top-50 Vote,scVI,0.711
+Cerebellum-dev,FAISS Top-50 Vote,LDVAE,0.6438
+Cerebellum-dev,Multinomial Logistic,scMuLan,0.8634
+Cerebellum-dev,Multinomial Logistic,scGPT,0.812
+Cerebellum-dev,Multinomial Logistic,Geneformer,0.7863
+Cerebellum-dev,Multinomial Logistic,CellPLM,0.7512
+Cerebellum-dev,Multinomial Logistic,scFoundation,0.7408
+Cerebellum-dev,Multinomial Logistic,PCA,0.7109
+Cerebellum-dev,Multinomial Logistic,CellBlast,0.7055
+Cerebellum-dev,Multinomial Logistic,UCE,0.6799
+Cerebellum-dev,Multinomial Logistic,SCimilarity,0.6791
+Cerebellum-dev,Multinomial Logistic,scVI,0.7019
+Cerebellum-dev,Multinomial Logistic,LDVAE,0.6389
+Cerebellum-dev,MLP,scMuLan,0.848
+Cerebellum-dev,MLP,scGPT,0.8403
+Cerebellum-dev,MLP,Geneformer,0.8204
+Cerebellum-dev,MLP,PCA,0.7957
+Cerebellum-dev,MLP,scFoundation,0.7839
+Cerebellum-dev,MLP,UCE,0.7008
+Cerebellum-dev,MLP,CellBlast,0.6928
+Cerebellum-dev,MLP,CellPLM,0.6583
+Cerebellum-dev,MLP,SCimilarity,0.6575
+Cerebellum-dev,MLP,scVI,0.6855
+Cerebellum-dev,MLP,LDVAE,0.5888
+Cerebellum-dev,Prototype,scGPT,0.6323
+Cerebellum-dev,Prototype,scMuLan,0.5837
+Cerebellum-dev,Prototype,CellPLM,0.509
+Cerebellum-dev,Prototype,CellBlast,0.5057
+Cerebellum-dev,Prototype,UCE,0.4883
+Cerebellum-dev,Prototype,scFoundation,0.4539
+Cerebellum-dev,Prototype,SCimilarity,0.2994
+Cerebellum-dev,Prototype,Geneformer,0.2367
+Cerebellum-dev,Prototype,scVI,0.4764
+Cerebellum-dev,Prototype,PCA,0.1013
+Cerebellum-dev,Prototype,LDVAE,0.4302

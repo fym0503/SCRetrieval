@@ -29,7 +29,11 @@ python scripts/figures/fig5/fig5c_protocol_variance.py \
 
 :::{tab-item} Upstream Regeneration
 ```bash
-bash scripts/PBMC-Ding_retrieval.sh && bash scripts/run_metric.sh
+# Re-compute PBMC 9-protocol FM-vs-TM Cohen's d effect sizes (R1-corrected nDCG):
+python scripts/aggregation/aggregate_fig5_protocol.py \
+  --metric-effect-csv /path/to/metric_effect_sizes_corrected.csv \
+  --fig5-out results/source_data/fig5/fig5c_protocol_variance.csv \
+  --supp-out-dir results/source_data/supp
 ```
 :::
 

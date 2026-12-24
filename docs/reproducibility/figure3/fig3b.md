@@ -29,7 +29,19 @@ python scripts/figures/fig3/fig3b_top100_recall.py \
 
 :::{tab-item} Upstream Regeneration
 ```bash
-cd downstream_analysis/deg_detection/Panel_benchmark_marker_detection_accuracy && bash run_all.sh
+# Re-aggregate Top-100 recall directly from per-cell Wilcoxon DEG outputs
+# (12 methods x 9 PBMC splits x 200 queries vs. CellMarker 2.0 annotations):
+bash scripts/reproduce/reproduce_fig3.sh --mode full \
+  --pred-deg-dir /path/to/predicted_deg \
+  --marker-dir /path/to/marker_annotations \
+  --pbmc-h5ad /path/to/PBMC-Ding.h5ad
+
+# Or invoke the standalone aggregator directly:
+python scripts/aggregation/aggregate_fig3_deg.py \
+  --pred-deg-dir /path/to/predicted_deg \
+  --marker-dir /path/to/marker_annotations \
+  --pbmc-h5ad /path/to/PBMC-Ding.h5ad \
+  --output-dir results/source_data/fig3
 ```
 :::
 

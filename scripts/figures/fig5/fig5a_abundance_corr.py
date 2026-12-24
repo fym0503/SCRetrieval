@@ -50,7 +50,7 @@ def plot_fig5a(input_csv: Path, out_path: Path, metric_label: str = "MAP") -> Pa
     ax.set_xticks(positions)
     ax.set_xticklabels(methods, rotation=45, ha="right", fontsize=7.6)
     ax.set_ylabel(f"Correlation (Cell Count, {metric_label})", fontsize=8.4)
-    ax.set_ylim(-0.52, 1.05)
+    ax.set_ylim(-0.72, 1.05)
     ax.set_yticks([-0.5, 0.0, 0.5, 1.0])
     ax.grid(axis="y", linestyle=":", linewidth=0.45, color="#CBD5E1", alpha=0.7)
     ax.set_axisbelow(True)

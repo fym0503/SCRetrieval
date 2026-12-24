@@ -30,7 +30,18 @@ python scripts/figures/fig6/fig6b_inhouse_accuracy.py \
 
 :::{tab-item} Upstream Regeneration
 ```bash
-bash scripts/reproduce/reproduce_fig6.sh --mode fast
+# Re-score in-house AD scRNA-seq and 3 spatial slices from raw top-50 retrieval outputs
+# (includes R2-fixed CellFishing.jl: Ensembl->HGNC symbol mapping for ST + sorted CSR for scRNA):
+bash scripts/reproduce/reproduce_fig6.sh --mode full \
+  --shared-dir /path/to/in_house_data/shared_data
+
+# Or invoke the standalone aggregator directly:
+python scripts/aggregation/aggregate_fig6b_inhouse.py \
+  --ref-h5ad /path/to/combined_reference.h5ad \
+  --sc-retrieval-dir /path/to/sc_reference \
+  --st-retrieval-dirs /path/to/X4870NOHC /path/to/st_reference /path/to/X5789ADHC \
+  --fig6-out-dir results/source_data/fig6 \
+  --supp-out-dir results/source_data/supp
 ```
 :::
 
