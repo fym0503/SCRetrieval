@@ -27,10 +27,10 @@ Supplementary Figure 21: Retrieval Accuracy vs. Marker Recovery Across 5 Dataset
 
 ::::{tab-set}
 
-:::{tab-item} Plot from Bundled Source Data (Fast Track)
+:::{tab-item} Plot Per-Figure from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s20_s21_marker_recovery.py \
-    --out-dir results/figures/supp
+python scripts/figures/supp/supp_s20_marker_recovery_bars.py    --out results/figures/supp/supp_s20_marker_recovery_4datasets.pdf
+python scripts/figures/supp/supp_s21_accuracy_marker_scatter.py --out results/figures/supp/supp_s21_accuracy_marker_correlation.pdf
 ```
 :::
 
@@ -63,7 +63,7 @@ python scripts/aggregation/aggregate_supp_s20_s21_markers.py \
 
 ---
 
-## Source Code (Data Generation & Plotting)
+## Source Code (Data Generation & Per-Figure Plotting)
 
 :::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_supp_s20_s21_markers.py`)
 ```{literalinclude} ../../../scripts/aggregation/aggregate_supp_s20_s21_markers.py
@@ -72,8 +72,15 @@ python scripts/aggregation/aggregate_supp_s20_s21_markers.py \
 ```
 :::
 
-:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s20_s21_marker_recovery.py`)
-```{literalinclude} ../../../scripts/figures/supp/supp_s20_s21_marker_recovery.py
+:::{dropdown} Figure S20 plotting script (`scripts/figures/supp/supp_s20_marker_recovery_bars.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s20_marker_recovery_bars.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Figure S21 plotting script (`scripts/figures/supp/supp_s21_accuracy_marker_scatter.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s21_accuracy_marker_scatter.py
 :language: python
 :linenos:
 ```

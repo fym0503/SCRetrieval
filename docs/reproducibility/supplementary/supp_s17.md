@@ -1,19 +1,28 @@
 # Supplementary Figure S17: Fixed vs. Adaptive Neighborhoods for Common Cells in Pancreas
 
-Neighborhood-size sensitivity on the **6 common Pancreas cell types** (`alpha`, `beta`, `ductal`, `acinar`, `delta`, `gamma`; `≥ 5%` of reference cells; **747 matched common queries** across 11 embedding models):
+Neighborhood-size sensitivity on the **6 common Pancreas cell types** (`alpha`, `beta`, `ductal`, `acinar`, `delta`, `gamma`; **747 matched common queries** across 11 embedding models), split into two standalone per-panel scripts:
 
-- **Panels a–f**: Top-100 marker recall across fixed neighborhood sizes $K \in \{50, 100, 200, 500, 1000\}$ (plus $K = 2000$ for `alpha`) compared with the equal-weight mean of label-free **Adaptive-1000** (`w = 10`) selection.
-- **Panels g–l**: Query-level Top-$K$ Average Accuracy versus Top-100 Marker Recall at $K = 50, 100, 200, 500, 1000$, and $2000$ (`alpha`) with exact Spearman rank correlations ($\rho$) across all 11 models.
+- **Panels a–f (`supp_s17af_common_curves.py`)**: Marker recall across fixed $K \in \{50, 100, 200, 500, 1000\}$ (+ $2000$ for `alpha`) vs. Adaptive-1000 (`w = 10`).
+- **Panels g–l (`supp_s17gl_accuracy_scatter.py`)**: Query-level Top-$K$ Average Accuracy vs. Marker Recall scatters with exact Spearman $\rho$.
 
 ## Reproduced Output
 
-```{figure} ../../_static/reproduced/supp/supp_s17_fixed_adaptive_common.png
-:alt: Supplementary Figure 17: Fixed vs. adaptive neighborhoods for common-cell marker recovery in Pancreas
+```{figure} ../../_static/reproduced/supp/supp_s17af_common_curves.png
+:alt: Supplementary Figure 17a-f: Fixed K vs. Adaptive-1000 recall curves across 6 common Pancreas cell types
 :align: center
 :width: 96%
 :figclass: repro-fig
 
-Supplementary Figure 17: Fixed vs. adaptive neighborhoods and Top-K accuracy–marker coupling for common Pancreas cell types.
+Supplementary Figure 17a–f: Fixed K vs. Adaptive-1000 (w = 10) marker recall across 6 common Pancreas cell types.
+```
+
+```{figure} ../../_static/reproduced/supp/supp_s17gl_accuracy_scatter.png
+:alt: Supplementary Figure 17g-l: Top-K Average Accuracy vs. Marker Recall scatters
+:align: center
+:width: 96%
+:figclass: repro-fig
+
+Supplementary Figure 17g–l: Top-K Average Accuracy vs. Marker Recall coupling across K = 50 to 2,000 (Spearman ρ).
 ```
 
 ---
@@ -22,20 +31,18 @@ Supplementary Figure 17: Fixed vs. adaptive neighborhoods and Top-K accuracy–m
 
 ::::{tab-set}
 
-:::{tab-item} Plot from Bundled Source Data (Fast Track)
+:::{tab-item} Plot Per-Panel from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s17_fixed_adaptive_common.py \
-    --out results/figures/supp/supp_s17_fixed_adaptive_common.pdf
+python scripts/figures/supp/supp_s17af_common_curves.py    --out results/figures/supp/supp_s17af_common_curves.pdf
+python scripts/figures/supp/supp_s17gl_accuracy_scatter.py --out results/figures/supp/supp_s17gl_accuracy_scatter.pdf
 ```
 :::
 
 :::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
 ```bash
 # Recompute supp_s17af_common_curves.csv, supp_s17gl_scatter.csv, and supp_s17gl_spearman.csv
-# directly from pancreas.h5ad (4 splits, exact 747 sampled common queries), 11 embeddings,
-# local_window_adaptive.py (width=10 on Top-1000), and CellMarker 2.0 Human annotations:
-python scripts/aggregation/aggregate_supp_s15_s19_markers.py \
-    --tasks s16_s17 \
+# directly from pancreas.h5ad (747 sampled common queries), 11 embeddings, and CellMarker 2.0:
+python scripts/aggregation/aggregate_supp_s17_common_adaptive.py \
     --pancreas-h5ad data/Pancreas/pancreas.h5ad \
     --pancreas-splits-dir data/Pancreas \
     --pancreas-emb-dir embeddings/Pancreas \
@@ -65,17 +72,24 @@ python scripts/aggregation/aggregate_supp_s15_s19_markers.py \
 
 ---
 
-## Source Code (Data Generation & Plotting)
+## Source Code (Data Generation & Per-Panel Plotting)
 
-:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_supp_s15_s19_markers.py`)
-```{literalinclude} ../../../scripts/aggregation/aggregate_supp_s15_s19_markers.py
+:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_supp_s17_common_adaptive.py`)
+```{literalinclude} ../../../scripts/aggregation/aggregate_supp_s17_common_adaptive.py
 :language: python
 :linenos:
 ```
 :::
 
-:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s17_fixed_adaptive_common.py`)
-```{literalinclude} ../../../scripts/figures/supp/supp_s17_fixed_adaptive_common.py
+:::{dropdown} Panels a–f plotting script (`scripts/figures/supp/supp_s17af_common_curves.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s17af_common_curves.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Panels g–l plotting script (`scripts/figures/supp/supp_s17gl_accuracy_scatter.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s17gl_accuracy_scatter.py
 :language: python
 :linenos:
 ```

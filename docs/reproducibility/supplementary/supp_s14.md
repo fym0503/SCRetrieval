@@ -30,8 +30,7 @@ python scripts/figures/supp/supp_s14_classifiers.py \
 ```bash
 # Train & evaluate FAISS Top-50 Vote, Multinomial Logistic, 2-layer MLP, and Cosine Prototype
 # directly from raw .h5ad annotations and L2-normalized model embeddings:
-python scripts/aggregation/aggregate_supp_s11_s14_sensitivity.py \
-    --tasks s14 \
+python scripts/aggregation/aggregate_supp_s14_classifiers.py \
     --data-dir ./data \
     --output-dir results/source_data/supp
 ```
@@ -54,8 +53,8 @@ python scripts/aggregation/aggregate_supp_s11_s14_sensitivity.py \
 
 ## Source Code (Data Generation & Plotting)
 
-:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_supp_s11_s14_sensitivity.py`)
-```{literalinclude} ../../../scripts/aggregation/aggregate_supp_s11_s14_sensitivity.py
+:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_supp_s14_classifiers.py`)
+```{literalinclude} ../../../scripts/aggregation/aggregate_supp_s14_classifiers.py
 :language: python
 :linenos:
 ```

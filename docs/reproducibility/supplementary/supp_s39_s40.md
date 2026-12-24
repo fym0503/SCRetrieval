@@ -27,10 +27,10 @@ Supplementary Figure 40: In-House AD ST Full Metrics (Post-Fix)
 
 ::::{tab-set}
 
-:::{tab-item} Plot from Bundled Source Data (Fast Track)
+:::{tab-item} Plot Per-Figure from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s39_s40_inhouse_ad_metrics.py \
-    --out-dir results/figures/supp
+python scripts/figures/supp/supp_s39_inhouse_sc_metrics.py --out results/figures/supp/supp_s39_inhouse_sc_metrics.pdf
+python scripts/figures/supp/supp_s40_inhouse_st_metrics.py --out results/figures/supp/supp_s40_inhouse_st_metrics.pdf
 ```
 :::
 
@@ -63,7 +63,7 @@ python scripts/aggregation/aggregate_fig6b_inhouse.py \
 
 ---
 
-## Source Code (Data Generation & Plotting)
+## Source Code (Data Generation & Per-Figure Plotting)
 
 :::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_fig6b_inhouse.py`)
 ```{literalinclude} ../../../scripts/aggregation/aggregate_fig6b_inhouse.py
@@ -72,8 +72,15 @@ python scripts/aggregation/aggregate_fig6b_inhouse.py \
 ```
 :::
 
-:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s39_s40_inhouse_ad_metrics.py`)
-```{literalinclude} ../../../scripts/figures/supp/supp_s39_s40_inhouse_ad_metrics.py
+:::{dropdown} Figure S39 plotting script (`scripts/figures/supp/supp_s39_inhouse_sc_metrics.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s39_inhouse_sc_metrics.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Figure S40 plotting script (`scripts/figures/supp/supp_s40_inhouse_st_metrics.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s40_inhouse_st_metrics.py
 :language: python
 :linenos:
 ```

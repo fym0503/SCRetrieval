@@ -29,8 +29,8 @@ Supplementary Figure 6: Cerebellum-dev, Arterial-Aorta, Arterial-RCA, Limb-Embry
 
 :::{tab-item} Plot from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s05_s06_correctness_diversity.py \
-    --out-dir results/figures/supp
+python scripts/figures/supp/supp_s05_correctness_diversity.py --out results/figures/supp/supp_s5_correctness_diversity.pdf
+python scripts/figures/supp/supp_s06_correctness_diversity.py --out results/figures/supp/supp_s6_correctness_diversity.pdf
 ```
 :::
 
@@ -59,7 +59,7 @@ python scripts/reproduce_benchmark.py \
 
 ---
 
-## Source Code (Data Generation & Plotting)
+## Source Code (Data Generation & Per-Figure Plotting)
 
 :::{dropdown} Upstream data-generation script (`scripts/reproduce_benchmark.py`)
 ```{literalinclude} ../../../scripts/reproduce_benchmark.py
@@ -68,8 +68,15 @@ python scripts/reproduce_benchmark.py \
 ```
 :::
 
-:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s05_s06_correctness_diversity.py`)
-```{literalinclude} ../../../scripts/figures/supp/supp_s05_s06_correctness_diversity.py
+:::{dropdown} Figure S5 plotting script (`scripts/figures/supp/supp_s05_correctness_diversity.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s05_correctness_diversity.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Figure S6 plotting script (`scripts/figures/supp/supp_s06_correctness_diversity.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s06_correctness_diversity.py
 :language: python
 :linenos:
 ```

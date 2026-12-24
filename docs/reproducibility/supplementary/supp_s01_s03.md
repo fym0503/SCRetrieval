@@ -37,15 +37,15 @@ Supplementary Figure 3: Cross-Technology (Arterial-Aorta, Arterial-RCA, Limb-Emb
 
 :::{tab-item} Plot from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s01_s02_s03_all_metrics.py \
-    --out-dir results/figures/supp
+python scripts/figures/supp/supp_s01_cross_platform.py --out results/figures/supp/supp_s1_all_metrics.pdf
+python scripts/figures/supp/supp_s02_cross_species.py  --out results/figures/supp/supp_s2_all_metrics.pdf
+python scripts/figures/supp/supp_s03_cross_tech.py     --out results/figures/supp/supp_s3_all_metrics.pdf
 ```
 :::
 
 :::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
 ```bash
-# Recompute all 21 official metrics across all 8 datasets x 12 methods from raw .h5ad & embeddings
-# using FAISS IVF-Flat retrieval (retrieval/faiss_retrieval.py) + quantitative_metrics/metrics.py:
+# Recompute all 21 official metrics across all 8 datasets x 12 methods from raw .h5ad & embeddings:
 python scripts/reproduce_benchmark.py \
     --data_dir ./data \
     --k 50 \
@@ -68,7 +68,7 @@ python scripts/reproduce_benchmark.py \
 
 ---
 
-## Source Code (Data Generation & Plotting)
+## Source Code (Data Generation & Per-Figure Plotting)
 
 :::{dropdown} Upstream data-generation script (`scripts/reproduce_benchmark.py`)
 ```{literalinclude} ../../../scripts/reproduce_benchmark.py
@@ -77,8 +77,22 @@ python scripts/reproduce_benchmark.py \
 ```
 :::
 
-:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s01_s02_s03_all_metrics.py`)
-```{literalinclude} ../../../scripts/figures/supp/supp_s01_s02_s03_all_metrics.py
+:::{dropdown} Figure S1 plotting script (`scripts/figures/supp/supp_s01_cross_platform.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s01_cross_platform.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Figure S2 plotting script (`scripts/figures/supp/supp_s02_cross_species.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s02_cross_species.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Figure S3 plotting script (`scripts/figures/supp/supp_s03_cross_tech.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s03_cross_tech.py
 :language: python
 :linenos:
 ```

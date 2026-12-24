@@ -27,10 +27,10 @@ Supplementary Figure 33: 12 Methods × 9 Protocols Across 5 Accuracy Metrics
 
 ::::{tab-set}
 
-:::{tab-item} Plot from Bundled Source Data (Fast Track)
+:::{tab-item} Plot Per-Figure from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s32_s33_protocol_5metrics.py \
-    --out-dir results/figures/supp
+python scripts/figures/supp/supp_s32_protocol_effect_sizes.py --out results/figures/supp/supp_s32_protocol_effect_sizes.pdf
+python scripts/figures/supp/supp_s33_protocol_5metrics.py     --out results/figures/supp/supp_s33_protocol_5metrics.pdf
 ```
 :::
 
@@ -60,7 +60,7 @@ python scripts/aggregation/aggregate_fig5_protocol.py \
 
 ---
 
-## Source Code (Data Generation & Plotting)
+## Source Code (Data Generation & Per-Figure Plotting)
 
 :::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_fig5_protocol.py`)
 ```{literalinclude} ../../../scripts/aggregation/aggregate_fig5_protocol.py
@@ -69,8 +69,15 @@ python scripts/aggregation/aggregate_fig5_protocol.py \
 ```
 :::
 
-:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s32_s33_protocol_5metrics.py`)
-```{literalinclude} ../../../scripts/figures/supp/supp_s32_s33_protocol_5metrics.py
+:::{dropdown} Figure S32 plotting script (`scripts/figures/supp/supp_s32_protocol_effect_sizes.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s32_protocol_effect_sizes.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Figure S33 plotting script (`scripts/figures/supp/supp_s33_protocol_5metrics.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s33_protocol_5metrics.py
 :language: python
 :linenos:
 ```

@@ -37,8 +37,9 @@ Supplementary Figure 13: Cerebellum-dev K-Sensitivity (R2 Post-Fix)
 
 :::{tab-item} Plot from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s11_s12_s13_k_sensitivity.py \
-    --out-dir results/figures/supp
+python scripts/figures/supp/supp_s11_pbmc_k_sensitivity.py       --out results/figures/supp/supp_s11_pbmc_k_sensitivity.pdf
+python scripts/figures/supp/supp_s12_aorta_k_sensitivity.py      --out results/figures/supp/supp_s12_aorta_k_sensitivity.pdf
+python scripts/figures/supp/supp_s13_cerebellum_k_sensitivity.py --out results/figures/supp/supp_s13_cerebellum_k_sensitivity.pdf
 ```
 :::
 
@@ -46,8 +47,7 @@ python scripts/figures/supp/supp_s11_s12_s13_k_sensitivity.py \
 ```bash
 # Re-evaluate Accuracy, Diversity, and Fairness across K in {10, 20, 30, 50, 100}
 # on PBMC-Ding, Arterial-Aorta, and Cerebellum-dev from raw .h5ad files & embeddings:
-python scripts/aggregation/aggregate_supp_s11_s14_sensitivity.py \
-    --tasks s11_s13 \
+python scripts/aggregation/aggregate_supp_s11_s13_k_sensitivity.py \
     --data-dir ./data \
     --output-dir results/source_data/supp
 ```
@@ -68,17 +68,31 @@ python scripts/aggregation/aggregate_supp_s11_s14_sensitivity.py \
 
 ---
 
-## Source Code (Data Generation & Plotting)
+## Source Code (Data Generation & Per-Figure Plotting)
 
-:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_supp_s11_s14_sensitivity.py`)
-```{literalinclude} ../../../scripts/aggregation/aggregate_supp_s11_s14_sensitivity.py
+:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_supp_s11_s13_k_sensitivity.py`)
+```{literalinclude} ../../../scripts/aggregation/aggregate_supp_s11_s13_k_sensitivity.py
 :language: python
 :linenos:
 ```
 :::
 
-:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s11_s12_s13_k_sensitivity.py`)
-```{literalinclude} ../../../scripts/figures/supp/supp_s11_s12_s13_k_sensitivity.py
+:::{dropdown} Figure S11 plotting script (`scripts/figures/supp/supp_s11_pbmc_k_sensitivity.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s11_pbmc_k_sensitivity.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Figure S12 plotting script (`scripts/figures/supp/supp_s12_aorta_k_sensitivity.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s12_aorta_k_sensitivity.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Figure S13 plotting script (`scripts/figures/supp/supp_s13_cerebellum_k_sensitivity.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s13_cerebellum_k_sensitivity.py
 :language: python
 :linenos:
 ```

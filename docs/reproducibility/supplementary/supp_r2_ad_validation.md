@@ -1,16 +1,34 @@
-# R2 Supplementary Figure (Figs R6–R8): Independent AD Validation (125 Slices & IHC)
+# R2 Supplementary Figures (Figs R6–R8): Independent AD Validation (125 Slices & IHC)
 
-Multi-model replication across 45 human cortical slices (GSE220442 MTG, GSE233208 PFC), 80 longitudinal mouse 5xFAD slices, and 10 Visium-SPG slices with physical Aβ/pTau immunofluorescence.
+Multi-model replication across **45 human cortical slices** (GSE220442 MTG, GSE233208 PFC; **Fig R6**), **80 longitudinal mouse 5xFAD slices** (**Fig R7**), and **10 Visium-SPG slices** with physical Aβ/pTau immunofluorescence (**Fig R8**), split into three standalone per-figure scripts.
 
 ## Reproduced Output
 
-```{figure} ../../_static/reproduced/supp/supp_r2_ad_public_validation.png
-:alt: R2 Figs R6–R8: Independent AD Spatial Validation Across 125 Slices & IHC
+```{figure} ../../_static/reproduced/supp/supp_r2_figr6_human_45slices.png
+:alt: R2 Fig R6: Cortical GM vs. WM separation across 45 human AD slices
 :align: center
-:width: 96%
+:width: 68%
 :figclass: repro-fig
 
-R2 Figs R6–R8: Independent AD Spatial Validation Across 125 Slices & IHC
+R2 Fig R6: Cortical gray-matter vs. white-matter retrieval similarity separation across 45 independent human AD slices.
+```
+
+```{figure} ../../_static/reproduced/supp/supp_r2_figr7_mouse_5xfad.png
+:alt: R2 Fig R7: Longitudinal 5xFAD vs. WT trajectory across 80 mouse brain slices
+:align: center
+:width: 68%
+:figclass: repro-fig
+
+R2 Fig R7: Longitudinal 5xFAD vs. WT pathology Cohen's d trajectory (4–12 months) across 80 mouse slices.
+```
+
+```{figure} ../../_static/reproduced/supp/supp_r2_figr8_visium_spg_ihc.png
+:alt: R2 Fig R8: Visium-SPG physical Aβ IHC and PIG coupling across 10 slices
+:align: center
+:width: 68%
+:figclass: repro-fig
+
+R2 Fig R8: Visium-SPG domain-residualized and depth-adjusted Spearman ρ with physical Aβ immunofluorescence and PIG scores.
 ```
 
 ---
@@ -19,10 +37,11 @@ R2 Figs R6–R8: Independent AD Spatial Validation Across 125 Slices & IHC
 
 ::::{tab-set}
 
-:::{tab-item} Plot from Bundled Source Data (Fast Track)
+:::{tab-item} Plot Per-Figure from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_r2_ad_public_validation.py \
-    --out results/figures/supp/supp_r2_ad_public_validation.pdf
+python scripts/figures/supp/supp_r2_figr6_human_45slices.py --out results/figures/supp/supp_r2_figr6_human_45slices.pdf
+python scripts/figures/supp/supp_r2_figr7_mouse_5xfad.py    --out results/figures/supp/supp_r2_figr7_mouse_5xfad.pdf
+python scripts/figures/supp/supp_r2_figr8_visium_spg_ihc.py --out results/figures/supp/supp_r2_figr8_visium_spg_ihc.pdf
 ```
 :::
 
@@ -56,24 +75,38 @@ python r2_benchmarks/eval_visium_spg_ad_all4.py
 
 ---
 
-## Source Code (Data Generation & Plotting)
+## Source Code (Data Generation & Per-Figure Plotting)
 
-:::{dropdown} Upstream 125-slice AD evaluation script (`r2_benchmarks/eval_multimodel_125slices.py`)
+:::{dropdown} Upstream 125-slice AD evaluation (`r2_benchmarks/eval_multimodel_125slices.py`)
 ```{literalinclude} ../../../r2_benchmarks/eval_multimodel_125slices.py
 :language: python
 :linenos:
 ```
 :::
 
-:::{dropdown} Upstream Visium-SPG Aβ/pTau IHC evaluation (`r2_benchmarks/eval_visium_spg_ad_all4.py`)
+:::{dropdown} Upstream Visium-SPG IHC evaluation (`r2_benchmarks/eval_visium_spg_ad_all4.py`)
 ```{literalinclude} ../../../r2_benchmarks/eval_visium_spg_ad_all4.py
 :language: python
 :linenos:
 ```
 :::
 
-:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_r2_ad_public_validation.py`)
-```{literalinclude} ../../../scripts/figures/supp/supp_r2_ad_public_validation.py
+:::{dropdown} Fig R6 plotting script (`scripts/figures/supp/supp_r2_figr6_human_45slices.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_r2_figr6_human_45slices.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Fig R7 plotting script (`scripts/figures/supp/supp_r2_figr7_mouse_5xfad.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_r2_figr7_mouse_5xfad.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Fig R8 plotting script (`scripts/figures/supp/supp_r2_figr8_visium_spg_ihc.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_r2_figr8_visium_spg_ihc.py
 :language: python
 :linenos:
 ```

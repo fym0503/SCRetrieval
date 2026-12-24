@@ -27,10 +27,10 @@ Supplementary Figure 31: FM vs. TM Across Abundance Tertiles (R2 Post-Fix + R1 n
 
 ::::{tab-set}
 
-:::{tab-item} Plot from Bundled Source Data (Fast Track)
+:::{tab-item} Plot Per-Figure from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s30_s31_rarity_5metrics.py \
-    --out-dir results/figures/supp
+python scripts/figures/supp/supp_s30_abundance_corr.py     --out results/figures/supp/supp_s30_abundance_5metrics_corr.pdf
+python scripts/figures/supp/supp_s31_abundance_tertiles.py --out results/figures/supp/supp_s31_abundance_5metrics_tertiles.pdf
 ```
 :::
 
@@ -60,7 +60,7 @@ python scripts/aggregation/aggregate_fig5_rarity.py \
 
 ---
 
-## Source Code (Data Generation & Plotting)
+## Source Code (Data Generation & Per-Figure Plotting)
 
 :::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_fig5_rarity.py`)
 ```{literalinclude} ../../../scripts/aggregation/aggregate_fig5_rarity.py
@@ -69,8 +69,15 @@ python scripts/aggregation/aggregate_fig5_rarity.py \
 ```
 :::
 
-:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s30_s31_rarity_5metrics.py`)
-```{literalinclude} ../../../scripts/figures/supp/supp_s30_s31_rarity_5metrics.py
+:::{dropdown} Figure S30 plotting script (`scripts/figures/supp/supp_s30_abundance_corr.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s30_abundance_corr.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Figure S31 plotting script (`scripts/figures/supp/supp_s31_abundance_tertiles.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s31_abundance_tertiles.py
 :language: python
 :linenos:
 ```

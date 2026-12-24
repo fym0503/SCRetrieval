@@ -1,20 +1,38 @@
 # Supplementary Figure S16: Adaptive Neighborhoods for Rare-Cell Marker Recovery in Pancreas
 
-Label-free **local-window maximum-drop adaptive neighborhood selection** (`width = 10` on Top-50 cosine/Hamming similarities; implemented in `scripts/aggregation/local_window_adaptive.py`) evaluated on rare Pancreas cell populations (`< 1%` of reference cells after excluding the query platform) across all **12 retrieval methods** (including `CellFishing.jl`):
+Label-free **local-window maximum-drop adaptive neighborhood selection** (`width = 10` on Top-50 similarities; `scripts/aggregation/local_window_adaptive.py`) evaluated on rare Pancreas populations (`< 1%` of reference cells) across all **12 retrieval methods** (including `CellFishing.jl`), split into three standalone per-panel scripts:
 
-- **Panel a**: Pancreas reference cell counts (log scale) after excluding each query platform (`celseq`, `celseq2`, `fluidigmc1`, `smartseq2`), showing `[R]`, `[M]`, `[C]`, `[R/M]`, and `[M/C]` classifications.
-- **Panels b–d**: Three SCimilarity rare-cell queries (`mast` in `celseq2`, `macrophage` in `smartseq2`, and zero-hit `mast` in `fluidigmc1`) contrasting Fixed Top-50 rankings with Adaptive local-window boundaries.
-- **Panels e–g**: Top-100 marker Recall, Precision, and F1 on rare Pancreas queries across all 12 methods (averaging queries within platforms, then across platforms).
+- **Panel a (`supp_s16a_ref_composition.py`)**: Pancreas reference cell counts (log scale) across the 4 excluded platforms.
+- **Panels b–d (`supp_s16bcd_adaptive_examples.py`)**: Three SCimilarity rare-cell queries comparing Fixed Top-50 vs. Adaptive boundaries.
+- **Panels e–g (`supp_s16efg_rare_summary.py`)**: 12-model rare-type Recall, Precision, and F1 comparison.
 
 ## Reproduced Output
 
-```{figure} ../../_static/reproduced/supp/supp_s16_adaptive_rare.png
-:alt: Supplementary Figure 16: Adaptive neighborhoods for rare-cell marker recovery in Pancreas
+```{figure} ../../_static/reproduced/supp/supp_s16a_ref_composition.png
+:alt: Supplementary Figure 16a: Pancreas reference cell-type composition
 :align: center
-:width: 98%
+:width: 68%
 :figclass: repro-fig
 
-Supplementary Figure 16: Adaptive local-window neighborhoods for rare-cell marker recovery in Pancreas across all 12 methods.
+Supplementary Figure 16a: Pancreas reference composition after excluding each query platform ([R], [M], [C], [R/M], [M/C]).
+```
+
+```{figure} ../../_static/reproduced/supp/supp_s16bcd_adaptive_examples.png
+:alt: Supplementary Figure 16b-d: SCimilarity rare-cell adaptive neighborhood examples
+:align: center
+:width: 76%
+:figclass: repro-fig
+
+Supplementary Figure 16b–d: Three SCimilarity rare-cell queries contrasting Fixed Top-50 rankings with Adaptive (w = 10) boundaries.
+```
+
+```{figure} ../../_static/reproduced/supp/supp_s16efg_rare_summary.png
+:alt: Supplementary Figure 16e-g: 12-model rare-cell marker Recall, Precision, and F1
+:align: center
+:width: 96%
+:figclass: repro-fig
+
+Supplementary Figure 16e–g: Rare-cell Top-100 marker Recall, Precision, and F1 across all 12 methods in Pancreas.
 ```
 
 ---
@@ -23,10 +41,11 @@ Supplementary Figure 16: Adaptive local-window neighborhoods for rare-cell marke
 
 ::::{tab-set}
 
-:::{tab-item} Plot from Bundled Source Data (Fast Track)
+:::{tab-item} Plot Per-Panel from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s16_adaptive_rare.py \
-    --out results/figures/supp/supp_s16_adaptive_rare.pdf
+python scripts/figures/supp/supp_s16a_ref_composition.py     --out results/figures/supp/supp_s16a_ref_composition.pdf
+python scripts/figures/supp/supp_s16bcd_adaptive_examples.py --out results/figures/supp/supp_s16bcd_adaptive_examples.pdf
+python scripts/figures/supp/supp_s16efg_rare_summary.py      --out results/figures/supp/supp_s16efg_rare_summary.pdf
 ```
 :::
 
@@ -39,11 +58,8 @@ julia model_inference/cellfishing/run_cellfishing_with_similarities.jl \
     results/cellfishing_pancreas/pan_s1_idx.tsv \
     results/cellfishing_pancreas/pan_s1_sim.tsv 50
 
-# Step 2: Recompute supp_s16a_ref_composition.csv, supp_s16bcd_examples.csv, and
-# supp_s16efg_rare_summary.csv directly from pancreas.h5ad, 11 embeddings, CellFishing.jl,
-# local_window_adaptive.py (width=10), and CellMarker 2.0 Human annotations:
-python scripts/aggregation/aggregate_supp_s15_s19_markers.py \
-    --tasks s16_s17 \
+# Step 2: Recompute supp_s16a_ref_composition.csv, supp_s16bcd_examples.csv, and supp_s16efg_rare_summary.csv:
+python scripts/aggregation/aggregate_supp_s16_adaptive_rare.py \
     --pancreas-h5ad data/Pancreas/pancreas.h5ad \
     --pancreas-splits-dir data/Pancreas \
     --pancreas-emb-dir embeddings/Pancreas \
@@ -75,7 +91,14 @@ python scripts/aggregation/aggregate_supp_s15_s19_markers.py \
 
 ---
 
-## Source Code (Data Generation & Plotting)
+## Source Code (Data Generation & Per-Panel Plotting)
+
+:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_supp_s16_adaptive_rare.py`)
+```{literalinclude} ../../../scripts/aggregation/aggregate_supp_s16_adaptive_rare.py
+:language: python
+:linenos:
+```
+:::
 
 :::{dropdown} Adaptive boundary module (`scripts/aggregation/local_window_adaptive.py`)
 ```{literalinclude} ../../../scripts/aggregation/local_window_adaptive.py
@@ -84,22 +107,29 @@ python scripts/aggregation/aggregate_supp_s15_s19_markers.py \
 ```
 :::
 
-:::{dropdown} CellFishing.jl similarity export script (`model_inference/cellfishing/run_cellfishing_with_similarities.jl`)
+:::{dropdown} CellFishing.jl similarity export (`model_inference/cellfishing/run_cellfishing_with_similarities.jl`)
 ```{literalinclude} ../../../model_inference/cellfishing/run_cellfishing_with_similarities.jl
 :language: julia
 :linenos:
 ```
 :::
 
-:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_supp_s15_s19_markers.py`)
-```{literalinclude} ../../../scripts/aggregation/aggregate_supp_s15_s19_markers.py
+:::{dropdown} Panel a plotting script (`scripts/figures/supp/supp_s16a_ref_composition.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s16a_ref_composition.py
 :language: python
 :linenos:
 ```
 :::
 
-:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s16_adaptive_rare.py`)
-```{literalinclude} ../../../scripts/figures/supp/supp_s16_adaptive_rare.py
+:::{dropdown} Panels b–d plotting script (`scripts/figures/supp/supp_s16bcd_adaptive_examples.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s16bcd_adaptive_examples.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Panels e–g plotting script (`scripts/figures/supp/supp_s16efg_rare_summary.py`)
+```{literalinclude} ../../../scripts/figures/supp/supp_s16efg_rare_summary.py
 :language: python
 :linenos:
 ```
