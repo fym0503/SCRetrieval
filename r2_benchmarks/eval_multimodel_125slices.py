@@ -4,7 +4,7 @@ Unified Multi-Model Public AD Spatial Validation Evaluator (Reviewer #3 Comment 
 Evaluates SCimilarity, CellPLM, scGPT, and Geneformer-12L-30M identically across:
   - All 125 Visium sections (352,993 spots):
       1. Human MTG (GSE220442; 6 slices: 3 Ctrl vs 3 AD, 25,293 spots)
-      2. Human PFC (GSE233208; 39 slices / 32 donors: 15 Ctrl, 8 earlyAD, 8 AD, 8 AD-DS, 115,451 spots)
+      2. Human PFC (GSE233208; 39 slices / 39 donors via curated Miyoshi Table S1: 10 Ctrl, 9 earlyAD, 10 AD, 10 AD-DS, 115,451 spots)
       3. Mouse 5xFAD longitudinal (GSE233208; 80 slices: 4/6/8/12 mo WT vs 5X, 212,249 spots)
 All queried against the EXACT SAME 1,035,180-cell Focused AD Atlas (429,588 healthy NO reference cells).
 """
@@ -230,10 +230,9 @@ def eval_one_model(model_name, df1_base, df2_base, df3_base, scores_npz=None):
                     "metric": met, "n_spots": int(len(valid)),
                     "within_layer_rho": round(float(rho), 4), "p": float(p),
                 })
-            # Per-slice correlations on ALL non-WM gray matter regions (matches per_slice_within_layer_rho.csv / Fig R6b,c)
-            sub_gm = df3_gm[(df3_gm["Age"] == age) & (df3_gm["Condition"] == grp)]
+            # Per-slice correlations on cortex + hippocampus (matches multimodel_perslice_within_layer_rho.csv / Table R9 / Fig R11)
             for met in ["mod_PIG_plaque", "mod_DAM_microglia", "mod_Reactive_Astro"]:
-                valid = sub_gm[["sim_healthy_top50", met, "SAMPLE", "annotation"]].dropna().copy()
+                valid = sub_ch[["sim_healthy_top50", met, "SAMPLE", "annotation"]].dropna().copy()
                 for sid, sg in valid.groupby("SAMPLE"):
                     rs = sg["sim_healthy_top50"] - sg.groupby("annotation")["sim_healthy_top50"].transform("mean")
                     rm = sg[met] - sg.groupby("annotation")[met].transform("mean")
@@ -292,6 +291,19 @@ def main():
     print("Loading base spot_results CSVs...", flush=True)
     df1 = pd.read_csv(f"{BASE_RES}/GSE220442_spot_results.csv.gz", low_memory=False)
     df2 = pd.read_csv(f"{BASE_RES}/GSE233208_human_pfc_spot_results.csv.gz", low_memory=False)
+    # Apply curated 39-donor Miyoshi Table S1 staging when available
+    table_s1_candidates = [
+        os.path.join(BASE_RES, "miyoshi_table_s1.csv"),
+        os.path.join(REPO_ROOT, "results", "source_data", "r2_summaries", "miyoshi_table_s1.csv"),
+    ]
+    for s1_path in table_s1_candidates:
+        if os.path.exists(s1_path):
+            meta_s1 = pd.read_csv(s1_path)
+            dx_map = dict(zip(meta_s1["Seq.ID"].astype(str), meta_s1["Diagnosis"].astype(str)))
+            mapped_dx = df2["Sample"].astype(str).map(dx_map)
+            if mapped_dx.notna().all():
+                df2["Diagnosis"] = mapped_dx
+            break
     df3 = pd.read_csv(f"{BASE_RES}/GSE233208_5xfad_spot_results.csv.gz", low_memory=False)
 
     models = [("SCimilarity", None)]

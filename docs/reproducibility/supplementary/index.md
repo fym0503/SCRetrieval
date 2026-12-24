@@ -155,33 +155,33 @@ Retrieval Accuracy, Diversity, and Fairness across all 12 methods on in-house AD
 ```
 Head-to-head comparison of CellTypist, scANVI, scANVI+scArches, fine-tuned FMs, and frozen retrieval FMs across Pancreas, PBMC-2026, Cerebellum-dev, Arterial-Aorta, and the 500k 6-Organ Atlas.
 :::
-:::{grid-item-card} R2 Fig R4 — MERFISH 295-Gene Control
+:::{grid-item-card} R2 Fig R6 — MERFISH 295-Gene Control
 :link: supp_r2_merfish
 :link-type: doc
 :class-body: thumb-card
 
 ```{image} ../../_static/reproduced/supp/supp_r2_merfish_295_control.png
-:alt: R2 Fig R4 — MERFISH 295-Gene Control
+:alt: R2 Fig R6 — MERFISH 295-Gene Control
 ```
 Controlled decomposition separating targeted 291-gene panel truncation from scRNA-to-MERFISH cross-modality shift across retrieval models.
 :::
-:::{grid-item-card} R2 Fig R5 — Diversity Diagnostics
+:::{grid-item-card} R2 Fig R6 — Diversity Diagnostics
 :link: supp_r2_diversity
 :link-type: doc
 :class-body: thumb-card
 
 ```{image} ../../_static/reproduced/supp/figr5_minor4_diversity.png
-:alt: R2 Fig R5 — Diversity Diagnostics
+:alt: R2 Fig R6 — Diversity Diagnostics
 ```
 Post-fix unconditional Normalized Entropy vs. relevance-aware α-NDCG@50 diagnostics across all 8 benchmark datasets (Minor Comment #4).
 :::
-:::{grid-item-card} R2 Figs R6–R8 — Independent AD Validation
+:::{grid-item-card} R2 Figs R8–R11 — Independent AD Validation
 :link: supp_r2_ad_validation
 :link-type: doc
 :class-body: thumb-card
 
 ```{image} ../../_static/reproduced/supp/supp_r2_figr6_human_45slices.png
-:alt: R2 Figs R6–R8 — Independent AD Validation
+:alt: R2 Figs R8–R11 — Independent AD Validation
 ```
 Multi-model replication across 45 human cortical slices (Fig R6), 80 longitudinal mouse 5xFAD slices (Fig R7), and 10 Visium-SPG slices with physical Aβ/pTau immunofluorescence (Fig R8).
 :::

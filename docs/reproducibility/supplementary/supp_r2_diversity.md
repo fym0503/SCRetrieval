@@ -1,16 +1,16 @@
-# R2 Supplementary Figure (Fig R5): Post-Fix Batch Diversity Diagnostics
+# R2 Supplementary Figure (Fig R6): Post-Fix Batch Diversity Diagnostics
 
 Post-fix unconditional Normalized Entropy vs. relevance-aware α-NDCG@50 diagnostics across all 8 benchmark datasets (Minor Comment #4).
 
 ## Reproduced Output
 
 ```{figure} ../../_static/reproduced/supp/figr5_minor4_diversity.png
-:alt: R2 Fig R5: Post-Fix Batch Diversity & α-NDCG Diagnostics
+:alt: R2 Fig R6: Post-Fix Batch Diversity & α-NDCG Diagnostics
 :align: center
 :width: 96%
 :figclass: repro-fig
 
-R2 Fig R5: Post-Fix Batch Diversity & α-NDCG Diagnostics
+R2 Fig R6: Post-Fix Batch Diversity & α-NDCG Diagnostics
 ```
 
 ---

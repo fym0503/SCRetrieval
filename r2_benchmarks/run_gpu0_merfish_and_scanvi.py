@@ -10,7 +10,7 @@ GPU 0 Phase-2 Root-Cause Fix Pipeline:
 """
 import os, sys, json, time, pickle, warnings
 warnings.filterwarnings("ignore")
-os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")
 
 import numpy as np
 import pandas as pd

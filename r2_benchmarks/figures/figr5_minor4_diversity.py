@@ -79,9 +79,9 @@ def plot_figr5(input_csv: Path, out_path: Path) -> Path:
 
     fig = plt.figure(figsize=(7.50, 7.55), dpi=400, facecolor="#FFFFFF")
 
-    div_col = "r2_diversity_official" if "r2_diversity_official" in df.columns else "r2_diversity_composite"
-    and_col = "r2_alpha_ndcg_official" if "r2_alpha_ndcg_official" in df.columns else "r2_alpha_ndcg"
-    ent_col = "r2_norm_entropy_official" if "r2_norm_entropy_official" in df.columns else "r2_norm_entropy"
+    div_col = next(c for c in ("r2_diversity_official", "r2_diversity_composite", "diversity_composite") if c in df.columns)
+    and_col = next(c for c in ("r2_alpha_ndcg_official", "r2_alpha_ndcg", "alpha_ndcg") if c in df.columns)
+    ent_col = next(c for c in ("r2_norm_entropy_official", "r2_norm_entropy", "norm_entropy") if c in df.columns)
 
     # Panel a: Side-by-side overall boxplots
     piv_div = df.pivot(index="dataset", columns="method", values=div_col)

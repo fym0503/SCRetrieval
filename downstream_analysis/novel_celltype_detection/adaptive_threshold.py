@@ -90,7 +90,8 @@ def adaptive_novel_threshold(
     k_star = int(ks[best_idx])
     max_drop = float(drops[best_idx])
 
-    if max_drop <= 0.0:
+    if max_drop <= 1e-12 or sorted_scores[k_star - 1] <= sorted_scores[k_star]:
+        max_drop = 0.0
         threshold = float(-np.inf)
         is_novel = np.zeros(n, dtype=bool)
     else:

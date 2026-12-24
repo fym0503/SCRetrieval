@@ -3,7 +3,7 @@
 # SCRetrieval: Benchmarking Traditional Methods and Foundation Models for Single-cell Transcriptomics Data Search and Retrieval
 
 [![Documentation Status](https://readthedocs.org/projects/scretrieval/badge/?version=latest)](https://scretrieval.readthedocs.io/en/latest/)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)
 
 Complete documentation — including installation guides, dataset specifications, mathematical definitions of all 21 official metrics, and runnable end-to-end figure reproduction scripts — is hosted live on **[Read the Docs](https://scretrieval.readthedocs.io/en/latest/)** (source in [`docs/`](docs/index.md)).
 
@@ -21,7 +21,7 @@ Complete documentation — including installation guides, dataset specifications
 ├── logo                    # Repository banner
 ├── model_inference         # Inference scripts for all 12 benchmarked methods
 ├── quantitative_metrics    # Official 21-metric evaluation engine (metrics.py & drivers)
-├── r2_benchmarks           # Revision validation & Response Figure R1-R10 / S1-S4 scripts
+├── r2_benchmarks           # Revision validation & Response Figure R1-R11 / S1-S4 scripts
 ├── results/source_data     # Bundled intermediate CSV source data (Main Figs. 2-6 & R2/R5)
 ├── retrieval               # Deterministic FAISS IVF-Flat cosine retrieval pipeline
 ├── scripts                 # Dataset retrieval drivers, reproduce_benchmark.py & pure-Python figures/
@@ -99,9 +99,9 @@ bash scripts/reproduce/reproduce_all.sh --mode fast
 Generate cell embeddings from raw `.h5ad` inputs using pre-trained foundation models or traditional methods:
 
 ```bash
-# Example: Geneformer
+# Example: Geneformer (pass input .h5ad, output .npy, and optional query_index .npy)
 cd model_inference/geneformer
-bash run_model.sh
+bash run_model.sh ../../data/Pancreas/pancreas.h5ad ../../data/Pancreas/embeddings/embeds_geneformer.npy
 ```
 
 For **CellFishing.jl** (Julia 1.6.7), pass reference `.h5ad`, query `.h5ad`, and output directory as positional arguments, then export standard SCRetrieval ranked CSVs + `reference_obs.csv`:
@@ -193,4 +193,4 @@ This project is licensed under the terms of the [LICENSE](LICENSE) file included
 
 For issues or questions, please open an issue on the [GitHub repository](https://github.com/fym0503/SCRetrieval).
 
-© 2025 SCRetrieval. All rights reserved.
+© 2025-2026 SCRetrieval. All rights reserved.

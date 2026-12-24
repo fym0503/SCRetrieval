@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce Main Figure 6b: Focused AD Atlas retrieval accuracy on in-house scRNA-seq & ST.
+"""Reproduce Main Figure 6b: Focused AD Atlas retrieval accuracy on in-house snRNA-seq & ST.
 
 Reads ``results/source_data/fig6/fig6b_inhouse_sc_acc.csv`` and
 ``results/source_data/fig6/fig6b_inhouse_st_acc.csv`` (5 accuracy metrics x 12 methods)
@@ -155,7 +155,7 @@ def plot_fig6b(sc_csv: Path, st_csv: Path, out_path: Path) -> Path:
     )
 
     fig, axes = plt.subplots(1, 2, figsize=(9.8, 4.55), dpi=300)
-    _draw_panel(axes[0], sc_csv, "scRNA-seq", (0.0, 0.8), [0.0, 0.2, 0.4, 0.6, 0.8])
+    _draw_panel(axes[0], sc_csv, "snRNA-seq", (0.0, 0.8), [0.0, 0.2, 0.4, 0.6, 0.8])
     _draw_panel(axes[1], st_csv, "Spatial Transcriptomics", (0.0, 0.6), [0.0, 0.2, 0.4, 0.6])
     fig.subplots_adjust(left=0.065, right=0.985, top=0.89, bottom=0.28, wspace=0.18)
     return save_figure(fig, out_path, pad_inches=0.08)

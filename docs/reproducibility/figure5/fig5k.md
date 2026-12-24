@@ -29,7 +29,10 @@ python scripts/figures/fig5/fig5k_finetune_fair_3d.py \
 
 :::{tab-item} Upstream Regeneration
 ```bash
-python model_inference/scgpt_finetune/run_gpt_ft.py
+python model_inference/scgpt_finetune/run_gpt_ft.py \
+  --input_data data/Pancreas/pancreas.h5ad \
+  --pre_model models/scGPT_human \
+  --save_dir results/scgpt_finetune
 ```
 :::
 

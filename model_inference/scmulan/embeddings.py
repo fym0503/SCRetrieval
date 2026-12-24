@@ -1,5 +1,5 @@
 import os
-os.environ["CUDA_VISIBLE_DEVICES"] = "0" ## set your available devices, each use ~2G GPU-MEMORY
+os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0") ## set your available devices, each use ~2G GPU-MEMORY
 import scanpy as sc
 import numpy as np
 import scMulan

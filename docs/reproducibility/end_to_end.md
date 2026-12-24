@@ -78,14 +78,16 @@ To regenerate embeddings from raw `.h5ad` expression matrices for traditional ba
 ```bash
 # Raw-count paired scVI / LDVAE / CellBlast (Python 3.11 / env2 or env6)
 python model_inference/scvi/train_scvi_paired.py \
-  --ref_adata data/Arterial-Aortia/aorta_sc.h5ad \
-  --qry_adata data/Arterial-Aortia/aorta_st.h5ad \
-  --out_dir data/Arterial-Aortia/embeddings
+  --input_adata data/Arterial-Aortia/aorta_sc.h5ad \
+  --pair_adata data/Arterial-Aortia/aorta_st.h5ad \
+  --output_data data/Arterial-Aortia/embeddings/scvi/sc_embeds.npy \
+  --output_pair_data data/Arterial-Aortia/embeddings/scvi/st_embeds.npy
 
 python model_inference/linearscvi/train_linearscvi_paired.py \
-  --ref_adata data/Arterial-Aortia/aorta_sc.h5ad \
-  --qry_adata data/Arterial-Aortia/aorta_st.h5ad \
-  --out_dir data/Arterial-Aortia/embeddings
+  --input_adata data/Arterial-Aortia/aorta_sc.h5ad \
+  --pair_adata data/Arterial-Aortia/aorta_st.h5ad \
+  --output_data data/Arterial-Aortia/embeddings/linearscvi/sc_embeds.npy \
+  --output_pair_data data/Arterial-Aortia/embeddings/linearscvi/st_embeds.npy
 
 # CellFishing.jl (Julia 1.6.7 / env7) + export to standard ranked CSVs
 julia model_inference/cellfishing/run_cellfishing.jl \
@@ -113,4 +115,4 @@ Whenever you modify code or data paths, run the automated test suite (`tests/tes
 python -m unittest discover -s tests -v
 ```
 
-The **35 automated tests** verify exact hand-calculated nDCG@K, Normalized Entropy@K, exhaustive $\alpha$-IDCG optimality, `reference_obs.csv` pool export, bash syntax across all runner scripts, AST parsing across all Python modules, presence of all per-subpanel plotting scripts and source CSVs, and zero hardcoded machine paths.
+The **41 automated tests** verify exact hand-calculated nDCG@K, Normalized Entropy@K, exhaustive $\alpha$-IDCG optimality, `reference_obs.csv` pool export, bash syntax across all runner scripts, AST parsing across all Python modules, presence of all per-subpanel plotting scripts and source CSVs, and zero hardcoded machine paths.

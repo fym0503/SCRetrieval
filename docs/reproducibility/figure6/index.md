@@ -45,7 +45,7 @@ Retrieval accuracy (mean ± SD across all 5 accuracy metrics, with individual me
 ```{image} ../../_static/reproduced/fig6/fig6c_100m_neuron_dist.png
 :alt: Figure 6c: 100M Atlas Retrieved Cell-Type Proportions (Neuron)
 ```
-Stacked horizontal bar charts showing the top-5 retrieved Cell Ontology annotations (plus Others) when querying in-house scRNA-seq and spatial Neuron cells against the Integrated 100M Atlas.
+Stacked horizontal bar charts showing the top-5 retrieved Cell Ontology annotations (plus Others) when querying in-house snRNA-seq and spatial Neuron cells against the Integrated 100M Atlas.
 :::
 :::{grid-item-card} Fig. 6e — Embedding Scaling Time
 :link: fig6e

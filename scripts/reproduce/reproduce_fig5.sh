@@ -4,7 +4,7 @@
 # Usage:
 #   bash scripts/reproduce/reproduce_fig5.sh                         # fast mode (9 bundled panels, ~8s)
 #   bash scripts/reproduce/reproduce_fig5.sh --mode full \
-#       --celltype-metrics ./results/source_data/supp/supp_s31_abundance_5metrics_tertiles.csv \
+#       --celltype-metrics ./results/source_data/supp/all_celltype_metrics_postfix.csv \
 #       --protocol-dir ./data/PBMC-Ding/protocol_metrics
 set -euo pipefail
 

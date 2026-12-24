@@ -35,17 +35,17 @@ bash scripts/reproduce/reproduce_fig5.sh --mode full --data-dir ./data --out-dir
 ```{image} ../../_static/reproduced/fig5/fig5a_abundance_corr.png
 :alt: Figure 5a: Cell-Type Abundance vs. Accuracy Correlation
 ```
-Violin plot of dataset-level Spearman correlations between cell-type abundance (cell count) and retrieval MAP across all 12 methods (also supports `--metric nDCG`).
+Violin plot of dataset-level Pearson correlations between cell-type abundance rank and retrieval MAP across all 12 methods (also supports `--metric nDCG`).
 :::
-:::{grid-item-card} Fig. 5b — Abundance Tertiles
+:::{grid-item-card} Fig. 5b — Rare (<100) vs. Abundant (>2,000)
 :link: fig5b
 :link-type: doc
 :class-body: thumb-card
 
 ```{image} ../../_static/reproduced/fig5/fig5b_abundance_tertiles.png
-:alt: Figure 5b: Rare / Medium / Abundant Tertiles (FM vs. TM)
+:alt: Figure 5b: Rare (<100) vs. Abundant (>2,000) Architecture Comparison
 ```
-Side-by-side Traditional Model (TM) vs. Foundation Model (FM) MAP distributions stratified by cell-type abundance tertiles (Rare, Medium, Abundant) with Benjamini-Hochberg corrected Mann-Whitney U q-values.
+Paired cell-type MAP comparison separating Parametric Traditional Models (`scVI`, `LDVAE`, `PCA`, `CellBlast`), Pretrained Foundation Models (7 FMs), and non-parametric LSH (`CellFishing.jl`) on Rare (`<100` cells, `n = 15`) versus Abundant (`>2,000` cells, `n = 41`) cell types with two-sided paired Wilcoxon signed-rank tests.
 :::
 :::{grid-item-card} Fig. 5c — Protocol Variance Heatmap
 :link: fig5c

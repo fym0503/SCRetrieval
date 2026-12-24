@@ -9,11 +9,24 @@ using HDF5, SparseArrays, CellFishing, Random
 
 function load_csc(path)
     h5open(path, "r") do f
-        indptr = read(f["indptr"]) .+ 1
-        indices = read(f["indices"]) .+ 1
-        data = read(f["data"])
+        indptr = Int64.(read(f["indptr"])) .+ 1
+        indices = Int64.(read(f["indices"])) .+ 1
+        data = Int32.(read(f["data"]))
         n_cells = Int(read(attributes(f)["n_cells"]))
         n_genes = Int(read(attributes(f)["n_genes"]))
+        # Ensure per-column row indices are strictly sorted (HDF5 sparse arrays may be unsorted)
+        for j in 1:n_cells
+            s = indptr[j]
+            e = indptr[j + 1] - 1
+            if e > s
+                sub_idx = @view indices[s:e]
+                if !issorted(sub_idx)
+                    p = sortperm(sub_idx)
+                    indices[s:e] .= sub_idx[p]
+                    data[s:e] .= (@view data[s:e])[p]
+                end
+            end
+        end
         mat = SparseMatrixCSC{Int32, Int64}(n_genes, n_cells, indptr, indices, data)
         genes = String.(read(f["var_names"]))
         cells = String.(read(f["obs_names"]))

@@ -21,9 +21,9 @@ for model in models:
     print(f"Processing model: {model}")
     
     obs_df = adata.obs.copy().reset_index()
-    index_df = pd.read_csv(f"../shared_data/st_reference/{model}/index.csv")
-    reference_embedding = np.load(f"../shared_data/reference_embedding/{model}/embeds.npy")
-    query_embedding = np.load(f"../shared_data/st_in_house_embedding/{model}/embeds.npy")
+    index_df = pd.read_csv(os.path.join(SHARED_DATA_DIR, "st_reference", model, "index.csv"))
+    reference_embedding = np.load(os.path.join(SHARED_DATA_DIR, "reference_embedding", model, "embeds.npy"))
+    query_embedding = np.load(os.path.join(SHARED_DATA_DIR, "st_in_house_embedding", model, "embeds.npy"))
     
     concatenated_embedding = np.concatenate([query_embedding, reference_embedding], axis=0)
     query_len = len(query_embedding)

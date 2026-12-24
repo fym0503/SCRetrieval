@@ -210,7 +210,26 @@
         "ad_mean": 0.94348,
         "ad_lt_ctrl": false
       }
-    ]
+    ],
+    "z_score_path_groups": {
+      "pTau": {
+        "z_mean": 0.02805,
+        "z_mwu_p_vs_none": 0.013939047089198606
+      },
+      "n_Ab": {
+        "z_mean": -0.03574,
+        "z_mwu_p_vs_none": 0.5136300361774265
+      },
+      "Ab": {
+        "z_mean": -0.04594,
+        "z_mwu_p_vs_none": 0.5833359364093118
+      },
+      "both": {
+        "z_mean": -0.14474,
+        "z_mwu_p_vs_none": 0.0009297473759789323
+      }
+    },
+    "abeta_gt5_vs_0_z_mwu_p": 8.39907139998462e-06
   },
   "cellplm": {
     "gm_gt_wm_10": 10,
@@ -415,7 +434,26 @@
         "ad_mean": 0.88515,
         "ad_lt_ctrl": false
       }
-    ]
+    ],
+    "z_score_path_groups": {
+      "pTau": {
+        "z_mean": 0.02012,
+        "z_mwu_p_vs_none": 0.709319519325893
+      },
+      "n_Ab": {
+        "z_mean": -0.07597,
+        "z_mwu_p_vs_none": 0.0001600981673933521
+      },
+      "Ab": {
+        "z_mean": -0.07796,
+        "z_mwu_p_vs_none": 0.0040093071928779915
+      },
+      "both": {
+        "z_mean": -0.16053,
+        "z_mwu_p_vs_none": 3.0189243394111188e-06
+      }
+    },
+    "abeta_gt5_vs_0_z_mwu_p": 2.348099915949089e-06
   },
   "geneformer": {
     "gm_gt_wm_10": 9,
@@ -620,7 +658,26 @@
         "ad_mean": 0.98404,
         "ad_lt_ctrl": false
       }
-    ]
+    ],
+    "z_score_path_groups": {
+      "pTau": {
+        "z_mean": 0.01458,
+        "z_mwu_p_vs_none": 0.1365135243959727
+      },
+      "n_Ab": {
+        "z_mean": -0.06042,
+        "z_mwu_p_vs_none": 0.08197723084825649
+      },
+      "Ab": {
+        "z_mean": -0.03667,
+        "z_mwu_p_vs_none": 0.3301428010380162
+      },
+      "both": {
+        "z_mean": -0.057,
+        "z_mwu_p_vs_none": 0.015303487039866568
+      }
+    },
+    "abeta_gt5_vs_0_z_mwu_p": 0.004030982141500592
   },
   "scgpt": {
     "gm_gt_wm_10": 0,
@@ -825,6 +882,25 @@
         "ad_mean": 0.93682,
         "ad_lt_ctrl": false
       }
-    ]
+    ],
+    "z_score_path_groups": {
+      "pTau": {
+        "z_mean": -0.03323,
+        "z_mwu_p_vs_none": 0.0057669963845398044
+      },
+      "n_Ab": {
+        "z_mean": 0.01501,
+        "z_mwu_p_vs_none": 0.989263559924841
+      },
+      "Ab": {
+        "z_mean": 0.07233,
+        "z_mwu_p_vs_none": 0.08773548152838821
+      },
+      "both": {
+        "z_mean": -0.06734,
+        "z_mwu_p_vs_none": 0.017834647364499003
+      }
+    },
+    "abeta_gt5_vs_0_z_mwu_p": 0.9835573371559647
   }
 }

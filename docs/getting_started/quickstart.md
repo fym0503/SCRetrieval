@@ -12,7 +12,7 @@ After activating `scretrieval-eval` (or any Python 3.11 environment with `numpy`
 python -m unittest discover -s tests -v
 ```
 
-All **35 unit tests** (`test_retrieval_metrics.py` and `test_pipeline_integrity.py`) should pass in ~1–2 seconds without requiring any external data download.
+All **41 unit tests** (`test_retrieval_metrics.py` and `test_pipeline_integrity.py`) should pass in ~1–2 seconds without requiring any external data download.
 
 To verify figure reproduction immediately from the bundled source CSVs (~25 seconds, zero external downloads):
 
@@ -61,14 +61,15 @@ Generate `.npy` cell embeddings from `.h5ad` files using the model-specific envi
 ```bash
 # Example: Geneformer (env2)
 cd model_inference/geneformer
-bash run_model.sh
+bash run_model.sh ../../data/Pancreas/pancreas.h5ad ../../data/Pancreas/embeddings/embeds_geneformer.npy
 
 # Example: Patched paired scVI on raw integer counts (env2)
 cd model_inference/scvi
 python train_scvi_paired.py \
-  --ref_adata ../../data/Arterial-Aortia/aorta_sc.h5ad \
-  --qry_adata ../../data/Arterial-Aortia/aorta_st.h5ad \
-  --out_dir ../../data/Arterial-Aortia/embeddings
+  --input_adata ../../data/Arterial-Aortia/aorta_sc.h5ad \
+  --pair_adata ../../data/Arterial-Aortia/aorta_st.h5ad \
+  --output_data ../../data/Arterial-Aortia/embeddings/scvi/sc_embeds.npy \
+  --output_pair_data ../../data/Arterial-Aortia/embeddings/scvi/st_embeds.npy
 ```
 
 #### Special Case: `CellFishing.jl` (Julia 1.6.7)

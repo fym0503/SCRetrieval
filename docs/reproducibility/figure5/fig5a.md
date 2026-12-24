@@ -1,6 +1,6 @@
 # Figure 5a: Cell-Type Abundance vs. Accuracy Correlation
 
-Violin plot of dataset-level Spearman correlations between cell-type abundance (cell count) and retrieval MAP across all 12 methods (also supports `--metric nDCG`).
+Violin plot of dataset-level Pearson correlations between cell-type abundance rank and retrieval MAP across all 12 methods (also supports `--metric nDCG`).
 
 ## Reproduced Output
 

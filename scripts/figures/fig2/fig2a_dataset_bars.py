@@ -46,9 +46,9 @@ def plot_fig2a(input_csv: Path, out_path: Path) -> Path:
     )
     df = pd.read_csv(input_csv)
 
-    acc_col = "r2_accuracy_official" if "r2_accuracy_official" in df.columns else "r2_accuracy_composite"
-    div_col = "r2_diversity_official" if "r2_diversity_official" in df.columns else "r2_diversity_composite"
-    fair_col = "r2_fairness_official" if "r2_fairness_official" in df.columns else "r2_fairness"
+    acc_col = next(c for c in ("r2_accuracy_official", "r2_accuracy_composite", "accuracy_composite") if c in df.columns)
+    div_col = next(c for c in ("r2_diversity_official", "r2_diversity_composite", "diversity_composite") if c in df.columns)
+    fair_col = next(c for c in ("r2_fairness_official", "r2_fairness", "fairness_composite") if c in df.columns)
 
     # Exact Manuscript Page 7 coordinate frame for Panel a
     x0_pdf, x1_pdf = 72.0, 522.0

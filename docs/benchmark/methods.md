@@ -6,7 +6,7 @@ SCRetrieval benchmarks **12 cell-retrieval methods**: **7 single-cell Foundation
 
 ## Overview of All 12 Methods (Response Table R6)
 
-| Method | Family | Env | Emb. Dim | Gene ID Format | Normalization / Input Encoding | Unmeasured-Gene Handling (e.g., 295-Gene MERFISH) |
+| Method | Family | Env | Emb. Dim | Gene ID Format | Normalization / Input Encoding | Unmeasured-Gene Handling (e.g., 291-Gene Shared MERFISH Panel) |
 |---|---|---|---:|---|---|---|
 | **scFoundation** | FM | `env2` | 3,072 | HGNC symbol (19,264 vocab) | Library-size + `log1p` + total-count $S/T$ tokens | Zero-filled in 19,264-gene input vector |
 | **UCE** | FM | `env1` | 1,280 | HGNC symbol (ESM2 protein emb.) | Probabilistic sampling weighted by `log1p` expression | Omitted from sampled gene token sequence |
@@ -19,7 +19,7 @@ SCRetrieval benchmarks **12 cell-retrieval methods**: **7 single-cell Foundation
 | **scVI** | TM | `env2` | 10 *(30 in R2)* | Shared uppercase gene symbols | Raw integer counts (negative-binomial VAE) | Discarded; retrained on shared gene intersection |
 | **LDVAE** | TM | `env2` | 10 *(30 in R2)* | Shared uppercase gene symbols | Raw integer counts (linear-decoder NB VAE) | Discarded; retrained on shared gene intersection |
 | **CellBlast** | TM | `env6` | 10 | Shared uppercase gene symbols | Library-size + `log1p` / Seurat HVG selection | Discarded; retrained on shared gene intersection |
-| **PCA** | TM | `env2` | 30 *(50 in R2)* | Shared uppercase gene symbols | Library-size $10^4$ + `log1p` + PCA on shared genes | Discarded; refitted on shared gene intersection |
+| **PCA** | TM | `env2` | 30 *(50 in R2)* | Shared uppercase gene symbols | Raw 30 PCs on `adata.X` in main benchmark (`10^4 + log1p`, 50 PCs in R2 control) | Discarded; refitted on shared gene intersection |
 
 :::{admonition} Implementation Note on Geneformer Embedding Extraction (`h5ad_to_dataset.py`)
 :class: note

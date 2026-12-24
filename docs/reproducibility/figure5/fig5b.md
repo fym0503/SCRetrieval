@@ -5,7 +5,7 @@ Paired cell-type MAP comparison across Parametric Traditional Models (`scVI`, `L
 ## Reproduced Output
 
 ```{figure} ../../_static/reproduced/fig5/fig5b_abundance_tertiles.png
-:alt: Figure 5b: Rare / Medium / Abundant Tertiles (FM vs. TM)
+:alt: Figure 5b: Rare (<100) vs. Abundant (>2,000) Architecture Comparison
 :align: center
 :width: 74%
 :figclass: repro-fig

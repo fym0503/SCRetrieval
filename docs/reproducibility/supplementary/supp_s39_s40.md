@@ -1,6 +1,6 @@
 # Supplementary Figures S39–S40: In-House AD scRNA & ST Metrics (Post-Fix)
 
-Retrieval Accuracy, Diversity, and Fairness across all 12 methods on in-house AD scRNA-seq (S39) and spatial transcriptomics (S40) for Cell Type and Cell Type + Condition, with R1-corrected metrics and fixed CellFishing.jl.
+Retrieval Accuracy, Diversity, and Fairness across all 12 methods on in-house AD snRNA-seq (S39) and spatial transcriptomics (S40) for Cell Type and Cell Type + Condition, with R1-corrected metrics and fixed CellFishing.jl.
 
 ## Reproduced Output
 
@@ -36,7 +36,7 @@ python scripts/figures/supp/supp_s40_inhouse_st_metrics.py --out results/figures
 
 :::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
 ```bash
-# Re-evaluate all official Accuracy, Diversity, and Fairness metrics on the in-house AD scRNA-seq
+# Re-evaluate all official Accuracy, Diversity, and Fairness metrics on the in-house AD snRNA-seq
 # and 3 spatial transcriptomics slices directly from retrieval CSVs & combined_reference.h5ad:
 python scripts/aggregation/aggregate_fig6b_inhouse.py \
     --ref-h5ad data/AD_Atlas/combined_reference.h5ad \

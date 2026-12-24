@@ -9,4 +9,4 @@ OUTPUT_DIR=$2
 # Run the Python script with the variable inputs
 python embeddings.py \
     --data_path "$DATA_PATH" \
-    --output_dir "$OUTPUT_DIR" \
+    --output_dir "$OUTPUT_DIR"

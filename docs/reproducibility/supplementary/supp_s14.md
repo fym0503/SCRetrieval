@@ -1,6 +1,6 @@
 # Supplementary Figure S14: Downstream Classifier Robustness (R2 Post-Fix)
 
-Comparison of FAISS Top-50 Vote, Multinomial Logistic Regression, MLP, and Nearest-Class-Prototype across PBMC-Ding, Arterial-Aorta (R2 post-fix), and Cerebellum-dev (R2 post-fix).
+Comparison of FAISS Top-50 Vote, Multinomial Logistic Regression, MLP, and Nearest-Class-Prototype across PBMC-Ding, Arterial-Aorta (R2 post-fix), and Cerebellum-dev (R2 post-fix). All three downstream classifiers are trained on each method's fixed pretrained/reference embeddings without fine-tuning the foundation models. Note that to compare supervised classifiers and FAISS retrieval on identical label support, `aggregate_supp_s14_classifiers.py` restricts evaluation on cross-species `Cerebellum-dev` to query cells whose cell-type label is present in the human reference (`c in ref_labels`), yielding higher absolute vote scores than full-query `supp_s01_s03` while preserving identical cross-method comparisons.
 
 ## Reproduced Output
 

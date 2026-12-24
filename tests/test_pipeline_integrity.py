@@ -19,6 +19,7 @@ FORBIDDEN_PATH_PATTERNS = (
     "/research/",
     "/croot/",
     "/opt/conda/",
+    "/ailab/",
     "file:///",
 )
 

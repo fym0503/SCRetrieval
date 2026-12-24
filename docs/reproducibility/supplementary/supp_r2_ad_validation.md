@@ -1,6 +1,6 @@
-# R2 Supplementary Figures (Figs R6–R8): Independent AD Validation (125 Slices & IHC)
+# R2 Supplementary Figures (Response Figs R8–R11): Independent AD Validation (135 Visium Sections & Physical IF)
 
-Multi-model replication across **45 human cortical slices** (GSE220442 MTG, GSE233208 PFC; **Fig R6**), **80 longitudinal mouse 5xFAD slices** (**Fig R7**), and **10 Visium-SPG slices** with physical Aβ/pTau immunofluorescence (**Fig R8**), split into three standalone per-figure scripts.
+Multi-model replication across **135 public Visium sections** (`391,108` spots): **45 human cortical slices** (`GSE220442` MTG 6 slices, `GSE233208` PFC 39 slices / 39 curated donors), **80 longitudinal mouse 5xFAD slices**, and **10 human ITC Visium-SPG slices** with paired physical anti-A$\beta$/pTau immunofluorescence, split into three standalone per-figure scripts.
 
 ## Reproduced Output
 
@@ -47,15 +47,18 @@ python scripts/figures/supp/supp_r2_figr8_visium_spg_ihc.py --out results/figure
 
 :::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
 ```bash
-# 1. Extract multi-model embeddings (scGPT, CellPLM, Geneformer, SCimilarity) across 125 public AD slices:
-python r2_benchmarks/extract_scgpt_embs.py
-python r2_benchmarks/extract_cellplm_and_gf_embs.py
-python r2_benchmarks/run_scimilarity_all4.py
+# 1. Baseline SCimilarity retrieval across 125 public MTG + PFC + 5xFAD slices:
+python r2_benchmarks/run_ad_public_validation.py
 
-# 2. Evaluate GM/WM specificity (45 human slices) & longitudinal 5xFAD pathology (80 mouse slices):
+# 2. Extract multi-model embeddings (scGPT, CellPLM, Geneformer-12L-30M) and run 1M GPU retrieval:
+python r2_benchmarks/extract_scgpt_embs.py
+python r2_benchmarks/extract_cellplm_and_gf_embs.py both
+python r2_benchmarks/run_1m_gpu_retrieval.py --model cellplm --qry_npz path/to/qry.npz --out_npz path/to/out.npz
+
+# 3. Evaluate GM/WM specificity (45 human slices, 39 curated PFC donors) & longitudinal 5xFAD pathology (80 mouse slices):
 python r2_benchmarks/eval_multimodel_125slices.py
 
-# 3. Evaluate physical Aβ / pTau immunofluorescence correlation on 10 Visium-SPG slices:
+# 4. Evaluate physical Aβ / pTau immunofluorescence correlation on 10 Visium-SPG slices:
 python r2_benchmarks/eval_visium_spg_ad_all4.py
 ```
 :::

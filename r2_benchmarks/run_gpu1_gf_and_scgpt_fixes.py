@@ -15,7 +15,7 @@ GPU 1 Phase-2 Root-Cause Fix Pipeline (Major 1):
 """
 import os, sys, time, json, pickle, warnings
 warnings.filterwarnings("ignore")
-os.environ["CUDA_VISIBLE_DEVICES"] = "1"
+os.environ.setdefault("CUDA_VISIBLE_DEVICES", "1")
 
 import numpy as np
 import pandas as pd

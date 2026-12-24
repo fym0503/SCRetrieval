@@ -1,6 +1,6 @@
 import os
 GPU_NUMBER = [0]
-os.environ["CUDA_VISIBLE_DEVICES"] = "0,1,2,3"
+os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0,1,2,3")
 os.environ["NCCL_DEBUG"] = "INFO"
 # imports
 from collections import Counter

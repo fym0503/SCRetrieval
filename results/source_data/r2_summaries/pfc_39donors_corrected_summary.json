@@ -1,0 +1,170 @@
+{
+  "SCimilarity": {
+    "gm_gt_wm": 39,
+    "dx_vs_control": {
+      "earlyAD": {
+        "mean_gm": 0.94707,
+        "ctrl_mean_gm": 0.95102,
+        "ols_beta": 0.00161,
+        "ols_cluster_t": 0.57,
+        "ols_cluster_p": 0.5697113893354111,
+        "slice_mwu_p": 0.30743416592739536
+      },
+      "AD": {
+        "mean_gm": 0.94785,
+        "ctrl_mean_gm": 0.95102,
+        "ols_beta": 0.00172,
+        "ols_cluster_t": 0.48,
+        "ols_cluster_p": 0.6341299391215625,
+        "slice_mwu_p": 0.5707503880581739
+      },
+      "AD_DS": {
+        "mean_gm": 0.94617,
+        "ctrl_mean_gm": 0.95102,
+        "ols_beta": -0.0025,
+        "ols_cluster_t": -0.61,
+        "ols_cluster_p": 0.543512579759861,
+        "slice_mwu_p": 0.3447042220069576
+      }
+    },
+    "braak_36donors": {
+      "rho": -0.1853,
+      "p": 0.2792718094004101
+    },
+    "adds_10donors_7ct_depth_pig": {
+      "rho": -0.1357,
+      "p": 3.8175822846686295e-83
+    },
+    "all_39donors_7ct_depth_pig": {
+      "rho": -0.1057,
+      "p": 3.191288400402477e-192
+    },
+    "depth_adj_neg_slices": 37
+  },
+  "CellPLM": {
+    "gm_gt_wm": 39,
+    "dx_vs_control": {
+      "earlyAD": {
+        "mean_gm": 0.86874,
+        "ctrl_mean_gm": 0.88997,
+        "ols_beta": -0.01035,
+        "ols_cluster_t": -1.0,
+        "ols_cluster_p": 0.31799024742511905,
+        "slice_mwu_p": 0.23644471557230384
+      },
+      "AD": {
+        "mean_gm": 0.86786,
+        "ctrl_mean_gm": 0.88997,
+        "ols_beta": -0.00554,
+        "ols_cluster_t": -0.64,
+        "ols_cluster_p": 0.521357841416355,
+        "slice_mwu_p": 0.18587673236587599
+      },
+      "AD_DS": {
+        "mean_gm": 0.86839,
+        "ctrl_mean_gm": 0.88997,
+        "ols_beta": -0.01384,
+        "ols_cluster_t": -1.37,
+        "ols_cluster_p": 0.1713631108824124,
+        "slice_mwu_p": 0.08897301170181328
+      }
+    },
+    "braak_36donors": {
+      "rho": -0.1972,
+      "p": 0.2490003434230256
+    },
+    "adds_10donors_7ct_depth_pig": {
+      "rho": -0.1083,
+      "p": 2.0316600051641297e-53
+    },
+    "all_39donors_7ct_depth_pig": {
+      "rho": -0.1289,
+      "p": 5.140386814396604e-286
+    },
+    "depth_adj_neg_slices": 39
+  },
+  "Geneformer": {
+    "gm_gt_wm": 39,
+    "dx_vs_control": {
+      "earlyAD": {
+        "mean_gm": 0.98543,
+        "ctrl_mean_gm": 0.98597,
+        "ols_beta": 0.00118,
+        "ols_cluster_t": 1.47,
+        "ols_cluster_p": 0.14217115726466764,
+        "slice_mwu_p": 0.5402913746074198
+      },
+      "AD": {
+        "mean_gm": 0.98538,
+        "ctrl_mean_gm": 0.98597,
+        "ols_beta": 0.00073,
+        "ols_cluster_t": 0.77,
+        "ols_cluster_p": 0.44019827751757235,
+        "slice_mwu_p": 0.6231762238821174
+      },
+      "AD_DS": {
+        "mean_gm": 0.9861,
+        "ctrl_mean_gm": 0.98597,
+        "ols_beta": 0.00081,
+        "ols_cluster_t": 0.87,
+        "ols_cluster_p": 0.3859826884539438,
+        "slice_mwu_p": 0.7337299956962472
+      }
+    },
+    "braak_36donors": {
+      "rho": -0.001,
+      "p": 0.9955790590701112
+    },
+    "adds_10donors_7ct_depth_pig": {
+      "rho": -0.1006,
+      "p": 2.6724229323671705e-46
+    },
+    "all_39donors_7ct_depth_pig": {
+      "rho": -0.0384,
+      "p": 7.071289657808715e-27
+    },
+    "depth_adj_neg_slices": 37
+  },
+  "scGPT": {
+    "gm_gt_wm": 1,
+    "dx_vs_control": {
+      "earlyAD": {
+        "mean_gm": 0.9171,
+        "ctrl_mean_gm": 0.91088,
+        "ols_beta": 0.00263,
+        "ols_cluster_t": 1.08,
+        "ols_cluster_p": 0.27970423907293585,
+        "slice_mwu_p": 0.30743416592739536
+      },
+      "AD": {
+        "mean_gm": 0.91887,
+        "ctrl_mean_gm": 0.91088,
+        "ols_beta": 0.00292,
+        "ols_cluster_t": 0.89,
+        "ols_cluster_p": 0.3750233770736323,
+        "slice_mwu_p": 0.08897301170181328
+      },
+      "AD_DS": {
+        "mean_gm": 0.9204,
+        "ctrl_mean_gm": 0.91088,
+        "ols_beta": 0.007,
+        "ols_cluster_t": 3.17,
+        "ols_cluster_p": 0.0015318124410288554,
+        "slice_mwu_p": 0.03763531378731424
+      }
+    },
+    "braak_36donors": {
+      "rho": 0.2479,
+      "p": 0.14485199073721328
+    },
+    "adds_10donors_7ct_depth_pig": {
+      "rho": 0.0151,
+      "p": 0.03226263328272926
+    },
+    "all_39donors_7ct_depth_pig": {
+      "rho": 0.0496,
+      "p": 1.3200603825338726e-43
+    },
+    "depth_adj_neg_slices": 11
+  }
+}

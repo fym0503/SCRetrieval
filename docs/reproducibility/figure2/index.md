@@ -45,7 +45,7 @@ Grouped bar charts showing composite Retrieval Accuracy, Diversity, and Fairness
 ```{image} ../../_static/reproduced/fig2/fig2b_overall_boxplots.png
 :alt: Figure 2b: Overall Summary Boxplots
 ```
-Distributions of composite Retrieval Accuracy, Diversity, and Fairness across all 8 benchmark datasets for each of the 12 methods, ordered from highest to lowest mean score per metric category.
+Distributions of composite Retrieval Accuracy, Diversity, and Fairness across all 8 benchmark datasets for each of the 12 methods, ordered from lowest to highest mean score per metric category.
 :::
 
 ::::

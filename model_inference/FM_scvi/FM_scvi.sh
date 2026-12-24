@@ -11,5 +11,4 @@ FM_EMB=$3 # emb.npy file
 python run_FM_scVI.py \
     --input-rna "$INPUT_ADATA" \
     --rna-pre "$FM_EMB" \
-    --output-path "$OUTPUT_PATH" \
-
+    --output-path "$OUTPUT_PATH"

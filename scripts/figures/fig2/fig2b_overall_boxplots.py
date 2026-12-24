@@ -50,9 +50,9 @@ def plot_fig2b(input_csv: Path, out_path: Path) -> Path:
     )
     df = pd.read_csv(input_csv)
 
-    acc_col = "r2_accuracy_official" if "r2_accuracy_official" in df.columns else "r2_accuracy_composite"
-    div_col = "r2_diversity_official" if "r2_diversity_official" in df.columns else "r2_diversity_composite"
-    fair_col = "r2_fairness_official" if "r2_fairness_official" in df.columns else "r2_fairness"
+    acc_col = next(c for c in ("r2_accuracy_official", "r2_accuracy_composite", "accuracy_composite") if c in df.columns)
+    div_col = next(c for c in ("r2_diversity_official", "r2_diversity_composite", "diversity_composite") if c in df.columns)
+    fair_col = next(c for c in ("r2_fairness_official", "r2_fairness", "fairness_composite") if c in df.columns)
 
     specs = [
         (acc_col, "Retrieval Accuracy", (0.0, 1.02), [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]),

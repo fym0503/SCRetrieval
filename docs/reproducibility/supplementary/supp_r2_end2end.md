@@ -34,7 +34,7 @@ python r2_benchmarks/run_gpu0_merfish_and_scanvi.py
 
 # 2. 500k 6-Organ Multi-Atlas benchmark (all 11 methods + Cell Ontology hierarchy):
 python r2_benchmarks/large_atlas_and_gfv1/build_large_multiorgan_atlas.py
-python r2_benchmarks/large_atlas_and_gfv1/run_large_atlas_all11.py
+python r2_benchmarks/large_atlas_and_gfv1/run_large_atlas_all11.py --mode cpu  # also gpu1_fast, gpu1_scgpt_ft, gpu0_gf, merge
 
 # 3. Compile unified 5-regime summary table (supp_r2_end2end_5regimes.csv):
 python r2_benchmarks/large_atlas_and_gfv1/build_end2end_v3_and_plot_figr1.py

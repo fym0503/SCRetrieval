@@ -1,0 +1,40 @@
+Seq.ID,Case.Year,Case.Num,Neuropath.Dx.1,Neuropath.Dx.2,Age,Sex,PMI,APoE,Clinical.Syndrome,Tangle.Stage,Plaque.Stage,Diagnosis,RIN,Slide,Sectioning,LibraryDay1,LibraryDay2,CaptureArea,n_Visium_spots
+Oct_2021_1,1999,2,Normal (Mild Braak Changes),Unused,74,F,2.75,NA,NA,Stage 2,NA,Control,8.8,V10D07-124,44459,44463,44474,A1,3283
+Oct_2021_2,2016,21,Normal (Mild Braak Changes),Unused,80,M,4.05,e33,[Dem],Stage 3,Stage B,earlyAD,6.8,V10D07-124,44459,44463,44474,B1,2519
+Oct_2021_3,2017,13,Alzheimer's disease,Unused,89,F,3.88,e34,[Dem],Stage 6,Stage B,AD,7.8,V10D07-124,44459,44463,44474,C1,1550
+Oct_2021_4,2015,2,Trisomy 21 (AD Present),Vascular Dementia (Solitary Infarct),43,M,3.87,e23,,Stage 6,Stage C,AD_DS,7.8,V10D07-124,44459,44463,44474,D1,3150
+Oct_2021_5,1991,6,Normal - No Pathology Detected,Unused,79,M,5,NA,NA,NA,NA,Control,9,V10D07-125,44462,44473,44474,A1,3851
+Oct_2021_6,2017,14,Normal (Mild Braak Changes),Unused,89,F,5.95,e23,[Norm],Stage 3,None,earlyAD,5.8,V10D07-125,44462,44473,44474,B1,2820
+Oct_2021_7,2008,14,Alzheimer's disease,Hippocampal Sclerosis,86,M,4.47,e34,[Dem],Stage 6,Stage C,AD,7.5,V10D07-125,44462,44473,44474,C1,2826
+Oct_2021_8,2017,7,Trisomy 21 (AD Present),Unused,47,F,6.5,,,Stage 6,Stage C,AD_DS,6.3,V10D07-125,44462,44473,44474,D1,3342
+Nov_24_2021_VisiumHuman_1,2008,18,Normal (Mild Braak Changes),Unused,90,M,4,e33,[Norm],Stage 2,Stage B,Control,8.1,V11A19-101,44505,44508,44511,A1,3518
+Nov_24_2021_VisiumHuman_2,2015,53,Normal (Mild Braak Changes),Unused,87,F,4.57,e34,[Dem],Stage 3,Stage B,earlyAD,7,V11A19-101,44505,44508,44511,B1,4317
+Nov_24_2021_VisiumHuman_3,2008,1,Alzheimer's disease,Unused,90,F,4.42,e33,[Dem],Stage 6,Stage C,AD,6.8,V11A19-101,44505,44508,44511,C1,2573
+Nov_24_2021_VisiumHuman_4,2013,10,Trisomy 21 (AD Present),Vascular Dementia (Amyloid Angiopathy),56,M,4.37,e44,,Stage 6,Stage C,AD_DS,5.9,V11A19-101,44505,44508,44511,D1,3127
+Nov_24_2021_VisiumHuman_5,1996,34,Normal (Mild Braak Changes),Unused,79,F,4.25,NA,NA,Stage 1,NA,Control,7.3,V11A19-103,44505,44509,44511,A1,2561
+Nov_24_2021_VisiumHuman_6,2016,8,Normal (Mild Braak Changes),Unused,90,M,6.32,NA,NA,Stage 3,Stage A,earlyAD,6.9,V11A19-103,44505,44509,44511,B1,3666
+Nov_24_2021_VisiumHuman_7,2017,21,Alzheimer's disease,Unused,90,M,4.23,e23,[Dem],Stage 5,Stage C,AD,7.9,V11A19-103,44505,44509,44511,C1,2500
+Nov_24_2021_VisiumHuman_8,2015,48,Trisomy 21 (AD Present),Unused,55,F,4.58,,,Stage 6,Stage C,AD_DS,5.9,V11A19-103,44505,44509,44511,D1,2975
+Nov_24_2021_VisiumHuman_9,2001,25,Normal (Mild Braak Changes),Unused,83,M,1.8,e33,NA,Stage 2,None,Control,7.2,V11A12-007,44513,44514,44517,A1,3667
+Nov_24_2021_VisiumHuman_10,2011,34,Normal (Mild Braak Changes),Unused,90,F,3.33,e34,[Norm],Stage 3,Stage A,earlyAD,5.4,V11A12-007,44513,44514,44517,B1,2582
+Nov_24_2021_VisiumHuman_11,2017,22,Alzheimer's disease,Unused,90,M,5,e33,[Dem],Stage 5,Stage B,AD,8,V11A12-007,44513,44514,44517,C1,2621
+Nov_24_2021_VisiumHuman_12,2017,31,Trisomy 21 (AD Present),Unused,56,F,5,,,Stage 6,Stage B,AD_DS,6.1,V11A12-007,44513,44514,44517,D1,3124
+Nov_24_2021_VisiumHuman_13,2012,9,Normal (Mild Braak Changes),Unused,90,F,2.92,e33,[Norm],Stage 2,None,Control,10,V11A12-008,44513,44515,44517,A1,2432
+Nov_24_2021_VisiumHuman_14,2015,8,Normal (Mild Braak Changes),Hippocampal Sclerosis,79,M,3.92,e34,[Dem],Stage 4,Stage A,earlyAD,5.2,V11A12-008,44513,44515,44517,B1,2248
+Nov_24_2021_VisiumHuman_15,2013,27,Alzheimer's disease,Unused,80,M,3.75,e33,[Dem],Stage 5,Stage C,AD,7.3,V11A12-008,44513,44515,44517,C1,2731
+Nov_24_2021_VisiumHuman_16,2009,35,Trisomy 21 (AD Present),Vascular Dementia (Amyloid Angiopathy),66,F,2.83,e33,,Stage 6,Stage C,AD_DS,5.6,V11A12-008,44513,44515,44517,D1,2775
+Dec_13_2021_Human1,1993,16,Normal - No Pathology Detected,Unused,64,F,8,NA,NA,NA,NA,Control,8,V11Y24-118,44520,44522,44526,A1,3459
+Dec_13_2021_Human2,2017,9,Normal (Mild Braak Changes),Unused,87,M,6.28,e34,[Dem],Stage 4,Stage B,earlyAD,7.6,V11Y24-118,44520,44522,44526,B1,2213
+Dec_13_2021_Human3,2018,22,Alzheimer's disease,Unused,89,F,4.08,e33,[Dem],Stage 6,Stage C,AD,8.3,V11Y24-118,44520,44522,44526,C1,3423
+Dec_13_2021_Human4,2005,30,Alzheimer's disease,Trisomy 21 (AD Present),57,F,3,e33,,Stage 6,Stage C,AD_DS,6.4,V11Y24-118,44520,44522,44526,D1,2560
+Dec_13_2021_Human5,1999,10,Normal - No Pathology Detected,Unused,70,M,5.2,NA,NA,Stage 0,NA,Control,8.4,V11Y24-117,44520,44523,44526,A1,2747
+Dec_13_2021_Human6,2015,13,Normal (Mild Braak Changes),Unused,90,M,8.75,NA,NA,Stage 3,Stage A,earlyAD,5.9,V11Y24-117,44520,44523,44526,B1,3473
+Dec_13_2021_Human7,2016,47,Alzheimer's disease,Unused,90,F,4.17,NA,[Dem],Stage 6,Stage B,AD,8.9,V11Y24-117,44520,44523,44526,C1,3543
+Dec_13_2021_Human8,2010,31,Alzheimer's disease,Trisomy 21 (AD Present),62,F,2.42,e33,,Stage 6,Stage C,AD_DS,7.4,V11Y24-117,44520,44523,44526,D1,2826
+Dec_20_2021_Human1,1999,37,Normal (Mild Braak Changes),Unused,74,F,7.75,NA,NA,Stage I,NA,Control,8.1,V11A13-390,44528,44529,44537,A1,2560
+Dec_20_2021_Human2,2011,24,Normal (Mild Braak Changes),Unused,86,M,2.92,e33,[Dem],Stage 3,Stage A,earlyAD,7.4,V11A13-390,44528,44529,44537,B1,2045
+Dec_20_2021_Human3,2015,37,Alzheimer's disease,Meningiom- Left Hemi (frozen tissue from right hemi),87,F,4.25,e34,[Dem],Stage 6,Stage C,AD,7,V11A13-390,44528,44529,44537,C1,3069
+Dec_20_2021_Human4,2008,38,Trisomy 21 (AD Present),Unused,63,F,3,e33,,Stage 6,Stage C,AD_DS,5.9,V11A13-390,44528,44529,44537,D1,3099
+Dec_20_2021_Human5,1993,51,Normal (Mild Vascular Changes),Unused,73,M,10.5,NA,NA,NA,NA,Control,6.3,V11A06-319,44528,44530,44537,A1,2471
+Dec_20_2021_Human7,2006,40,Alzheimer's disease,Unused,90,F,3.88,e33,[Dem],Stage 6,Stage C,AD,9.3,V11A06-319,44528,44530,44537,C1,3334
+Dec_20_2021_Human8,2017,39,Trisomy 21 (AD Present),Vascular Dementia,58,M,6.07,,,Stage 6,Stage C,AD_DS,5.2,V11A06-319,44528,44530,44537,D1,3871

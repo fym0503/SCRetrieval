@@ -36,11 +36,11 @@ For leave-one-platform-out (LOPO) datasets (`PBMC-Ding`, `Pancreas`) and multi-t
 | Cohort / Atlas | Scale | Assay / Modality | Usage |
 |---|---|---|---|
 | **Focused AD Atlas** (`AD-Atlas`) | 1,035,180 cells (429,588 healthy `NO`, 605,592 `AD`; 1,329,019 full brain atlas) | Multi-study human brain snRNA-seq | Reference atlas for AD spatial mapping & MERFISH control |
-| **In-house MERFISH (`ADHC1`)** | 35,692 cells × 295 genes (+ 25,000 matched in-house scRNA) | MERFISH + snRNA-seq | Main Fig. 6 & MERFISH 291-gene three-factor decomposition |
-| **GSE220442 Human MTG** | 6 sections (3 AD vs. 3 Ctrl; 25,293 spots) | 10x Visium | Public AD spatial validation (Response Figs. R5–R7) |
-| **GSE233208 Human PFC** | 39 sections / 32 donors (15 Ctrl, 8 earlyAD, 8 AD, 8 AD-DS; 115,451 spots) | 10x Visium + Braak / Plaque + 7-CT deconv | Public AD spatial validation & Supplementary Gallery S1 |
+| **In-house MERFISH (`ADHC1`)** | 35,692 cells × 295 genes (+ 25,000 matched in-house snRNA-seq) | MERFISH + snRNA-seq | Main Fig. 6 & MERFISH 291-gene three-factor decomposition (Response Fig. R5) |
+| **GSE220442 Human MTG** | 6 sections (3 AD vs. 3 Ctrl; 25,293 spots) | 10x Visium | Public AD spatial validation (Response Figs. R8–R9, R11) |
+| **GSE233208 Human PFC** | 39 sections / 39 donors via curated Miyoshi Table S1 (10 Ctrl, 9 earlyAD, 10 AD, 10 AD-DS; 115,451 spots) | 10x Visium + Braak / Plaque + 7-CT deconv | Public AD spatial validation & Supplementary Gallery S1 |
 | **GSE233208 Mouse 5xFAD** | 80 coronal sections (4/6/8/12 mo WT vs. 5xFAD; 212,249 spots) | 10x Visium (cross-species → human AD atlas) | Longitudinal AD validation & Supplementary Galleries S2–S3 |
-| **Visium-SPG AD (LIBD ITC)** | 10 human ITC sections (3 Ctrl, 7 AD) | Visium-SPG + co-registered anti-A$\beta$ & anti-pTau IF + DAPI + cell2location | Direct physical protein-pathology validation (Response Fig. R8, S4) |
+| **Visium-SPG AD (LIBD ITC)** | 10 human ITC sections (3 Ctrl, 7 AD; 38,115 spots) | Visium-SPG + paired anti-A$\beta$ & anti-pTau IF + DAPI + cell2location | Direct physical protein-pathology validation (Response Fig. R10, S4) |
 | **500k Multi-Organ Atlas** | 500,000 Tabula Sapiens ref (180 CL classes) → 6 unseen 2026 cohorts (~60k cells) | Multi-organ scRNA / snRNA / Multiome | 5-regime end-to-end annotation benchmark (Response Table R1, Fig. R1) |
 
 ---
@@ -83,7 +83,7 @@ data/
 │   └── embeddings/
 ├── Muscle-Aging/
 ├── Tabula/
-├── Arterial-Aortia/
+├── Arterial-Aortia/   # folder name preserved verbatim from Google Drive archive (Manuscript: Arterial-Aorta)
 ├── Arterial-RCA/
 └── Limb-Embryo/
 ```

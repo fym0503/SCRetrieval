@@ -5,7 +5,7 @@ Unified, deterministic, end-to-end reproduction & verification driver for SCRetr
 Evaluates all available dataset x method pairs across the 8 main benchmarks using a SINGLE
 code path:
   - Retrieval: exact manuscript FAISS IVF-Flat cosine index (IndexIVFFlat(IndexFlatL2, D, 32,
-    METRIC_INNER_PRODUCT) + L2 normalization, nprobe=4, deterministic k-means seed=0), or
+    METRIC_INNER_PRODUCT) + L2 normalization, nprobe=4, deterministic k-means FAISS default seed=1234), or
     CellFishing.jl neighbors_index_100.tsv.
   - Metrics: SCRetrieval/quantitative_metrics/metrics.py (zero duplicated metric formulas).
     Computes all 5 accuracy metrics + accuracy composite, normalized entropy + alpha-NDCG +

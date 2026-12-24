@@ -9,7 +9,11 @@ for dataset in ['Arterial-RCA','Arterial-Aortia','Limb-Embryo']:
         for model in models:
             res_dir = Path(f'../data/{dataset}/{cross}/{model}')
             if not (res_dir / 'cell_type.csv').exists():
-                continue
+                alt_dir = Path(f'../data/{dataset}/{model}/{cross}')
+                if (alt_dir / 'cell_type.csv').exists():
+                    res_dir = alt_dir
+                else:
+                    continue
             method_df = dict()
             celltype = pd.read_csv(res_dir / 'cell_type.csv')    
             method = pd.read_csv(res_dir / 'batch.csv')
