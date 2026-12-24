@@ -245,6 +245,10 @@ class PipelineIntegrityTests(unittest.TestCase):
             "reproducibility/supplementary/supp_s05_s06.md",
             "reproducibility/supplementary/supp_s11_s13.md",
             "reproducibility/supplementary/supp_s14.md",
+            "reproducibility/supplementary/supp_s15.md",
+            "reproducibility/supplementary/supp_s16.md",
+            "reproducibility/supplementary/supp_s17.md",
+            "reproducibility/supplementary/supp_s18_s19.md",
             "reproducibility/supplementary/supp_s20_s21.md",
             "reproducibility/supplementary/supp_s30_s31.md",
             "reproducibility/supplementary/supp_s32_s33.md",
@@ -260,7 +264,7 @@ class PipelineIntegrityTests(unittest.TestCase):
         for rel in expected_pages:
             self.assertTrue((docs / rel).is_file(), f"Missing docs page: docs/{rel}")
         repro_pngs = list((docs / "_static" / "reproduced").rglob("*.png"))
-        self.assertGreaterEqual(len(repro_pngs), 23, f"Expected >=23 reproduced PNGs in docs/_static/reproduced, found {len(repro_pngs)}")
+        self.assertGreaterEqual(len(repro_pngs), 50, f"Expected >=50 reproduced PNGs in docs/_static/reproduced, found {len(repro_pngs)}")
 
 
 if __name__ == "__main__":

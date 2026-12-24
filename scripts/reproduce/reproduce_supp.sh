@@ -40,6 +40,18 @@ echo "[Supp] Rendering S11, S12, S13 (K-sensitivity on PBMC, Arterial-Aorta, Cer
 echo "[Supp] Rendering S14 (downstream classifier robustness on PBMC, Aorta, Cerebellum)..."
 "${PY}" "${REPO_ROOT}/scripts/figures/supp/supp_s14_classifiers.py" --out "${SUPP_OUT}/supp_s14_downstream_classifiers.pdf"
 
+echo "[Supp] Rendering S15 (limited query size & cell-type diversity: Fixed Top50 vs. Leiden)..."
+"${PY}" "${REPO_ROOT}/scripts/figures/supp/supp_s15_limited_query.py" --out "${SUPP_OUT}/supp_s15_limited_query.pdf"
+
+echo "[Supp] Rendering S16 (adaptive local-window neighborhoods for rare Pancreas markers)..."
+"${PY}" "${REPO_ROOT}/scripts/figures/supp/supp_s16_adaptive_rare.py" --out "${SUPP_OUT}/supp_s16_adaptive_rare.pdf"
+
+echo "[Supp] Rendering S17 (fixed vs. adaptive neighborhoods for 6 common Pancreas cell types)..."
+"${PY}" "${REPO_ROOT}/scripts/figures/supp/supp_s17_fixed_adaptive_common.py" --out "${SUPP_OUT}/supp_s17_fixed_adaptive_common.pdf"
+
+echo "[Supp] Rendering S18 & S19 (PBMC Top-K=100..300 marker Recall, Precision, F1 & Spearman)..."
+"${PY}" "${REPO_ROOT}/scripts/figures/supp/supp_s18_s19_pbmc_topk_metrics.py" --out-dir "${SUPP_OUT}"
+
 echo "[Supp] Rendering S20 & S21 (multi-dataset marker recovery & retrieval-marker correlation)..."
 "${PY}" "${REPO_ROOT}/scripts/figures/supp/supp_s20_s21_marker_recovery.py" --out-dir "${SUPP_OUT}"
 

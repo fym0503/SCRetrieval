@@ -18,7 +18,7 @@ flowchart LR
 ::::{tab-set}
 
 :::{tab-item} Fast Track (~40s, No Large Downloads)
-Verify the metric engine and pipeline integrity with the automated test suite, then regenerate all **23 bundled main-figure subpanels** and **22 R2-updated & new Supplementary Figures** directly from `results/source_data/`:
+Verify the metric engine and pipeline integrity with the automated test suite, then regenerate all **23 bundled main-figure subpanels** and **27 end-to-end Supplementary Figures** directly from `results/source_data/`:
 
 ```bash
 # 1. Install and activate the lightweight Python 3.11 evaluation environment
@@ -28,7 +28,7 @@ conda activate scretrieval-eval
 # 2. Run all automated unit & integrity tests (~1.5s)
 python -m unittest discover -s tests -v
 
-# 3. Reproduce Main Figures 2–6 (23 bundled subpanels) + all 22 Supplementary Figures (~40s)
+# 3. Reproduce Main Figures 2–6 (23 bundled subpanels) + all 27 Supplementary Figures (~45s)
 bash scripts/reproduce/reproduce_all.sh --mode fast --out-dir ./results/figures
 ```
 :::
@@ -51,7 +51,7 @@ bash scripts/reproduce/reproduce_fig4.sh --mode full --out-dir ./results/figures
 bash scripts/reproduce/reproduce_fig5.sh --mode full --data-dir ./data --out-dir ./results/figures
 bash scripts/reproduce/reproduce_fig6.sh --mode full --shared-dir ./in_house_data/shared_data --out-dir ./results/figures
 
-# Step 4. All R2-updated & new Supplementary Figures (S1–S6, S11–S14, S20–S21, S30–S33, S39–S40, R2 Figs)
+# Step 4. All 27 Supplementary Figures (S1–S6, S11–S21, S30–S33, S39–S40, R2 Figs)
 bash scripts/reproduce/reproduce_supp.sh --out-dir ./results/figures
 ```
 :::

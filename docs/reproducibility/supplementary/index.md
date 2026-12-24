@@ -65,6 +65,46 @@ Sensitivity of Retrieval Accuracy, Diversity, and Fairness to K ∈ {10, 20, 30,
 ```
 Comparison of FAISS Top-50 Vote, Multinomial Logistic Regression, MLP, and Nearest-Class-Prototype across PBMC-Ding, Arterial-Aorta (R2 post-fix), and Cerebellum-dev (R2 post-fix).
 :::
+:::{grid-item-card} S15 — Limited Query Marker Recovery
+:link: supp_s15
+:link-type: doc
+:class-body: thumb-card
+
+```{image} ../../_static/reproduced/supp/supp_s15_limited_query.png
+:alt: S15 — Limited Query Marker Recovery
+```
+Fixed Top-50 reference retrieval vs. query-pool Leiden clustering (resolution=1.0) across query sizes N ∈ {5..200} and 1–4 cell types on PBMC-Ding and Pancreas (11 models).
+:::
+:::{grid-item-card} S16 — Adaptive Rare-Cell Markers
+:link: supp_s16
+:link-type: doc
+:class-body: thumb-card
+
+```{image} ../../_static/reproduced/supp/supp_s16_adaptive_rare.png
+:alt: S16 — Adaptive Rare-Cell Markers
+```
+Pancreas reference composition, SCimilarity rare-cell similarity curves with label-free local-window (w=10) boundaries, and 12-model rare-type Recall/Precision/F1.
+:::
+:::{grid-item-card} S17 — Common-Cell Fixed vs. Adaptive
+:link: supp_s17
+:link-type: doc
+:class-body: thumb-card
+
+```{image} ../../_static/reproduced/supp/supp_s17_fixed_adaptive_common.png
+:alt: S17 — Common-Cell Fixed vs. Adaptive
+```
+Fixed K ∈ {50..2000} vs. Adaptive-1000 (w=10) recall across 6 common Pancreas cell types (747 matched queries) and Top-K AvgAcc vs. Marker Recall Spearman correlations.
+:::
+:::{grid-item-card} S18–S19 — PBMC Top-K (100–300) Metrics
+:link: supp_s18_s19
+:link-type: doc
+:class-body: thumb-card
+
+```{image} ../../_static/reproduced/supp/supp_s19_pbmc_precision_f1_corr.png
+:alt: S18–S19 — PBMC Top-K (100–300) Metrics
+```
+PBMC-Ding Top-K Recall curves & violins (S18) and complementary Precision, F1, and pairwise Recall/Precision/F1 Spearman rank-correlation heatmaps across K = 100–300 (S19).
+:::
 :::{grid-item-card} S20–S21 — Multi-Dataset Markers
 :link: supp_s20_s21
 :link-type: doc
@@ -162,8 +202,12 @@ Multi-model replication across 45 human cortical slices (GSE220442 MTG, GSE23320
 | **S10** | FAISS `nlist` / `nprobe` ablation heatmap | Unchanged | `downstream_analysis/ablation_study/ablation_study.py` |
 | **S11–S13** | Retrieval depth `K` sensitivity (`PBMC`, `Aorta`, `Cerebellum`) | **S12 & S13 Updated (R2 Major #2)** | Live pure-Python: `scripts/figures/supp/supp_s11_s12_s13_k_sensitivity.py` |
 | **S14** | Downstream classifier robustness (`PBMC`, `Aorta`, `Cerebellum`) | **Updated (R2 Major #2)** | Live pure-Python: `scripts/figures/supp/supp_s14_classifiers.py` |
-| **S15–S19, S22** | PBMC/Pancreas marker recovery, query size & adaptive `K` | Unchanged (PBMC/Pancreas only) | `downstream_analysis/deg_detection/` + `scripts/aggregation/aggregate_fig3_deg.py` |
+| **S15** | Limited query pool size ($N=5\text{–}200$) & cell-type diversity (`PBMC`, `Pancreas`) | Unchanged (end-to-end reproduced) | Live pure-Python: `scripts/figures/supp/supp_s15_limited_query.py` |
+| **S16** | Adaptive local-window ($w=10$) rare-cell markers in `Pancreas` (12 models) | Unchanged (end-to-end reproduced) | Live pure-Python: `scripts/figures/supp/supp_s16_adaptive_rare.py` |
+| **S17** | Fixed $K$ vs. Adaptive-1000 on 6 common `Pancreas` cell types & accuracy coupling | Unchanged (end-to-end reproduced) | Live pure-Python: `scripts/figures/supp/supp_s17_fixed_adaptive_common.py` |
+| **S18, S19** | `PBMC-Ding` Top-$K$ ($100\text{–}300$) Recall, Precision, F1 & Spearman agreement | Unchanged (end-to-end reproduced) | Live pure-Python: `scripts/figures/supp/supp_s18_s19_pbmc_topk_metrics.py` |
 | **S20, S21** | Multi-dataset marker recovery (`Pancreas`, `RCA`, `Aorta`, `Limb`) | **Updated (R2 Major #2)** | Live pure-Python: `scripts/figures/supp/supp_s20_s21_marker_recovery.py` |
+| **S22** | Additional per-cell-type marker gene overlap tables | Unchanged | `scripts/aggregation/aggregate_fig3_deg.py` |
 | **S23–S29** | Novel cell state `K` tuning, Ionocyte UMAPs, adaptive thresholds | Unchanged (human scRNA only) | `downstream_analysis/novel_celltype_detection/` + `scripts/aggregation/aggregate_fig4_novel.py` |
 | **S30, S31** | 5-metric cell-type abundance correlation & FM vs. TM tertiles | **Updated (R2 Major #2 + R1 nDCG)** | Live pure-Python: `scripts/figures/supp/supp_s30_s31_rarity_5metrics.py` |
 | **S32, S33** | PBMC-Ding 9-protocol effect sizes & 5-metric heatmap | **Synced (R1-corrected nDCG)** | Live pure-Python: `scripts/figures/supp/supp_s32_s33_protocol_5metrics.py` |
@@ -184,6 +228,10 @@ supp_s04
 supp_s05_s06
 supp_s11_s13
 supp_s14
+supp_s15
+supp_s16
+supp_s17
+supp_s18_s19
 supp_s20_s21
 supp_s30_s31
 supp_s32_s33
