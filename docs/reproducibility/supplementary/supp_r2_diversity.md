@@ -17,9 +17,26 @@ R2 Fig R5: Post-Fix Batch Diversity & α-NDCG Diagnostics
 
 ## How to Reproduce
 
+::::{tab-set}
+
+:::{tab-item} Plot from Bundled Source Data (Fast Track)
 ```bash
-python r2_benchmarks/figures/figr5_minor4_diversity.py --out results/figures/supp/figr5_minor4_diversity.pdf
+python r2_benchmarks/figures/figr5_minor4_diversity.py \
+    --out results/figures/supp/figr5_minor4_diversity.pdf
 ```
+:::
+
+:::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
+```bash
+# Recompute post-fix Normalized Entropy@50, α-NDCG@50, and Accuracy across all 8 benchmarks:
+python scripts/reproduce_benchmark.py \
+    --data_dir ./data \
+    --k 50 \
+    --output_csv results/source_data/fig2/fig2_benchmark_8ds_12methods.csv
+```
+:::
+
+::::
 
 ---
 
@@ -34,9 +51,16 @@ python r2_benchmarks/figures/figr5_minor4_diversity.py --out results/figures/sup
 
 ---
 
-## Standalone Plotting Script
+## Source Code (Data Generation & Plotting)
 
-:::{dropdown} Expand full Python source code (`r2_benchmarks/figures/figr5_minor4_diversity.py`)
+:::{dropdown} Upstream data-generation script (`scripts/reproduce_benchmark.py`)
+```{literalinclude} ../../../scripts/reproduce_benchmark.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Standalone plotting script (`r2_benchmarks/figures/figr5_minor4_diversity.py`)
 ```{literalinclude} ../../../r2_benchmarks/figures/figr5_minor4_diversity.py
 :language: python
 :linenos:

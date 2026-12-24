@@ -17,9 +17,31 @@ R2 Figs R6–R8: Independent AD Spatial Validation Across 125 Slices & IHC
 
 ## How to Reproduce
 
+::::{tab-set}
+
+:::{tab-item} Plot from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_r2_ad_public_validation.py --out results/figures/supp/supp_r2_ad_public_validation.pdf
+python scripts/figures/supp/supp_r2_ad_public_validation.py \
+    --out results/figures/supp/supp_r2_ad_public_validation.pdf
 ```
+:::
+
+:::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
+```bash
+# 1. Extract multi-model embeddings (scGPT, CellPLM, Geneformer, SCimilarity) across 125 public AD slices:
+python r2_benchmarks/extract_scgpt_embs.py
+python r2_benchmarks/extract_cellplm_and_gf_embs.py
+python r2_benchmarks/run_scimilarity_all4.py
+
+# 2. Evaluate GM/WM specificity (45 human slices) & longitudinal 5xFAD pathology (80 mouse slices):
+python r2_benchmarks/eval_multimodel_125slices.py
+
+# 3. Evaluate physical Aβ / pTau immunofluorescence correlation on 10 Visium-SPG slices:
+python r2_benchmarks/eval_visium_spg_ad_all4.py
+```
+:::
+
+::::
 
 ---
 
@@ -34,9 +56,23 @@ python scripts/figures/supp/supp_r2_ad_public_validation.py --out results/figure
 
 ---
 
-## Standalone Plotting Script
+## Source Code (Data Generation & Plotting)
 
-:::{dropdown} Expand full Python source code (`scripts/figures/supp/supp_r2_ad_public_validation.py`)
+:::{dropdown} Upstream 125-slice AD evaluation script (`r2_benchmarks/eval_multimodel_125slices.py`)
+```{literalinclude} ../../../r2_benchmarks/eval_multimodel_125slices.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Upstream Visium-SPG Aβ/pTau IHC evaluation (`r2_benchmarks/eval_visium_spg_ad_all4.py`)
+```{literalinclude} ../../../r2_benchmarks/eval_visium_spg_ad_all4.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_r2_ad_public_validation.py`)
 ```{literalinclude} ../../../scripts/figures/supp/supp_r2_ad_public_validation.py
 :language: python
 :linenos:

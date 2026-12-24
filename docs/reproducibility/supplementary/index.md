@@ -1,6 +1,6 @@
 # Supplementary Figures (S1–S58 & R2 Validations)
 
-This section provides one-command pure-Python reproduction for **every R2-updated Supplementary Figure** (all 12 figures affected by the Round 2 Major Comment #2 traditional-method preprocessing fixes + R1-synced protocol & in-house AD figures) and all **new Round 2 validation figures**, alongside a complete reproducibility manifest covering **all 58 Supplementary Figures (S1–S58)**.
+This section provides one-command pure-Python reproduction for **27 end-to-end Supplementary Figures**—including every R2-updated benchmark figure, all R2 validation figures, and Supplementary Figures S15–S19 (marker recovery sensitivity)—alongside a complete reproducibility manifest covering **all 58 Supplementary Figures (S1–S58)**. Every page below provides **both** the Fast-Track plotting script **and** the complete upstream raw-data-to-CSV generation CLI + expandable source code.
 
 ## One-Command Supplementary Runner
 

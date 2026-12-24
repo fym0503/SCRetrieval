@@ -17,9 +17,26 @@ Supplementary Figure 4: 5-Metric Spearman Correlations (R2 Post-Fix)
 
 ## How to Reproduce
 
+::::{tab-set}
+
+:::{tab-item} Plot from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s04_metric_correlations.py --out results/figures/supp/supp_s04_metric_correlations.pdf
+python scripts/figures/supp/supp_s04_metric_correlations.py \
+    --out results/figures/supp/supp_s04_metric_correlations.pdf
 ```
+:::
+
+:::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
+```bash
+# Recompute the 8-dataset x 12-method 21-metric table from raw .h5ad files & embeddings:
+python scripts/reproduce_benchmark.py \
+    --data_dir ./data \
+    --k 50 \
+    --output_csv results/source_data/supp/supp_s01_s03_all21_metrics_postfix.csv
+```
+:::
+
+::::
 
 ---
 
@@ -34,9 +51,16 @@ python scripts/figures/supp/supp_s04_metric_correlations.py --out results/figure
 
 ---
 
-## Standalone Plotting Script
+## Source Code (Data Generation & Plotting)
 
-:::{dropdown} Expand full Python source code (`scripts/figures/supp/supp_s04_metric_correlations.py`)
+:::{dropdown} Upstream data-generation script (`scripts/reproduce_benchmark.py`)
+```{literalinclude} ../../../scripts/reproduce_benchmark.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s04_metric_correlations.py`)
 ```{literalinclude} ../../../scripts/figures/supp/supp_s04_metric_correlations.py
 :language: python
 :linenos:

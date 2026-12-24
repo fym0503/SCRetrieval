@@ -25,9 +25,30 @@ Supplementary Figure 21: Retrieval Accuracy vs. Marker Recovery Across 5 Dataset
 
 ## How to Reproduce
 
+::::{tab-set}
+
+:::{tab-item} Plot from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s20_s21_marker_recovery.py --out-dir results/figures/supp
+python scripts/figures/supp/supp_s20_s21_marker_recovery.py \
+    --out-dir results/figures/supp
 ```
+:::
+
+:::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
+```bash
+# Recompute supp_s20_s21_marker_recovery_postfix.csv from raw .h5ad files, R2 post-fix
+# embeddings, CellFishing.jl neighbors, and CellMarker 2.0 Human/Mouse annotations:
+python scripts/aggregation/aggregate_supp_s20_s21_markers.py \
+    --data-dir ./data \
+    --cellmarker-human data/annotations/Cell_marker_Human.xlsx \
+    --cellmarker-mouse data/annotations/Cell_marker_Mouse.xlsx \
+    --pbmc-marker-dir results/deg/marker_annotations \
+    --fig2-csv results/source_data/fig2/fig2_benchmark_8ds_12methods.csv \
+    --output results/source_data/supp/supp_s20_s21_marker_recovery_postfix.csv
+```
+:::
+
+::::
 
 ---
 
@@ -42,9 +63,16 @@ python scripts/figures/supp/supp_s20_s21_marker_recovery.py --out-dir results/fi
 
 ---
 
-## Standalone Plotting Script
+## Source Code (Data Generation & Plotting)
 
-:::{dropdown} Expand full Python source code (`scripts/figures/supp/supp_s20_s21_marker_recovery.py`)
+:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_supp_s20_s21_markers.py`)
+```{literalinclude} ../../../scripts/aggregation/aggregate_supp_s20_s21_markers.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s20_s21_marker_recovery.py`)
 ```{literalinclude} ../../../scripts/figures/supp/supp_s20_s21_marker_recovery.py
 :language: python
 :linenos:

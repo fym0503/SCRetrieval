@@ -21,10 +21,35 @@ Supplementary Figure 15: Marker recovery with limited query numbers or cell-type
 
 ## How to Reproduce
 
+::::{tab-set}
+
+:::{tab-item} Plot from Bundled Source Data (Fast Track)
 ```bash
 python scripts/figures/supp/supp_s15_limited_query.py \
     --out results/figures/supp/supp_s15_limited_query.pdf
 ```
+:::
+
+:::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
+```bash
+# Recompute supp_s15_query_size.csv and supp_s15_celltype_div.csv directly from
+# PBMC-Ding.h5ad (9 splits), pancreas.h5ad (4 splits), 11 model embeddings,
+# igraph/leidenalg (resolution=1.0, seed=0), and CellMarker 2.0 annotations:
+python scripts/aggregation/aggregate_supp_s15_s19_markers.py \
+    --tasks s15 \
+    --pbmc-h5ad data/PBMC-Ding/PBMC-Ding.h5ad \
+    --pbmc-splits-dir data/PBMC-Ding \
+    --pbmc-emb-dir embeddings/PBMC-Ding \
+    --pbmc-marker-dir results/deg/marker_annotations \
+    --pancreas-h5ad data/Pancreas/pancreas.h5ad \
+    --pancreas-splits-dir data/Pancreas \
+    --pancreas-emb-dir embeddings/Pancreas \
+    --cellmarker-xlsx data/annotations/Cell_marker_Human.xlsx \
+    --output-dir results/source_data/supp
+```
+:::
+
+::::
 
 ---
 
@@ -46,9 +71,16 @@ python scripts/figures/supp/supp_s15_limited_query.py \
 
 ---
 
-## Standalone Plotting Script
+## Source Code (Data Generation & Plotting)
 
-:::{dropdown} Expand full Python source code (`scripts/figures/supp/supp_s15_limited_query.py`)
+:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_supp_s15_s19_markers.py`)
+```{literalinclude} ../../../scripts/aggregation/aggregate_supp_s15_s19_markers.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s15_limited_query.py`)
 ```{literalinclude} ../../../scripts/figures/supp/supp_s15_limited_query.py
 :language: python
 :linenos:

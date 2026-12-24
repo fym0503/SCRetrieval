@@ -25,9 +25,27 @@ Supplementary Figure 31: FM vs. TM Across Abundance Tertiles (R2 Post-Fix + R1 n
 
 ## How to Reproduce
 
+::::{tab-set}
+
+:::{tab-item} Plot from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s30_s31_rarity_5metrics.py --out-dir results/figures/supp
+python scripts/figures/supp/supp_s30_s31_rarity_5metrics.py \
+    --out-dir results/figures/supp
 ```
+:::
+
+:::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
+```bash
+# Re-aggregate supp_s30_abundance_5metrics_corr.csv and supp_s31_abundance_5metrics_tertiles.csv
+# from per-cell-type 5-metric retrieval outputs (all_celltype_metrics_postfix.csv):
+python scripts/aggregation/aggregate_fig5_rarity.py \
+    --celltype-metrics results/source_data/supp/all_celltype_metrics_postfix.csv \
+    --fig5-out-dir results/source_data/fig5 \
+    --supp-out-dir results/source_data/supp
+```
+:::
+
+::::
 
 ---
 
@@ -42,9 +60,16 @@ python scripts/figures/supp/supp_s30_s31_rarity_5metrics.py --out-dir results/fi
 
 ---
 
-## Standalone Plotting Script
+## Source Code (Data Generation & Plotting)
 
-:::{dropdown} Expand full Python source code (`scripts/figures/supp/supp_s30_s31_rarity_5metrics.py`)
+:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_fig5_rarity.py`)
+```{literalinclude} ../../../scripts/aggregation/aggregate_fig5_rarity.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s30_s31_rarity_5metrics.py`)
 ```{literalinclude} ../../../scripts/figures/supp/supp_s30_s31_rarity_5metrics.py
 :language: python
 :linenos:

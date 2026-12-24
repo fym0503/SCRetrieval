@@ -25,9 +25,27 @@ Supplementary Figure 33: 12 Methods × 9 Protocols Across 5 Accuracy Metrics
 
 ## How to Reproduce
 
+::::{tab-set}
+
+:::{tab-item} Plot from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s32_s33_protocol_5metrics.py --out-dir results/figures/supp
+python scripts/figures/supp/supp_s32_s33_protocol_5metrics.py \
+    --out-dir results/figures/supp
 ```
+:::
+
+:::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
+```bash
+# Re-aggregate supp_s32_protocol_effect_sizes.csv and supp_s33_protocol_methods_5metrics.csv
+# directly from per-protocol PBMC-Ding retrieval metric CSVs:
+python scripts/aggregation/aggregate_fig5_protocol.py \
+    --protocol-dir results/pbmc_protocol_metrics \
+    --fig5-out-dir results/source_data/fig5 \
+    --supp-out-dir results/source_data/supp
+```
+:::
+
+::::
 
 ---
 
@@ -42,9 +60,16 @@ python scripts/figures/supp/supp_s32_s33_protocol_5metrics.py --out-dir results/
 
 ---
 
-## Standalone Plotting Script
+## Source Code (Data Generation & Plotting)
 
-:::{dropdown} Expand full Python source code (`scripts/figures/supp/supp_s32_s33_protocol_5metrics.py`)
+:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_fig5_protocol.py`)
+```{literalinclude} ../../../scripts/aggregation/aggregate_fig5_protocol.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s32_s33_protocol_5metrics.py`)
 ```{literalinclude} ../../../scripts/figures/supp/supp_s32_s33_protocol_5metrics.py
 :language: python
 :linenos:

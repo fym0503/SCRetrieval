@@ -33,9 +33,27 @@ Supplementary Figure 3: Cross-Technology (Arterial-Aorta, Arterial-RCA, Limb-Emb
 
 ## How to Reproduce
 
+::::{tab-set}
+
+:::{tab-item} Plot from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s01_s02_s03_all_metrics.py --out-dir results/figures/supp
+python scripts/figures/supp/supp_s01_s02_s03_all_metrics.py \
+    --out-dir results/figures/supp
 ```
+:::
+
+:::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
+```bash
+# Recompute all 21 official metrics across all 8 datasets x 12 methods from raw .h5ad & embeddings
+# using FAISS IVF-Flat retrieval (retrieval/faiss_retrieval.py) + quantitative_metrics/metrics.py:
+python scripts/reproduce_benchmark.py \
+    --data_dir ./data \
+    --k 50 \
+    --output_csv results/source_data/supp/supp_s01_s03_all21_metrics_postfix.csv
+```
+:::
+
+::::
 
 ---
 
@@ -50,9 +68,16 @@ python scripts/figures/supp/supp_s01_s02_s03_all_metrics.py --out-dir results/fi
 
 ---
 
-## Standalone Plotting Script
+## Source Code (Data Generation & Plotting)
 
-:::{dropdown} Expand full Python source code (`scripts/figures/supp/supp_s01_s02_s03_all_metrics.py`)
+:::{dropdown} Upstream data-generation script (`scripts/reproduce_benchmark.py`)
+```{literalinclude} ../../../scripts/reproduce_benchmark.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s01_s02_s03_all_metrics.py`)
 ```{literalinclude} ../../../scripts/figures/supp/supp_s01_s02_s03_all_metrics.py
 :language: python
 :linenos:

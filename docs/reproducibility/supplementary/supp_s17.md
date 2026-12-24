@@ -20,10 +20,31 @@ Supplementary Figure 17: Fixed vs. adaptive neighborhoods and Top-K accuracy–m
 
 ## How to Reproduce
 
+::::{tab-set}
+
+:::{tab-item} Plot from Bundled Source Data (Fast Track)
 ```bash
 python scripts/figures/supp/supp_s17_fixed_adaptive_common.py \
     --out results/figures/supp/supp_s17_fixed_adaptive_common.pdf
 ```
+:::
+
+:::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
+```bash
+# Recompute supp_s17af_common_curves.csv, supp_s17gl_scatter.csv, and supp_s17gl_spearman.csv
+# directly from pancreas.h5ad (4 splits, exact 747 sampled common queries), 11 embeddings,
+# local_window_adaptive.py (width=10 on Top-1000), and CellMarker 2.0 Human annotations:
+python scripts/aggregation/aggregate_supp_s15_s19_markers.py \
+    --tasks s16_s17 \
+    --pancreas-h5ad data/Pancreas/pancreas.h5ad \
+    --pancreas-splits-dir data/Pancreas \
+    --pancreas-emb-dir embeddings/Pancreas \
+    --cellmarker-xlsx data/annotations/Cell_marker_Human.xlsx \
+    --output-dir results/source_data/supp
+```
+:::
+
+::::
 
 ---
 
@@ -44,9 +65,16 @@ python scripts/figures/supp/supp_s17_fixed_adaptive_common.py \
 
 ---
 
-## Standalone Plotting Script
+## Source Code (Data Generation & Plotting)
 
-:::{dropdown} Expand full Python source code (`scripts/figures/supp/supp_s17_fixed_adaptive_common.py`)
+:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_supp_s15_s19_markers.py`)
+```{literalinclude} ../../../scripts/aggregation/aggregate_supp_s15_s19_markers.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s17_fixed_adaptive_common.py`)
 ```{literalinclude} ../../../scripts/figures/supp/supp_s17_fixed_adaptive_common.py
 :language: python
 :linenos:

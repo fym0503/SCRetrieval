@@ -1,6 +1,6 @@
 # Supplementary Figures S11–S13: Retrieval Depth K Sensitivity (R2 Post-Fix)
 
-Sensitivity of Retrieval Accuracy, Diversity, and Fairness to K ∈ {10, 20, 30, 50, 100} on PBMC-Ding (S11), Arterial-Aorta (S12, R2 post-fix), and Cerebellum-dev (S13, R2 post-fix).
+Sensitivity of Retrieval Accuracy, Diversity, and Fairness to $K \in \{10, 20, 30, 50, 100\}$ on PBMC-Ding (S11), Arterial-Aorta (S12, R2 post-fix), and Cerebellum-dev (S13, R2 post-fix).
 
 ## Reproduced Output
 
@@ -33,9 +33,27 @@ Supplementary Figure 13: Cerebellum-dev K-Sensitivity (R2 Post-Fix)
 
 ## How to Reproduce
 
+::::{tab-set}
+
+:::{tab-item} Plot from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s11_s12_s13_k_sensitivity.py --out-dir results/figures/supp
+python scripts/figures/supp/supp_s11_s12_s13_k_sensitivity.py \
+    --out-dir results/figures/supp
 ```
+:::
+
+:::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
+```bash
+# Re-evaluate Accuracy, Diversity, and Fairness across K in {10, 20, 30, 50, 100}
+# on PBMC-Ding, Arterial-Aorta, and Cerebellum-dev from raw .h5ad files & embeddings:
+python scripts/aggregation/aggregate_supp_s11_s14_sensitivity.py \
+    --tasks s11_s13 \
+    --data-dir ./data \
+    --output-dir results/source_data/supp
+```
+:::
+
+::::
 
 ---
 
@@ -50,9 +68,16 @@ python scripts/figures/supp/supp_s11_s12_s13_k_sensitivity.py --out-dir results/
 
 ---
 
-## Standalone Plotting Script
+## Source Code (Data Generation & Plotting)
 
-:::{dropdown} Expand full Python source code (`scripts/figures/supp/supp_s11_s12_s13_k_sensitivity.py`)
+:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_supp_s11_s14_sensitivity.py`)
+```{literalinclude} ../../../scripts/aggregation/aggregate_supp_s11_s14_sensitivity.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s11_s12_s13_k_sensitivity.py`)
 ```{literalinclude} ../../../scripts/figures/supp/supp_s11_s12_s13_k_sensitivity.py
 :language: python
 :linenos:

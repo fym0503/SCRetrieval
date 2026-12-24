@@ -25,9 +25,30 @@ Supplementary Figure 40: In-House AD ST Full Metrics (Post-Fix)
 
 ## How to Reproduce
 
+::::{tab-set}
+
+:::{tab-item} Plot from Bundled Source Data (Fast Track)
 ```bash
-python scripts/figures/supp/supp_s39_s40_inhouse_ad_metrics.py --out-dir results/figures/supp
+python scripts/figures/supp/supp_s39_s40_inhouse_ad_metrics.py \
+    --out-dir results/figures/supp
 ```
+:::
+
+:::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
+```bash
+# Re-evaluate all official Accuracy, Diversity, and Fairness metrics on the in-house AD scRNA-seq
+# and 3 spatial transcriptomics slices directly from retrieval CSVs & combined_reference.h5ad:
+python scripts/aggregation/aggregate_fig6b_inhouse.py \
+    --ref-h5ad data/AD_Atlas/combined_reference.h5ad \
+    --sc-retrieval-dir results/inhouse_ad/sc \
+    --st-retrieval-dirs results/inhouse_ad/st_slice1 results/inhouse_ad/st_slice2 results/inhouse_ad/st_slice3 \
+    --k 50 \
+    --fig6-out-dir results/source_data/fig6 \
+    --supp-out-dir results/source_data/supp
+```
+:::
+
+::::
 
 ---
 
@@ -42,9 +63,16 @@ python scripts/figures/supp/supp_s39_s40_inhouse_ad_metrics.py --out-dir results
 
 ---
 
-## Standalone Plotting Script
+## Source Code (Data Generation & Plotting)
 
-:::{dropdown} Expand full Python source code (`scripts/figures/supp/supp_s39_s40_inhouse_ad_metrics.py`)
+:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_fig6b_inhouse.py`)
+```{literalinclude} ../../../scripts/aggregation/aggregate_fig6b_inhouse.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s39_s40_inhouse_ad_metrics.py`)
 ```{literalinclude} ../../../scripts/figures/supp/supp_s39_s40_inhouse_ad_metrics.py
 :language: python
 :linenos:

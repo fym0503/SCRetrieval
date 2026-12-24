@@ -29,19 +29,29 @@ Supplementary Figure 19: Complementary Precision, F1 score, and method-ranking S
 
 ## How to Reproduce
 
+::::{tab-set}
+
+:::{tab-item} Plot from Bundled Source Data (Fast Track)
 ```bash
-# Re-aggregate directly from raw predicted_deg/ & PBMC-Ding.h5ad (optional):
+python scripts/figures/supp/supp_s18_s19_pbmc_topk_metrics.py \
+    --out-dir results/figures/supp
+```
+:::
+
+:::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
+```bash
+# Re-aggregate supp_s18_s19_pbmc_topk_metrics.csv directly from raw predicted_deg/
+# (12 methods x 9 PBMC platforms, 1,797 eligible queries) + PBMC-Ding.h5ad:
 python scripts/aggregation/aggregate_supp_s15_s19_markers.py \
     --tasks s18_s19 \
     --pbmc-h5ad data/PBMC-Ding/PBMC-Ding.h5ad \
     --pbmc-pred-deg-dir results/deg/predicted_deg \
     --pbmc-marker-dir results/deg/marker_annotations \
     --output-dir results/source_data/supp
-
-# Render both S18 and S19 PDFs from bundled source CSV:
-python scripts/figures/supp/supp_s18_s19_pbmc_topk_metrics.py \
-    --out-dir results/figures/supp
 ```
+:::
+
+::::
 
 ---
 
@@ -56,9 +66,16 @@ python scripts/figures/supp/supp_s18_s19_pbmc_topk_metrics.py \
 
 ---
 
-## Standalone Plotting Script
+## Source Code (Data Generation & Plotting)
 
-:::{dropdown} Expand full Python source code (`scripts/figures/supp/supp_s18_s19_pbmc_topk_metrics.py`)
+:::{dropdown} Upstream data-generation script (`scripts/aggregation/aggregate_supp_s15_s19_markers.py`)
+```{literalinclude} ../../../scripts/aggregation/aggregate_supp_s15_s19_markers.py
+:language: python
+:linenos:
+```
+:::
+
+:::{dropdown} Standalone plotting script (`scripts/figures/supp/supp_s18_s19_pbmc_topk_metrics.py`)
 ```{literalinclude} ../../../scripts/figures/supp/supp_s18_s19_pbmc_topk_metrics.py
 :language: python
 :linenos:

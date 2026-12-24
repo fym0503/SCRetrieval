@@ -266,6 +266,22 @@ class PipelineIntegrityTests(unittest.TestCase):
         repro_pngs = list((docs / "_static" / "reproduced").rglob("*.png"))
         self.assertGreaterEqual(len(repro_pngs), 50, f"Expected >=50 reproduced PNGs in docs/_static/reproduced, found {len(repro_pngs)}")
 
+    def test_all_supp_docs_include_upstream_data_generation(self):
+        supp_docs = sorted((ROOT / "docs" / "reproducibility" / "supplementary").glob("supp_*.md"))
+        self.assertEqual(len(supp_docs), 17, f"Expected 17 supplementary figure docs, found {len(supp_docs)}")
+        for md in supp_docs:
+            text = md.read_text()
+            self.assertIn(
+                "Regenerate Source Data from Raw Inputs",
+                text,
+                f"Missing upstream data-generation tab in {md.name}",
+            )
+            self.assertIn(
+                "Upstream ",
+                text,
+                f"Missing expandable upstream source code dropdown in {md.name}",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
