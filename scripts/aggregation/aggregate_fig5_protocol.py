@@ -73,6 +73,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Aggregate PBMC-Ding 9-protocol tables for Fig 5c, S32, S33.")
     parser.add_argument("--protocol-dir", type=Path, required=True, help="Directory with result_all_metric_pbmc_l2_norm_top_50_method_*.csv")
     parser.add_argument("--corrected-effect-sizes", type=Path, default=None, help="Optional R1-corrected metric_effect_sizes_corrected.csv")
+    parser.add_argument("--corrected-protocol-acc", type=Path, default=None, help="Optional CSV with Protocol,Retrieval_Accuracy computed from R1-corrected nDCG")
     parser.add_argument("--fig5-out-dir", type=Path, required=True, help="Output dir for Fig 5c CSV")
     parser.add_argument("--supp-out-dir", type=Path, required=True, help="Output dir for S32/S33 CSVs")
     args = parser.parse_args()
@@ -135,7 +136,26 @@ def main() -> None:
         "inDrops",
     ]
     es_map = es_df.set_index("Protocol")["Mean_Effect_Size"].to_dict()
-    acc_map = long_df.groupby("Protocol")["Value"].mean().to_dict()
+    if args.corrected_protocol_acc and args.corrected_protocol_acc.exists():
+        acc_df = pd.read_csv(args.corrected_protocol_acc)
+        acc_map = acc_df.set_index("Protocol")["Retrieval_Accuracy"].to_dict()
+    else:
+        acc_map = long_df.groupby("Protocol")["Value"].mean().to_dict()
+        if args.corrected_effect_sizes and args.corrected_effect_sizes.exists():
+            # Verify whether protocol-dir NDCG matches corrected effect sizes
+            max_ndcg_delta = 0.0
+            for prot in prot_order:
+                sub = long_df[(long_df["Protocol"] == prot) & (long_df["Metric"] == "NDCG")]
+                fm, tm = sub[sub["Group"] == "FM"]["Value"], sub[sub["Group"] == "TM"]["Value"]
+                d_raw = float((fm.mean() - tm.mean()) / np.sqrt((fm.std() ** 2 + tm.std() ** 2) / 2.0))
+                d_corr = float(es_df.set_index("Protocol").loc[prot, "NDCG"])
+                max_ndcg_delta = max(max_ndcg_delta, abs(d_raw - d_corr))
+            if max_ndcg_delta > 0.01:
+                print(
+                    f"WARNING: --protocol-dir NDCG Cohen's d differs from --corrected-effect-sizes by up to "
+                    f"{max_ndcg_delta:.3f}; pass --corrected-protocol-acc or R1-corrected protocol tables so "
+                    f"Retrieval_Accuracy matches R1-corrected nDCG."
+                )
     fig5c = pd.DataFrame(
         [
             {

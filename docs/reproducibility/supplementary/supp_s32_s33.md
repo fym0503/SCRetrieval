@@ -2,6 +2,8 @@
 
 FM vs. TM Cohen's d effect sizes across all 5 R1-corrected accuracy metrics (S32) and full 12 methods × 9 sequencing protocols heatmaps (S33) on PBMC-Ding.
 
+> **Metric parity note:** `supp_s32_protocol_effect_sizes.csv` and Main Figure 5c (`fig5c_protocol_variance.csv`) both use the R1-corrected binary nDCG definition across all 5 metrics (`MAP`, `MRR`, `NDCG`, `AvgAcc`, `VoteAcc`). In `supp_s33_protocol_methods_5metrics.csv`, `MAP`, `MRR`, `AvgAcc`, and `VoteAcc` reproduce `supp_s32_protocol_effect_sizes.csv` to `0.0000` Cohen's $d$ difference; recomputing the per-protocol `NDCG` rows from raw PBMC-Ding embeddings with `quantitative_metrics/metrics.py` updates `NDCG` to full R1 parity as well.
+
 ## Reproduced Output
 
 ```{figure} ../../_static/reproduced/supp/supp_s32_protocol_effect_sizes.png

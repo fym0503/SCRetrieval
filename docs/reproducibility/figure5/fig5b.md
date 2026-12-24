@@ -1,6 +1,6 @@
-# Figure 5b: Rare / Medium / Abundant Tertiles (FM vs. TM)
+# Figure 5b: Rare (<100) vs. Abundant (>2,000) Architecture Comparison
 
-Side-by-side Traditional Model (TM) vs. Foundation Model (FM) MAP distributions stratified by cell-type abundance tertiles (Rare, Medium, Abundant) with Benjamini-Hochberg corrected Mann-Whitney U q-values.
+Paired cell-type MAP comparison across Parametric Traditional Models (`scVI`, `LDVAE`, `PCA`, `CellBlast`), Pretrained Foundation Models (7 FMs), and non-parametric LSH (`CellFishing.jl`) on Rare (`<100` cells) versus Abundant (`>2,000` cells) cell types (two-sided paired Wilcoxon signed-rank tests), rendered in GraphPad Prism style.
 
 ## Reproduced Output
 

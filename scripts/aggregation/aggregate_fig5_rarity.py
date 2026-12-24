@@ -120,11 +120,11 @@ def main() -> None:
     corr_map.to_csv(args.fig5_out_dir / "fig5a_abundance_map_corr.csv")
     corr_ndcg.to_csv(args.fig5_out_dir / "fig5a_abundance_ndcg_corr.csv")
 
-    # Fig 5b (full exact tertile table + 100-sample balanced panel)
-    t_map = df[["dataset", "cell_type", "model_display", "abundance_category", "model_group", "MAP"]].rename(
+    # Fig 5b (full exact per-cell-type table with cell_count and tertile labels)
+    t_map = df[["dataset", "cell_type", "cell_count", "model_display", "abundance_category", "model_group", "MAP"]].rename(
         columns={"abundance_category": "abundance"}
     )
-    t_ndcg = df[["dataset", "cell_type", "model_display", "abundance_category", "model_group", "nDCG"]].rename(
+    t_ndcg = df[["dataset", "cell_type", "cell_count", "model_display", "abundance_category", "model_group", "nDCG"]].rename(
         columns={"abundance_category": "abundance"}
     )
     t_map.to_csv(args.fig5_out_dir / "fig5b_abundance_tertiles_map.csv", index=False)

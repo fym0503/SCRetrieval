@@ -1,6 +1,6 @@
 # Figure 5c: PBMC Protocol Variance Heatmap
 
-Three-column heatmap across all 9 PBMC-Ding sequencing protocols displaying FM-vs-TM Cohen's d effect size, mean read depth, and overall retrieval accuracy with independent per-column Blues normalization.
+Three-column heatmap across all 9 PBMC-Ding sequencing protocols displaying R1-corrected FM-vs-TM Cohen's d effect size (matching Supplementary Figure 32a), mean read depth, and R1-corrected overall retrieval accuracy (matching Manuscript Figure 5c) with independent per-column Prism blue linear normalization.
 
 ## Reproduced Output
 
