@@ -20,7 +20,7 @@ Across **12 algorithms** (7 foundation models and 5 traditional methods), **8 co
 :::{grid-item-card} 🚀 Quickstart & 3-Step Pipeline
 :link: getting_started/quickstart
 :link-type: doc
-Install the lightweight evaluation environment, run all 35 self-tests, and execute end-to-end retrieval and evaluation.
+Install the lightweight evaluation environment, run all 42 self-tests, and execute end-to-end retrieval and evaluation.
 :::
 
 :::{grid-item-card} ⚙️ End-to-End Reproduction Guide

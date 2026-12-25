@@ -18,7 +18,7 @@ flowchart LR
 ::::{tab-set}
 
 :::{tab-item} Fast Track (~40s, No Large Downloads)
-Verify the metric engine and pipeline integrity with the automated test suite, then regenerate all **23 bundled main-figure subpanels** and **27 end-to-end Supplementary Figures** directly from `results/source_data/`:
+Verify the metric engine and pipeline integrity with the automated test suite, then regenerate all **23 bundled main-figure subpanels** and **32 end-to-end Supplementary Figures** directly from `results/source_data/`:
 
 ```bash
 # 1. Install and activate the lightweight Python 3.11 evaluation environment
@@ -28,7 +28,7 @@ conda activate scretrieval-eval
 # 2. Run all automated unit & integrity tests (~1.5s)
 python -m unittest discover -s tests -v
 
-# 3. Reproduce Main Figures 2–6 (23 bundled subpanels) + all 27 Supplementary Figures (~45s)
+# 3. Reproduce Main Figures 2–6 (23 bundled subpanels) + all 32 Supplementary Figures (~50s)
 bash scripts/reproduce/reproduce_all.sh --mode fast --out-dir ./results/figures
 ```
 :::
@@ -51,7 +51,7 @@ bash scripts/reproduce/reproduce_fig4.sh --mode full --out-dir ./results/figures
 bash scripts/reproduce/reproduce_fig5.sh --mode full --data-dir ./data --out-dir ./results/figures
 bash scripts/reproduce/reproduce_fig6.sh --mode full --shared-dir ./in_house_data/shared_data --out-dir ./results/figures
 
-# Step 4. All 27 Supplementary Figures (S1–S6, S11–S21, S30–S33, S39–S40, R2 Figs)
+# Step 4. All 32 Supplementary Figures (S1–S6, S11–S21, S23, S27–S33, S39–S40, R2 & Extended Figs)
 bash scripts/reproduce/reproduce_supp.sh --out-dir ./results/figures
 ```
 :::
@@ -115,4 +115,4 @@ Whenever you modify code or data paths, run the automated test suite (`tests/tes
 python -m unittest discover -s tests -v
 ```
 
-The **41 automated tests** verify exact hand-calculated nDCG@K, Normalized Entropy@K, exhaustive $\alpha$-IDCG optimality, `reference_obs.csv` pool export, bash syntax across all runner scripts, AST parsing across all Python modules, presence of all per-subpanel plotting scripts and source CSVs, and zero hardcoded machine paths.
+The **42 automated tests** verify exact hand-calculated nDCG@K, Normalized Entropy@K, exhaustive $\alpha$-IDCG optimality, `reference_obs.csv` pool export, Fig. 4c/4d numerical parity and `CellFishing.jl` distance polarity, bash syntax across all runner scripts, AST parsing across all Python modules, presence of all per-subpanel plotting scripts and source CSVs, and zero hardcoded machine paths.

@@ -1,6 +1,6 @@
 # Supplementary Figure S16: Adaptive Neighborhoods for Rare-Cell Marker Recovery in Pancreas
 
-Label-free **local-window maximum-drop adaptive neighborhood selection** (`width = 10` on Top-50 similarities; `scripts/aggregation/local_window_adaptive.py`) evaluated on rare Pancreas populations (`< 1%` of reference cells) across all **12 retrieval methods** (including `CellFishing.jl`), split into three standalone per-panel scripts:
+Label-free **local-window maximum-drop adaptive neighborhood selection** (`width = 10` on Top-50 similarities; `scripts/aggregation/local_window_adaptive.py`) evaluated on **74 rare Pancreas queries** (`< 1%` of reference cells) across all **12 retrieval methods** (including `CellFishing.jl`), split into three standalone per-panel scripts:
 
 - **Panel a (`supp_s16a_ref_composition.py`)**: Pancreas reference cell counts (log scale) across the 4 excluded platforms.
 - **Panels b–d (`supp_s16bcd_adaptive_examples.py`)**: Three SCimilarity rare-cell queries comparing Fixed Top-50 vs. Adaptive boundaries.

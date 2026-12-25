@@ -2,7 +2,7 @@
 
 Every quantitative figure in SCRetrieval is organized into a **figure-level page** and **individual per-subpanel pages** in the left navigation tree. Each subpanel page shows the **actual figure rendered by our standalone pure-Python script**, the **one-line command to reproduce it**, a **live preview of its bundled source CSV**, and the **full Python plotting script**.
 
-To reproduce all **23 bundled main-figure subpanels**, **27 end-to-end Supplementary Figures** (including all R2-updated & new validations plus S15–S19 marker-recovery analyses), and the 8-dataset diversity control in a single command (~45 seconds, zero external downloads):
+To reproduce all **23 bundled main-figure subpanels**, **32 end-to-end Supplementary Figures** (including all R2-updated & new validations, S15–S19 marker-recovery analyses, and S23, S27–S29 & extended novel-cell benchmarks), and the 8-dataset diversity control in a single command (~50 seconds, zero external downloads):
 
 ```bash
 bash scripts/reproduce/reproduce_all.sh --mode fast --out-dir ./results/figures
@@ -78,7 +78,7 @@ Focused AD accuracy (**6b**), 100M Neuron retrieval (**6c**), scaling curves (**
 ```{image} ../_static/reproduced/supp/supp_s2_all_metrics.png
 :alt: Supplementary Figures preview
 ```
-All R2-updated & marker-sensitivity Supplementary Figures (**S1–S6, S11–S21, S30–S33, S39–S40**), new R2 validations, and the full S1–S58 audit manifest.
+All R2-updated, marker-sensitivity, and novel-cell Supplementary Figures (**S1–S6, S11–S21, S23, S27–S33, S39–S40**), new R2 validations, and the full S1–S58 reproducibility manifest.
 :::
 
 :::{grid-item-card} Extended Validations

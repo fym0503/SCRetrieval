@@ -44,6 +44,7 @@ def plot_fig4c(data_dir: Path, out_path: Path) -> Path:
             positions=np.arange(len(order)),
             vert=False,
             widths=0.62,
+            whis=(0, 100),
             patch_artist=True,
             showfliers=False,
             medianprops={"color": "#111111", "linewidth": 1.0},

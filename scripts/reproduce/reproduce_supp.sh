@@ -69,6 +69,13 @@ echo "[Supp] Rendering S20 & S21 (multi-dataset marker recovery & retrieval-mark
 "${PY}" "${S}/supp_s20_marker_recovery_bars.py"     --out "${SUPP_OUT}/supp_s20_marker_recovery_4datasets.pdf"
 "${PY}" "${S}/supp_s21_accuracy_marker_scatter.py"  --out "${SUPP_OUT}/supp_s21_accuracy_marker_correlation.pdf"
 
+echo "[Supp] Rendering S23, S27, S28, S29 & Extended R19 (novel-cell sensitivity, adaptive thresholds & 3-dataset extension)..."
+"${PY}" "${S}/supp_s23_novel_topk_auroc.py"         --out "${SUPP_OUT}/supp_s23_novel_topk_auroc.pdf"
+"${PY}" "${S}/supp_s27_novel_fixed_ratios.py"       --out "${SUPP_OUT}/supp_s27_novel_fixed_ratios.pdf"
+"${PY}" "${S}/supp_s28_adaptive_examples.py"        --out "${SUPP_OUT}/supp_s28_adaptive_examples.pdf"
+"${PY}" "${S}/supp_s29_adaptive_delta.py"           --out "${SUPP_OUT}/supp_s29_adaptive_delta.pdf"
+"${PY}" "${S}/supp_r19_novel_extension.py"          --out "${SUPP_OUT}/supp_r19_novel_extension_3ds.pdf"
+
 echo "[Supp] Rendering S30 & S31 (5-metric abundance correlation & FM vs. TM tertiles)..."
 "${PY}" "${S}/supp_s30_abundance_corr.py"     --out "${SUPP_OUT}/supp_s30_abundance_5metrics_corr.pdf"
 "${PY}" "${S}/supp_s31_abundance_tertiles.py" --out "${SUPP_OUT}/supp_s31_abundance_5metrics_tertiles.pdf"

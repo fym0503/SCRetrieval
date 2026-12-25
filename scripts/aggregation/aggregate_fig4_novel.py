@@ -39,9 +39,16 @@ MODEL_MAP = {
 }
 
 
-def top1_auroc(seen_sim: np.ndarray, unseen_sim: np.ndarray) -> float:
+def top1_auroc(seen_sim: np.ndarray, unseen_sim: np.ndarray, is_distance: bool = False) -> float:
     s1 = seen_sim[:, 0] if seen_sim.ndim == 2 else seen_sim
     u1 = unseen_sim[:, 0] if unseen_sim.ndim == 2 else unseen_sim
+    s1 = np.asarray(s1, dtype=np.float64)
+    u1 = np.asarray(u1, dtype=np.float64)
+    if is_distance:
+        # CellFishing.jl outputs native LSH distances (smaller = more similar).
+        # Invert positive distances to similarity polarity before AUROC.
+        s1 = 1.0 / np.maximum(s1, 1e-12)
+        u1 = 1.0 / np.maximum(u1, 1e-12)
     y = np.concatenate([np.ones(len(u1), dtype=np.int32), np.zeros(len(s1), dtype=np.int32)])
     scores = np.concatenate([-u1, -s1])
     return float(roc_auc_score(y, scores))
@@ -67,7 +74,9 @@ def collect_seen_unseen_folder(folder: Path) -> pd.DataFrame:
         un = np.load(up)
         if len(sn) == 0 or len(un) == 0:
             continue
-        rows.setdefault(f"{cell_type} | {split_id}", {})[model] = top1_auroc(sn, un)
+        rows.setdefault(f"{cell_type} | {split_id}", {})[model] = top1_auroc(
+            sn, un, is_distance=(model == "CellFishing.jl")
+        )
     df = pd.DataFrame.from_dict(rows, orient="index").dropna()
     df.index.name = "experiment"
     order = df.mean(axis=0).sort_values(ascending=False).index.tolist()

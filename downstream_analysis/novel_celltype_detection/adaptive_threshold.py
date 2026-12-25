@@ -90,13 +90,22 @@ def adaptive_novel_threshold(
     k_star = int(ks[best_idx])
     max_drop = float(drops[best_idx])
 
-    if max_drop <= 1e-12 or sorted_scores[k_star - 1] <= sorted_scores[k_star]:
+    if max_drop <= 1e-12:
         max_drop = 0.0
         threshold = float(-np.inf)
         is_novel = np.zeros(n, dtype=bool)
     else:
-        threshold = 0.5 * float(sorted_scores[k_star - 1] + sorted_scores[k_star])
-        is_novel = scores < threshold
+        # Preserve ties at the boundary in the higher-similarity (known) group.
+        keep = k_star
+        if keep < n and sorted_scores[keep - 1] == sorted_scores[keep]:
+            keep = int(np.searchsorted(-sorted_scores, -sorted_scores[k_star], side="right"))
+        if keep >= n:
+            max_drop = 0.0
+            threshold = float(-np.inf)
+            is_novel = np.zeros(n, dtype=bool)
+        else:
+            threshold = float(sorted_scores[keep] + (sorted_scores[keep - 1] - sorted_scores[keep]) / 2.0)
+            is_novel = scores < threshold
 
     return {
         "threshold": threshold,

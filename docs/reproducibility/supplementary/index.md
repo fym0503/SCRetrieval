@@ -1,6 +1,6 @@
 # Supplementary Figures (S1–S58 & R2 Validations)
 
-This section provides one-command pure-Python reproduction for **27 end-to-end Supplementary Figures**—including every R2-updated benchmark figure, all R2 validation figures, and Supplementary Figures S15–S19 (marker recovery sensitivity)—alongside a complete reproducibility manifest covering **all 58 Supplementary Figures (S1–S58)**. Every page below provides **both** the Fast-Track plotting script **and** the complete upstream raw-data-to-CSV generation CLI + expandable source code.
+This section provides one-command pure-Python reproduction for **32 end-to-end Supplementary Figures**—including every R2-updated benchmark figure, all R2 validation figures, Supplementary Figures S15–S19 (marker recovery sensitivity), and Supplementary Figures S23, S27–S29 & extended leave-one-type-out novel-cell benchmarks—alongside a complete reproducibility manifest covering **all 58 Supplementary Figures (S1–S58)**. Every page below provides **both** the Fast-Track plotting script **and** the complete upstream raw-data-to-CSV generation CLI + expandable source code.
 
 ## One-Command Supplementary Runner
 
@@ -115,6 +115,46 @@ PBMC-Ding Top-K Recall curves (S18a), ranked violins (S18b), complementary Preci
 ```
 CellMarker 2.0 Top-100 marker recall across Pancreas, Arterial-RCA, Arterial-Aorta, and Limb-Embryo (S20) and retrieval-accuracy vs. marker-recovery correlations (S21) using R2 post-fix retrieval results.
 :::
+:::{grid-item-card} S23 — Novel-Cell Top-K Sensitivity
+:link: supp_s23
+:link-type: doc
+:class-body: thumb-card
+
+```{image} ../../_static/reproduced/supp/supp_s23_novel_topk_auroc.png
+:alt: S23 — Novel-Cell Top-K Sensitivity
+```
+Top-K (K = 1..30) AUROC curves across PBMC-Ding, Pancreas, Ionocyte, and COVID-19 with corrected CellFishing.jl distance polarity.
+:::
+:::{grid-item-card} S27 — Fixed Threshold Sensitivity
+:link: supp_s27
+:link-type: doc
+:class-body: thumb-card
+
+```{image} ../../_static/reproduced/supp/supp_s27_novel_fixed_ratios.png
+:alt: S27 — Fixed Threshold Sensitivity
+```
+F1 score, Recall, and Precision across 5%–30% fixed similarity-percentile cutoffs across COVID-19, Pancreas, PBMC-Ding, and Ionocyte.
+:::
+:::{grid-item-card} S28–S29 — Adaptive vs. Fixed 10%
+:link: supp_s28_s29
+:link-type: doc
+:class-body: thumb-card
+
+```{image} ../../_static/reproduced/supp/supp_s29_adaptive_delta.png
+:alt: S28–S29 — Adaptive vs. Fixed 10%
+```
+SCimilarity case studies (S28) and 12-model percentage-point changes (S29) comparing local-window adaptive thresholding with the fixed 10% rule across 1,620 experiments.
+:::
+:::{grid-item-card} Extended Novel-Cell (3 Datasets)
+:link: supp_r19_novel_ext
+:link-type: doc
+:class-body: thumb-card
+
+```{image} ../../_static/reproduced/supp/supp_r19_novel_extension_3ds.png
+:alt: Extended Novel-Cell (3 Datasets)
+```
+Leave-one-cell-type-out novel-cell AUROC across Arterial-Aorta, Arterial-RCA, and Muscle-Aging (360 experiments across 12 methods).
+:::
 :::{grid-item-card} S30–S31 — Abundance Across 5 Metrics
 :link: supp_s30_s31
 :link-type: doc
@@ -190,7 +230,7 @@ Multi-model replication across 45 human cortical slices (Fig R6), 80 longitudina
 
 ---
 
-## Complete Reproducibility Audit Manifest (Supplementary Figures S1–S58)
+## Complete Reproducibility Manifest (Supplementary Figures S1–S58)
 
 | Figures | Topic | R2 Update Status | Reproducibility Path |
 | :--- | :--- | :--- | :--- |
@@ -208,7 +248,8 @@ Multi-model replication across 45 human cortical slices (Fig R6), 80 longitudina
 | **S18, S19** | `PBMC-Ding` Top-$K$ ($100\text{–}300$) Recall, Precision, F1 & Spearman agreement | Unchanged (end-to-end reproduced) | `supp_s18a_topk_curves.py`, `supp_s18b_topk_violins.py`, `supp_s19_precision_f1_violins.py`, `supp_s19_spearman_heatmaps.py` |
 | **S20, S21** | Multi-dataset marker recovery (`Pancreas`, `RCA`, `Aorta`, `Limb`) | **Updated (R2 Major #2)** | `supp_s20_marker_recovery_bars.py`, `supp_s21_accuracy_marker_scatter.py` |
 | **S22** | Additional per-cell-type marker gene overlap tables | Unchanged | `scripts/aggregation/aggregate_fig3_deg.py` |
-| **S23–S29** | Novel cell state `K` tuning, Ionocyte UMAPs, adaptive thresholds | Unchanged (human scRNA only) | `downstream_analysis/novel_celltype_detection/` + `scripts/aggregation/aggregate_fig4_novel.py` |
+| **S23, S27–S29** | Novel cell state `K` tuning, fixed 5%–30% cutoffs, adaptive thresholds | End-to-end reproduced | `supp_s23_novel_topk_auroc.py`, `supp_s27_novel_fixed_ratios.py`, `supp_s28_adaptive_examples.py`, `supp_s29_adaptive_delta.py` |
+| **S24–S26** | Ionocyte score distributions & UMAP diagnostics | Unchanged (human scRNA only) | `downstream_analysis/novel_celltype_detection/` |
 | **S30, S31** | 5-metric cell-type abundance correlation & FM vs. TM tertiles | **Updated (R2 Major #2 + R1 nDCG)** | `supp_s30_abundance_corr.py`, `supp_s31_abundance_tertiles.py` |
 | **S32, S33** | PBMC-Ding 9-protocol effect sizes & 5-metric heatmap | **Synced (R1-corrected nDCG)** | `supp_s32_protocol_effect_sizes.py`, `supp_s33_protocol_5metrics.py` |
 | **S34–S38** | SciPlex/PBMC drug perturbation UMAPs & FM embedding dimensions | Unchanged | Requires Zenodo `sciplex3` `.h5ad` & embeddings (`scripts/figures/fig5/fig5d_sciplex_umap.py`) |
@@ -233,6 +274,10 @@ supp_s16
 supp_s17
 supp_s18_s19
 supp_s20_s21
+supp_s23
+supp_s27
+supp_s28_s29
+supp_r19_novel_ext
 supp_s30_s31
 supp_s32_s33
 supp_s39_s40

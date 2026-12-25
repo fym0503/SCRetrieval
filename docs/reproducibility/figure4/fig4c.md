@@ -1,6 +1,6 @@
 # Figure 4c: 4-Dataset AUROC Benchmarks
 
-Horizontal AUROC boxplots across PBMC, COVID, Pancreas, and Ionocyte novel-cell-state benchmarks, ordered bottom-to-top by mean AUROC score.
+Horizontal AUROC boxplots across PBMC, COVID, Pancreas, and Ionocyte novel-cell-state benchmarks, ordered bottom-to-top by mean AUROC score. All four tables are recomputed directly from per-experiment similarity/distance arrays (with `CellFishing.jl` distance inversion) and verified to match the paired `Fig. 4d` inputs to machine precision (`≤ 6.66e-16`), including corrected cell-type means on Pancreas and explicit cell-type row labels on PBMC and COVID.
 
 ## Reproduced Output
 

@@ -12,7 +12,7 @@ After activating `scretrieval-eval` (or any Python 3.11 environment with `numpy`
 python -m unittest discover -s tests -v
 ```
 
-All **41 unit tests** (`test_retrieval_metrics.py` and `test_pipeline_integrity.py`) should pass in ~1–2 seconds without requiring any external data download.
+All **42 unit tests** (`test_retrieval_metrics.py`, `test_adaptive_threshold.py`, and `test_pipeline_integrity.py`) should pass in ~1–2 seconds without requiring any external data download.
 
 To verify figure reproduction immediately from the bundled source CSVs (~25 seconds, zero external downloads):
 

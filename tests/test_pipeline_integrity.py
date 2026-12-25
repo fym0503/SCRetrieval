@@ -251,6 +251,10 @@ class PipelineIntegrityTests(unittest.TestCase):
             "reproducibility/supplementary/supp_s17.md",
             "reproducibility/supplementary/supp_s18_s19.md",
             "reproducibility/supplementary/supp_s20_s21.md",
+            "reproducibility/supplementary/supp_s23.md",
+            "reproducibility/supplementary/supp_s27.md",
+            "reproducibility/supplementary/supp_s28_s29.md",
+            "reproducibility/supplementary/supp_r19_novel_ext.md",
             "reproducibility/supplementary/supp_s30_s31.md",
             "reproducibility/supplementary/supp_s32_s33.md",
             "reproducibility/supplementary/supp_s39_s40.md",
@@ -269,7 +273,7 @@ class PipelineIntegrityTests(unittest.TestCase):
 
     def test_all_supp_docs_include_upstream_data_generation(self):
         supp_docs = sorted((ROOT / "docs" / "reproducibility" / "supplementary").glob("supp_*.md"))
-        self.assertEqual(len(supp_docs), 17, f"Expected 17 supplementary figure docs, found {len(supp_docs)}")
+        self.assertEqual(len(supp_docs), 21, f"Expected 21 supplementary figure docs, found {len(supp_docs)}")
         for md in supp_docs:
             text = md.read_text()
             self.assertIn(
@@ -282,6 +286,53 @@ class PipelineIntegrityTests(unittest.TestCase):
                 text,
                 f"Missing expandable upstream source code dropdown in {md.name}",
             )
+
+    def test_fig4_novel_integrity_and_cellfishing_polarity(self):
+        # 1. Fig 4c Pancreas must match per-celltype mean of Fig 4d paired inputs (<1e-12)
+        with (ROOT / "results/source_data/fig4/fig4c_Pancreas_auroc.csv").open() as f:
+            c_rows = list(csv.DictReader(f))
+        models = [k for k in c_rows[0] if k != "unit"]
+        c_map = {r["unit"]: {m: float(r[m]) for m in models} for r in c_rows}
+        with (ROOT / "results/source_data/fig4/fig4d_Pancreas_paired_input.csv").open() as f:
+            d_rows = list(csv.DictReader(f))
+        grouped = {}
+        for r in d_rows:
+            u = r["experiment"].split(" | ")[0]
+            grouped.setdefault(u, {m: [] for m in models})
+            for m in models:
+                grouped[u][m].append(float(r[m]))
+        for u, mvals in c_map.items():
+            for m, v in mvals.items():
+                expected = sum(grouped[u][m]) / len(grouped[u][m])
+                self.assertAlmostEqual(v, expected, places=10, msg=f"Fig4c Pancreas mismatch at {u}/{m}")
+
+        # 2. PBMC and COVID Fig 4c unit labels must be biological cell types (not numeric placeholders)
+        for fn in ("fig4c_PBMC_auroc.csv", "fig4c_COVID_auroc.csv"):
+            with (ROOT / "results/source_data/fig4" / fn).open() as f:
+                units = [r["unit"] for r in csv.DictReader(f)]
+            self.assertTrue(all(not u.replace(".", "", 1).isdigit() for u in units), f"Numeric unit label in {fn}: {units}")
+
+        # 3. aggregate_fig4_novel.top1_auroc must invert CellFishing.jl distance polarity
+        sys.path.insert(0, str(ROOT / "scripts" / "aggregation"))
+        import aggregate_fig4_novel as af4
+        seen_dist = np.array([1.0, 2.0, 3.0])
+        unseen_dist = np.array([10.0, 20.0, 30.0])
+        self.assertAlmostEqual(af4.top1_auroc(seen_dist, unseen_dist, is_distance=True), 1.0, places=6)
+
+        # 4. Exact S16 rare count (74) and newly integrated S23/S27/S28/S29/R19 tables present
+        with (ROOT / "results/source_data/supp/supp_s16efg_rare_summary.csv").open() as f:
+            s16_rows = list(csv.DictReader(f))
+        self.assertTrue(all(int(r["n_rare_queries"]) == 74 for r in s16_rows))
+        for fn in (
+            "supp_s23_novel_topk_auroc.csv",
+            "supp_s27_novel_fixed_ratios.csv",
+            "supp_s28_adaptive_cases.csv",
+            "supp_s28_ranked_cells.csv.gz",
+            "supp_s29_adaptive_delta_pp.csv",
+            "supp_s29_adaptive_model_means.csv",
+            "supp_r19_novel_extension_3ds.csv",
+        ):
+            self.assertTrue((ROOT / "results/source_data/supp" / fn).is_file(), f"Missing {fn}")
 
 
 if __name__ == "__main__":

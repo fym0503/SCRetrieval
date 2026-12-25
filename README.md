@@ -89,7 +89,7 @@ python scripts/reproduce_benchmark.py \
   --datasets Pancreas Arterial-RCA \
   --output_csv ./check.csv
 
-# Reproduce all 22 bundled Main Figure 2-6 subpanels + diversity control end-to-end (~25s)
+# Reproduce all 23 bundled Main Figure 2-6 subpanels + 32 Supplementary Figures (~50s)
 bash scripts/reproduce/reproduce_all.sh --mode fast
 ```
 
