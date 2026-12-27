@@ -70,7 +70,7 @@ def plot_s14(input_csv: Path, out_path: Path) -> Path:
         ax_h.set_yticklabels(CLF_SHORT, fontsize=6.3)
         ax_h.set_title("Rank ρ", fontsize=7.5)
 
-    fig.suptitle("Supplementary Figure 14: Robustness to Downstream Classifier Choices (R2 Post-Fix)", fontsize=9.8, fontweight="bold", y=0.98)
+    fig.suptitle("Robustness to Downstream Classifier Choices", fontsize=9.8, fontweight="normal", y=0.98)
     fig.subplots_adjust(wspace=0.22, hspace=0.48, top=0.92, bottom=0.10, left=0.07, right=0.97)
     return save_figure(fig, out_path)
 

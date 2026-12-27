@@ -1,0 +1,5 @@
+query_platform,CEL-Seq,CEL-Seq2,Fluidigm C1,Smart-seq2
+CEL-Seq,,0.81,0.52,0.74
+CEL-Seq2,0.77,,0.52,0.71
+Fluidigm C1,0.57,0.71,,0.70
+Smart-seq2,0.72,0.78,0.59,

@@ -25,7 +25,11 @@ BASE = os.environ.get("SCRET_LARGE_ATLAS_DIR", os.path.join(END2END_ROOT, "large
 RAW = os.path.join(BASE, "raw")
 os.makedirs(RAW, exist_ok=True)
 
-manifest = json.load(open(os.path.join(BASE, "cz_manifest.json")))
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+_manifest_cand = os.path.join(SCRIPT_DIR, "cz_manifest.json")
+if not os.path.exists(_manifest_cand):
+    _manifest_cand = os.path.join(BASE, "cz_manifest.json")
+manifest = json.load(open(_manifest_cand))
 
 
 def download_file(url, dest):

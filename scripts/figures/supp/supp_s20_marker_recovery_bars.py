@@ -26,13 +26,13 @@ def plot_s20(df: pd.DataFrame, out_path: Path) -> Path:
         colors = ["#C0392B" if m == "Random" else ("#2B5B84" if g == "FM" else "#D98A4E") for m, g in zip(sub["method"], sub["group"])]
         ax.bar(x, sub["marker_recall"].to_numpy(float), color=colors, edgecolor="#1F2933", lw=0.4, alpha=0.86)
         ax.set_xticks(x); ax.set_xticklabels(sub["method"], rotation=38, ha="right", fontsize=6.6)
-        ax.set_ylabel("Top-100 Marker Recall"); ax.set_title(ds, fontsize=8.8, fontweight="bold")
+        ax.set_ylabel("Top-100 Marker Recall"); ax.set_title(ds, fontsize=8.8, fontweight="normal")
         ax.grid(axis="y", ls=":", alpha=0.35)
     fig.legend(
         handles=[Patch(fc="#2B5B84", ec="#1F2933", lw=0.4, label="Foundation Model (FM)"), Patch(fc="#D98A4E", ec="#1F2933", lw=0.4, label="Traditional Method (TM)"), Patch(fc="#C0392B", ec="#1F2933", lw=0.4, label="Random (100 genes)")],
         loc="upper center", bbox_to_anchor=(0.53, 0.945), ncol=3, frameon=False, fontsize=7.2,
     )
-    fig.suptitle("Supplementary Figure 20: Marker Recovery Across Additional Datasets (R2 Post-Fix)", fontsize=9.8, fontweight="bold", y=0.985)
+    fig.suptitle("Marker Recovery Across Additional Datasets", fontsize=9.6, fontweight="normal", y=0.985)
     fig.subplots_adjust(wspace=0.22, hspace=0.50, top=0.87, bottom=0.16, left=0.08, right=0.98)
     return save_figure(fig, out_path)
 

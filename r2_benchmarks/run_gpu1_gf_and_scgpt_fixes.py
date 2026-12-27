@@ -388,4 +388,11 @@ def run_unified_scgpt():
     print("Saved", out, "\nALL_GPU1_DONE", flush=True)
 
 if __name__ == "__main__":
-    run_unified_scgpt()
+    import argparse
+    ap = argparse.ArgumentParser(description="Run Stage 1 (Geneformer frozen all 4) and/or Stage 2 (scGPT unified official).")
+    ap.add_argument("--stage", choices=["all", "gf", "scgpt"], default="all")
+    args = ap.parse_args()
+    if args.stage in ("all", "gf") and "run_fixed_gf_frozen_all4" in globals():
+        run_fixed_gf_frozen_all4()
+    if args.stage in ("all", "scgpt"):
+        run_unified_scgpt()

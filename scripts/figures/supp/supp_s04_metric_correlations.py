@@ -63,7 +63,7 @@ def plot_s04(input_csv: Path, out_path: Path) -> Path:
         ax.set_yticklabels(labels, fontsize=6.5)
         ax.set_title(ds, fontsize=8.5, fontweight="bold", pad=4)
 
-    fig.suptitle("Supplementary Figure 4: Correlations Among Retrieval-Accuracy Metrics (R2 Post-Fix)", fontsize=10.0, fontweight="bold", y=0.98)
+    fig.suptitle("Correlations Among Retrieval-Accuracy Metrics", fontsize=10.0, fontweight="normal", y=0.98)
     fig.subplots_adjust(wspace=0.38, hspace=0.45, top=0.90, bottom=0.14, left=0.07, right=0.89)
     cax = fig.add_axes([0.91, 0.16, 0.015, 0.72])
     cbar = fig.colorbar(im, cax=cax)

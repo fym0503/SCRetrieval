@@ -15,6 +15,8 @@ DATA_ROOT = os.environ.get("SCRET_DATA_DIR", os.path.join(REPO_ROOT, "data"))
 MODELS_ROOT = os.environ.get("SCRET_MODELS_DIR", os.path.join(REPO_ROOT, "models"))
 OUT = os.environ.get("SCRET_MERFISH_DIR", os.path.join(DATA_ROOT, "merfish_control"))
 MER_H5 = os.environ.get("SCRET_MERFISH_H5AD", os.path.join(OUT, "X5704ADHC.h5ad"))
+if not os.path.exists(MER_H5) and os.path.exists(os.path.join(OUT, "ADHC1_MERFISH.h5ad")):
+    MER_H5 = os.path.join(OUT, "ADHC1_MERFISH.h5ad")
 SCIM_DIR = os.environ.get("SCIMILARITY_MODEL_DIR", os.path.join(MODELS_ROOT, "scimilarity", "annotation_model_v1"))
 SCGPT_REPO_DIR = os.environ.get("SCGPT_REPO_DIR", os.path.join(MODELS_ROOT, "scGPT"))
 SCGPT_CKPT_DIR = os.environ.get("SCGPT_CKPT_DIR", os.path.join(MODELS_ROOT, "scGPT-human"))

@@ -75,7 +75,13 @@ Returns:
 
 
 import argparse
-from UCE_utils.evaluate import AnndataProcessor
+try:
+    from UCE_utils.evaluate import AnndataProcessor
+except ImportError as exc:
+    raise ImportError(
+        "UCE_utils is provided by the upstream UCE repository "
+        "(https://github.com/snap-stanford/UCE). Add the cloned UCE directory to PYTHONPATH."
+    ) from exc
 from accelerate import Accelerator
 import time
 def main(args, accelerator):

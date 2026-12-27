@@ -61,7 +61,7 @@ plt.rcParams.update({
 
 from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
-BASE = os.environ.get("SCRET_SPG_DIR", str(REPO_ROOT / "results/visium_spg_ad_ihc"))
+BASE = os.environ.get("SCRET_SPG_DIR", str(REPO_ROOT / "results/visium_spg_ad"))
 OUT  = os.environ.get("SCRET_FIGURES_DIR", str(REPO_ROOT / "results/figures"))
 os.makedirs(OUT, exist_ok=True)
 

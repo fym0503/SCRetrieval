@@ -60,7 +60,7 @@ plt.rcParams.update({
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BASE = os.environ.get("SCRET_AD_RESULTS_DIR", os.path.join(REPO_ROOT, "results", "ad_validation"))
-MM   = os.environ.get("SCRET_AD_MM_OUT_DIR", os.path.join(BASE, "multimodel"))
+MM   = os.environ.get("SCRET_AD_MM_OUT_DIR", os.path.join(BASE, "multimodel_results"))
 VIS  = os.path.join(BASE, "vis_slices")
 OUT  = os.environ.get("SCRET_FIGURES_DIR", os.path.join(REPO_ROOT, "results", "figures"))
 os.makedirs(OUT, exist_ok=True)

@@ -53,7 +53,7 @@ def plot_s31(df: pd.DataFrame, out_path: Path) -> Path:
         ax.set_title(metric, fontsize=8.5, fontweight="bold"); ax.set_ylim(-0.02, 1.18); ax.grid(axis="y", ls=":", alpha=0.35)
     axes[0].set_ylabel("Per-cell-type score", fontsize=8.0)
     axes[-1].legend(handles=[Patch(fc=TM_COLOR, label="Traditional (TM)"), Patch(fc=FM_COLOR, label="Foundation (FM)")], loc="lower right", frameon=False, fontsize=6.8)
-    fig.suptitle("Supplementary Figure 31: FM vs. TM Across Cell-Type Abundance Tertiles (R2 Post-Fix + R1 nDCG)", fontsize=9.8, fontweight="bold", y=0.99)
+    fig.suptitle("FM vs. TM Across Cell-Type Abundance Tertiles (5 Metrics)", fontsize=9.8, fontweight="normal", y=0.99)
     fig.subplots_adjust(wspace=0.10, top=0.84, bottom=0.13, left=0.05, right=0.99)
     return save_figure(fig, out_path)
 

@@ -89,7 +89,7 @@ python scripts/reproduce_benchmark.py \
   --datasets Pancreas Arterial-RCA \
   --output_csv ./check.csv
 
-# Reproduce all 23 bundled Main Figure 2-6 subpanels + 32 Supplementary Figures (~50s)
+# Reproduce all 23 bundled Main Figure 2-6 subpanels + 38 Supplementary Figure panels (~50s)
 bash scripts/reproduce/reproduce_all.sh --mode fast
 ```
 
@@ -111,14 +111,14 @@ cd model_inference/cellfishing
 julia run_cellfishing.jl \
   ../../data/Limb-Embryo/sc_hindlimb.h5ad \
   ../../data/Limb-Embryo/st_hindlimb.h5ad \
-  ../../data/Limb-Embryo/cellfishing/st_sc
+  ../../data/Limb-Embryo/cellfishing
 
 python export_retrieval_csv.py \
-  --neighbors_tsv ../../data/Limb-Embryo/cellfishing/st_sc/neighbors_index_100.tsv \
+  --neighbors_tsv ../../data/Limb-Embryo/cellfishing/neighbors_index_100.tsv \
   --ref_adata ../../data/Limb-Embryo/sc_hindlimb.h5ad \
   --qry_adata ../../data/Limb-Embryo/st_hindlimb.h5ad \
   --obs cell_type,donor_id \
-  --output_dir ../../data/Limb-Embryo/cellfishing/st_sc
+  --output_dir ../../data/Limb-Embryo/cellfishing
 ```
 
 #### Step 2: Cell Retrieval

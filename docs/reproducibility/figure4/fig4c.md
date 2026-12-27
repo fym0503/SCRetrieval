@@ -1,6 +1,6 @@
 # Figure 4c: 4-Dataset AUROC Benchmarks
 
-Horizontal AUROC boxplots across PBMC, COVID, Pancreas, and Ionocyte novel-cell-state benchmarks, ordered bottom-to-top by mean AUROC score. All four tables are recomputed directly from per-experiment similarity/distance arrays (with `CellFishing.jl` distance inversion) and verified to match the paired `Fig. 4d` inputs to machine precision (`≤ 6.66e-16`), including corrected cell-type means on Pancreas and explicit cell-type row labels on PBMC and COVID.
+Horizontal AUROC boxplots across PBMC-Ding, COVID, Pancreas, and Ionocyte novel-cell-state benchmarks, ordered bottom-to-top by mean AUROC score. All four tables are recomputed directly from per-experiment similarity/distance arrays (with `CellFishing.jl` distance inversion) and verified to match the paired `Fig. 4d` inputs to machine precision (`≤ 6.66e-16`), including corrected cell-type means on Pancreas and explicit cell-type row labels on PBMC-Ding and COVID. Note: following the original Manuscript Figure 4c layout, `fig4c_PBMC_auroc.csv` plots the 6 primary PBMC immune subsets (`CD16+ monocyte`, `CD4+ T cell`, `Dendritic cell`, `Cytotoxic T cell`, `CD14+ monocyte`, `Plasmacytoid dendritic cell`), whereas `Fig. 4d` and `S23` evaluate all 9 PBMC cell types (74 paired experiments); pass `--all-pbmc-celltypes` to `aggregate_fig4_novel.py` to export all 9 rows.
 
 ## Reproduced Output
 
@@ -29,12 +29,12 @@ python scripts/figures/fig4/fig4c_auroc_benchmarks.py \
 
 :::{tab-item} Upstream Regeneration
 ```bash
-# Re-compute all 4-dataset AUROC tables directly from per-cell distance outputs
-# (model_seen_unseen_result, novel_discovery_pancreas, disease_novel, ioncyte):
-bash scripts/reproduce/reproduce_fig4.sh --mode full \
-  --result-base-dir /path/to/result_base
+# Re-compute all 4-dataset AUROC tables directly from consolidated .npz score archives:
+python scripts/aggregation/aggregate_fig4_novel.py \
+  --novel-data-dir /path/to/data/novel \
+  --output-dir results/source_data/fig4
 
-# Or invoke the standalone aggregator directly:
+# Or from legacy per-experiment result_base/ folders:
 python scripts/aggregation/aggregate_fig4_novel.py \
   --result-base-dir /path/to/result_base \
   --output-dir results/source_data/fig4

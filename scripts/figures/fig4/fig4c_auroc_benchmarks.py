@@ -20,16 +20,31 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from _style import DEFAULT_OUT_DIR, SOURCE_DATA_DIR, apply_nature_style, save_figure
 
 DATASETS = [
-    ("PBMC", "PBMC Dataset", (0.0, 1.02)),
-    ("COVID", "COVID Dataset", (0.2, 1.02)),
+    ("PBMC", "PBMC-Ding Dataset", (0.0, 1.02)),
+    ("COVID", "COVID Dataset", (0.0, 1.02)),
     ("Pancreas", "Pancreas Dataset", (0.0, 1.02)),
     ("Ionocyte", "Ionocyte Dataset", (0.0, 1.02)),
 ]
 
 
+def _prism_box_stats(vals: np.ndarray) -> dict[str, float]:
+    """Compute GraphPad Prism Weibull (Type 6) box-and-whisker quartiles."""
+    arr = np.asarray(vals, dtype=float)
+    q1, med, q3 = np.percentile(arr, [25.0, 50.0, 75.0], method="weibull")
+    return {
+        "med": float(med),
+        "q1": float(q1),
+        "q3": float(q3),
+        "whislo": float(np.min(arr)),
+        "whishi": float(np.max(arr)),
+    }
+
+
 def plot_fig4c(data_dir: Path, out_path: Path) -> Path:
     apply_nature_style(base_font=7.8)
-    fig, axes = plt.subplots(2, 2, figsize=(7.0, 5.2), dpi=300)
+    plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "DejaVu Sans"]
+    plt.rcParams["pdf.fonttype"] = 42
+    fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.4), dpi=300)
 
     for ax, (tag, title, xlim) in zip(axes.flat, DATASETS):
         csv_path = data_dir / f"fig4c_{tag}_auroc.csv"
@@ -37,31 +52,44 @@ def plot_fig4c(data_dir: Path, out_path: Path) -> Path:
         means = df.mean(axis=0).sort_values(ascending=False)
         # Highest mean at bottom (y=0) -> lowest at top (matching Manuscript Fig 4c)
         order = means.index.tolist()
-        vals_list = [df[m].dropna().to_numpy(dtype=float) for m in order]
+        stats = [_prism_box_stats(df[m].dropna().to_numpy(dtype=float)) for m in order]
 
-        bp = ax.boxplot(
-            vals_list,
+        bp = ax.bxp(
+            stats,
             positions=np.arange(len(order)),
             vert=False,
-            widths=0.62,
-            whis=(0, 100),
+            widths=0.60,
             patch_artist=True,
             showfliers=False,
-            medianprops={"color": "#111111", "linewidth": 1.0},
-            whiskerprops={"color": "#222222", "linewidth": 0.75},
-            capprops={"color": "#222222", "linewidth": 0.75},
-            boxprops={"edgecolor": "#222222", "linewidth": 0.75},
+            medianprops={"color": "#000000", "linewidth": 1.15},
+            whiskerprops={"color": "#000000", "linewidth": 0.90},
+            capprops={"color": "#000000", "linewidth": 0.90},
+            boxprops={"edgecolor": "#000000", "linewidth": 0.90},
         )
         for patch in bp["boxes"]:
-            patch.set_facecolor("#4A82BA")
-            patch.set_alpha(0.85)
+            patch.set_facecolor("#2F78B5")
+            patch.set_alpha(0.90)
+
+        # Overlaid per-unit dots matching Prism 1:1 corrected panel
+        for idx, m in enumerate(order):
+            pts = df[m].dropna().to_numpy(dtype=float)
+            ax.scatter(
+                pts,
+                np.full(len(pts), idx, dtype=float),
+                s=7.5,
+                facecolor="#FFFFFF",
+                edgecolor="#111827",
+                linewidth=0.45,
+                alpha=0.82,
+                zorder=5,
+            )
 
         ax.set_yticks(np.arange(len(order)))
         ax.set_yticklabels(order, fontsize=7.2)
         ax.set_xlim(*xlim)
+        ax.set_xticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
         ax.set_xlabel("AUROC Score", fontsize=8.0)
-        ax.set_title(title, fontsize=8.8, pad=4)
-        ax.grid(axis="x", linestyle=":", linewidth=0.45, color="#CBD5E1", alpha=0.8)
+        ax.set_title(title, fontsize=8.8, fontweight="normal", pad=4)
         ax.set_axisbelow(True)
 
     fig.tight_layout(w_pad=1.6, h_pad=1.3)

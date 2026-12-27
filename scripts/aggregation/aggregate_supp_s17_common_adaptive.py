@@ -19,8 +19,9 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 from _marker_utils import (
-    MODELS_11, batch_welch_variable_k, faiss_cosine_search, find_embedding,
-    load_pancreas_markers, prep_norm_expr,
+    MODELS_11, batch_welch_variable_k, batch_wilcoxon_variable_k,
+    faiss_cosine_search, find_embedding, load_pancreas_markers,
+    precompute_wilcoxon_ranks, prep_norm_expr,
 )
 from local_window_adaptive import local_window_boundary
 
@@ -34,6 +35,8 @@ def main() -> None:
     p.add_argument("--pancreas-splits-dir", type=Path, required=True)
     p.add_argument("--pancreas-emb-dir", type=Path, required=True)
     p.add_argument("--cellmarker-xlsx", type=Path, required=True)
+    p.add_argument("--deg-method", choices=["wilcoxon", "welch"], default="wilcoxon",
+                   help="DEG engine (default: exact Scanpy Wilcoxon + BH-FDR < 0.05)")
     p.add_argument("--output-dir", type=Path, required=True)
     args = p.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -56,9 +59,10 @@ def main() -> None:
         sub200 = pd.Series(np.arange(len(qi))).sample(n=200, random_state=42).to_numpy()
         cq = np.array([int(li) for li in sub200 if all_ct[qi[li]] in comm_types], dtype=np.int32)
         Xr, Xr_sq = X_norm[rmask], X_sq[rmask]
+        ranks, tie_corr = precompute_wilcoxon_ranks(Xr) if args.deg_method == "wilcoxon" else (None, None)
         rm = np.asarray(Xr.mean(axis=0)).ravel().astype(np.float32)
         rv = np.maximum(np.asarray(Xr_sq.mean(axis=0)).ravel().astype(np.float32) - rm * rm, 0.0)
-        split_meta.append((si, qi, rmask, ref_ct, n_ref, Xr, Xr_sq, rm, rv, cq))
+        split_meta.append((si, qi, rmask, ref_ct, n_ref, Xr, Xr_sq, ranks, tie_corr, rm, rv, cq))
 
     curve_rows = []
     scatter_all: dict[int, tuple[list[str], list[float], list[float]]] = {K: ([], [], []) for K in K_GRID + [2000]}
@@ -66,7 +70,7 @@ def main() -> None:
     for raw_m, disp_m in MODELS_11:
         ct_fix = {(ct, K): [] for ct in COMMON_TYPES for K in (K_GRID + [2000] if ct == "alpha" else K_GRID)}
         ct_adp = {ct: [] for ct in COMMON_TYPES}
-        for si, qi, rmask, ref_ct, n_ref, Xr, Xr_sq, rm, rv, cq in split_meta:
+        for si, qi, rmask, ref_ct, n_ref, Xr, Xr_sq, ranks, tie_corr, rm, rv, cq in split_meta:
             ep = find_embedding(args.pancreas_emb_dir, raw_m, si + 1)
             if ep is None:
                 continue
@@ -75,14 +79,19 @@ def main() -> None:
             D, I = faiss_cosine_search(emb[rmask], emb[qi[cq]], max_k)
             q_cts = [str(all_ct[qi[li]]) for li in cq]
 
+            def _score_k(nbrs, cts_sub):
+                if args.deg_method == "wilcoxon":
+                    return batch_wilcoxon_variable_k(nbrs, ranks, tie_corr, gt_idx_map, cts_sub)
+                return batch_welch_variable_k(nbrs, Xr, Xr_sq, rm, rv, n_ref, gt_idx_map, cts_sub)
+
             adp_nbrs = [I[j, : (int(1000 - res["n_below_threshold"]) if res["status"] == "found" else 1000)] for j in range(len(q_cts)) for res in [local_window_boundary(D[j, :1000], width=10)]]
-            sc_adp = batch_welch_variable_k(adp_nbrs, Xr, Xr_sq, rm, rv, n_ref, gt_idx_map, q_cts)
+            sc_adp = _score_k(adp_nbrs, q_cts)
             for ct in COMMON_TYPES:
                 vs = [sc_adp[j][0] for j in range(len(q_cts)) if q_cts[j] == ct]
                 if vs: ct_adp[ct].append(float(np.mean(vs)))
 
             for K in K_GRID:
-                sc_k = batch_welch_variable_k([I[j, :K] for j in range(len(q_cts))], Xr, Xr_sq, rm, rv, n_ref, gt_idx_map, q_cts)
+                sc_k = _score_k([I[j, :K] for j in range(len(q_cts))], q_cts)
                 for j in range(len(q_cts)):
                     scatter_all[K][0].append(disp_m)
                     scatter_all[K][1].append(float(np.mean(ref_ct[I[j, :K]] == q_cts[j])))
@@ -93,7 +102,7 @@ def main() -> None:
 
             aj = [j for j in range(len(q_cts)) if q_cts[j] == "alpha"]
             if aj and max_k >= 2000:
-                sc_2k = batch_welch_variable_k([I[j, :2000] for j in aj], Xr, Xr_sq, rm, rv, n_ref, gt_idx_map, ["alpha"] * len(aj))
+                sc_2k = _score_k([I[j, :2000] for j in aj], ["alpha"] * len(aj))
                 ct_fix[("alpha", 2000)].append(float(np.mean([x[0] for x in sc_2k])))
                 for ia, j in enumerate(aj):
                     scatter_all[2000][0].append(disp_m)

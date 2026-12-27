@@ -53,7 +53,7 @@ plt.rcParams.update({
 
 from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
-BASE = os.environ.get("SCRET_AD_RESULTS_DIR", str(REPO_ROOT / "results/ad_public_validation"))
+BASE = os.environ.get("SCRET_AD_RESULTS_DIR", str(REPO_ROOT / "results/ad_validation"))
 VIS  = os.environ.get("SCRET_AD_VIS_DIR", f"{BASE}/vis_slices")
 OUT  = os.environ.get("SCRET_FIGURES_DIR", str(REPO_ROOT / "results/figures"))
 os.makedirs(OUT, exist_ok=True)

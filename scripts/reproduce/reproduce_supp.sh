@@ -38,6 +38,9 @@ echo "[Supp] Rendering S5 & S6 (correctness vs. batch diversity across 8 benchma
 "${PY}" "${S}/supp_s05_correctness_diversity.py" --out "${SUPP_OUT}/supp_s5_correctness_diversity.pdf"
 "${PY}" "${S}/supp_s06_correctness_diversity.py" --out "${SUPP_OUT}/supp_s6_correctness_diversity.pdf"
 
+echo "[Supp] Rendering S7 (pairwise cross-platform retrieval heatmaps on PBMC-Ding & Pancreas)..."
+"${PY}" "${S}/supp_s7_pairwise_platforms.py"     --out "${SUPP_OUT}/supp_s7_pairwise_platforms.pdf"
+
 echo "[Supp] Rendering S11, S12, S13 (K-sensitivity on PBMC, Arterial-Aorta, Cerebellum-dev)..."
 "${PY}" "${S}/supp_s11_pbmc_k_sensitivity.py"       --out "${SUPP_OUT}/supp_s11_pbmc_k_sensitivity.pdf"
 "${PY}" "${S}/supp_s12_aorta_k_sensitivity.py"      --out "${SUPP_OUT}/supp_s12_aorta_k_sensitivity.pdf"

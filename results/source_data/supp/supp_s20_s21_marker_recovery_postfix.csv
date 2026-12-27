@@ -1,6 +1,6 @@
 dataset,method,group,marker_recall,marker_precision,marker_f1,n_queries,retrieval_accuracy
 PBMC-Ding,CellBlast,TM,0.148849,0.088885,0.068787,1797,0.7809
-PBMC-Ding,CellFishing.jl,TM,0.163653,0.104914,0.076824,1797,0.8313
+PBMC-Ding,CellFishing.jl,TM,0.169003,0.106974,0.078436,1797,0.8313
 PBMC-Ding,CellPLM,FM,0.14156,0.084918,0.065011,1797,0.8267
 PBMC-Ding,Geneformer,FM,0.145625,0.090346,0.066478,1797,0.7765
 PBMC-Ding,LDVAE,TM,0.141662,0.086949,0.064949,1797,0.77

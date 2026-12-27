@@ -245,6 +245,9 @@ def run_gpu1_fast():
     import scvi
     from scimilarity import CellEmbedding, align_dataset
     from scimilarity.utils import lognorm_counts
+    _parent_r2 = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    if _parent_r2 not in sys.path:
+        sys.path.insert(0, _parent_r2)
     from run_scgpt_official_collator_all4 import prep_dataset, embed_official, load_scgpt_model
 
     device = torch.device("cuda")
@@ -378,6 +381,9 @@ def run_gpu1_fast():
 def run_gpu1_scgpt_ft(epochs=3, batch_size=64, lr=1e-4):
     """GPU 1: Task-specific Fine-tuned scGPT-human on FULL 500k ref x 180 classes (official DataCollator)."""
     from scgpt.data_collator import DataCollator
+    _parent_r2 = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    if _parent_r2 not in sys.path:
+        sys.path.insert(0, _parent_r2)
     from run_scgpt_official_collator_all4 import prep_dataset, load_scgpt_model
 
     device = torch.device("cuda")

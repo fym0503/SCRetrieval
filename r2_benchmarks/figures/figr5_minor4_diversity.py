@@ -3,7 +3,7 @@
 
 100% dedicated to Reviewer 1 Minor Comment #4 (Composite retrieval diversity vs.
 standalone alpha-NDCG@50 across ALL eight datasets in Main Figure 2a order).
-Runs directly out-of-the-box from ``results/source_data/major2/fig2_benchmark_8ds_12methods.csv``.
+Runs directly out-of-the-box from ``results/source_data/fig2/fig2_benchmark_8ds_12methods.csv``.
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CSV = Path(
     os.environ.get(
         "SCRET_MAJOR2_CSV",
-        str(REPO_ROOT / "results" / "source_data" / "major2" / "fig2_benchmark_8ds_12methods.csv"),
+        str(REPO_ROOT / "results" / "source_data" / "fig2" / "fig2_benchmark_8ds_12methods.csv"),
     )
 )
 DEFAULT_OUT = Path(os.environ.get("SCRET_FIGURES_DIR", str(REPO_ROOT / "results" / "figures"))) / "FigR_minor4_diversity_andcg.pdf"

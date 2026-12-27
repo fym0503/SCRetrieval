@@ -68,8 +68,8 @@ cd model_inference/scvi
 python train_scvi_paired.py \
   --input_adata ../../data/Arterial-Aortia/aorta_sc.h5ad \
   --pair_adata ../../data/Arterial-Aortia/aorta_st.h5ad \
-  --output_data ../../data/Arterial-Aortia/embeddings/scvi/sc_embeds.npy \
-  --output_pair_data ../../data/Arterial-Aortia/embeddings/scvi/st_embeds.npy
+  --output_data ../../data/Arterial-Aortia/embeddings/aorta_sc_scvi.npy \
+  --output_pair_data ../../data/Arterial-Aortia/embeddings/aorta_st_scvi.npy
 ```
 
 #### Special Case: `CellFishing.jl` (Julia 1.6.7)
@@ -83,15 +83,15 @@ cd model_inference/cellfishing
 julia run_cellfishing.jl \
   ../../data/Limb-Embryo/sc_hindlimb.h5ad \
   ../../data/Limb-Embryo/st_hindlimb.h5ad \
-  ../../data/Limb-Embryo/cellfishing/st_sc
+  ../../data/Limb-Embryo/cellfishing
 
 # 2. Export standard SCRetrieval ranked CSVs + complete reference_obs.csv
 python export_retrieval_csv.py \
-  --neighbors_tsv ../../data/Limb-Embryo/cellfishing/st_sc/neighbors_index_100.tsv \
+  --neighbors_tsv ../../data/Limb-Embryo/cellfishing/neighbors_index_100.tsv \
   --ref_adata ../../data/Limb-Embryo/sc_hindlimb.h5ad \
   --qry_adata ../../data/Limb-Embryo/st_hindlimb.h5ad \
   --obs cell_type,donor_id \
-  --output_dir ../../data/Limb-Embryo/cellfishing/st_sc
+  --output_dir ../../data/Limb-Embryo/cellfishing
 ```
 
 ### Step 2: Cell Retrieval

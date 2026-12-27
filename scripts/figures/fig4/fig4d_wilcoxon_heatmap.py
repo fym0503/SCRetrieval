@@ -68,7 +68,7 @@ def plot_fig4d(data_dir: Path, out_path: Path) -> Path:
             sym = sym_comb[i, j]
             if not sym:
                 continue
-            txt_col = "#FFFFFF" if p_comb[i, j] < 0.025 else "#1E293B"
+            txt_col = "#FFFFFF" if p_comb[i, j] < 0.015 else "#1E293B"
             ax.text(j, i, sym, ha="center", va="center", fontsize=6.4, color=txt_col)
 
     ax.plot([-0.5, n - 0.5], [-0.5, n - 0.5], color="#222222", lw=0.9)
@@ -92,12 +92,21 @@ def plot_fig4d(data_dir: Path, out_path: Path) -> Path:
         sp.set_visible(False)
 
     cb = fig.colorbar(im, ax=ax, shrink=0.58, pad=0.18, aspect=20)
-    cb.set_label("p-value", fontsize=8.2)
+    cb.set_label(r"$P$-value", fontsize=8.2)
     cb.set_ticks([0.01, 0.02, 0.03, 0.04, 0.05])
     cb.ax.invert_yaxis()
 
-    ax.set_title("PBMC (lower-left)  /  Pancreas (upper-right)", fontsize=8.8, pad=58)
-    fig.tight_layout()
+    ax.set_title("PBMC-Ding (lower-left)  /  Pancreas (upper-right)", fontsize=8.8, fontweight="normal", pad=58)
+    fig.text(
+        0.47,
+        0.01,
+        "* P < 0.05, ** P < 0.01 (two-sided paired Wilcoxon); arrows point toward the higher-median method",
+        ha="center",
+        va="bottom",
+        fontsize=6.5,
+        color="#475569",
+    )
+    fig.tight_layout(rect=[0.0, 0.035, 1.0, 1.0])
     return save_figure(fig, out_path)
 
 

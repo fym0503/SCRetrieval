@@ -72,16 +72,24 @@ def main() -> None:
             for cname, vs in acc.items():
                 rows.append({"dataset": "PBMC-Ding", "classifier": cname, "method": disp_m, "accuracy": round(float(np.mean(vs)), 4)})
 
-    for ds, rh, qh, re_d, qe_d in [
-        ("Arterial-Aorta", "Arterial-Aortia/aorta_sc.h5ad", "Arterial-Aortia/aorta_st.h5ad", "Arterial-Aortia/embeddings/sc", "Arterial-Aortia/embeddings/st"),
-        ("Cerebellum-dev", "Cerebellum-dev/human_cerebellum.h5ad", "Cerebellum-dev/mouse_cerebellum.h5ad", "Cerebellum-dev/embeddings/human", "Cerebellum-dev/embeddings/mouse"),
-    ]:
-        if not ((args.data_dir / rh).is_file() and (args.data_dir / qh).is_file()):
+    paired_specs = [
+        ("Arterial-Aorta", ["Arterial-Aorta", "Arterial-Aortia"], ["aorta_sc.h5ad"], ["aorta_st.h5ad"], "sc", "st"),
+        ("Cerebellum-dev", ["Cerebellum-dev"], ["human.h5ad", "human_cerebellum.h5ad"], ["mouse.h5ad", "mouse_cerebellum.h5ad"], "human", "mouse"),
+    ]
+    for ds, dir_cands, r_cands, q_cands, r_role, q_role in paired_specs:
+        droot = next((args.data_dir / d for d in dir_cands if (args.data_dir / d).is_dir()), None)
+        if droot is None:
             continue
-        r_ct = ad.read_h5ad(args.data_dir / rh).obs["cell_type"].astype(str).to_numpy()
-        q_ct = ad.read_h5ad(args.data_dir / qh).obs["cell_type"].astype(str).to_numpy()
+        rh = next((droot / f for f in r_cands if (droot / f).is_file()), None)
+        qh = next((droot / f for f in q_cands if (droot / f).is_file()), None)
+        if rh is None or qh is None:
+            continue
+        r_ct = ad.read_h5ad(rh).obs["cell_type"].astype(str).to_numpy()
+        q_ct = ad.read_h5ad(qh).obs["cell_type"].astype(str).to_numpy()
+        emb_root = droot / "embeddings"
         for raw_m, disp_m in MODELS_11:
-            rep, qep = find_embedding(args.data_dir / re_d, raw_m, 1), find_embedding(args.data_dir / qe_d, raw_m, 1)
+            rep = find_embedding(emb_root / r_role, raw_m, 1, role=r_role) or find_embedding(emb_root, raw_m, 1, role=r_role)
+            qep = find_embedding(emb_root / q_role, raw_m, 1, role=q_role) or find_embedding(emb_root, raw_m, 1, role=q_role)
             if rep and qep:
                 for cname, v in eval_split(np.load(rep), np.load(qep), r_ct, q_ct).items():
                     rows.append({"dataset": ds, "classifier": cname, "method": disp_m, "accuracy": round(v, 4)})

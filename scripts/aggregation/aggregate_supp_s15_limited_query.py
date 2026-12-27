@@ -21,8 +21,9 @@ import pandas as pd
 import scipy.sparse as sp
 
 from _marker_utils import (
-    MODELS_11, batch_welch_top100, faiss_cosine_search, find_embedding,
-    load_pancreas_markers, load_pbmc_markers, prep_norm_expr,
+    MODELS_11, batch_welch_top100, batch_wilcoxon_variable_k,
+    faiss_cosine_search, find_embedding, load_pancreas_markers,
+    load_pbmc_markers, precompute_wilcoxon_ranks, prep_norm_expr,
 )
 
 POOL_SIZES = [5, 10, 20, 50, 100, 200]
@@ -75,7 +76,7 @@ def eval_leiden_pool(
     return out
 
 
-def run_dataset(ds_name: str, h5_path: Path, splits_dir: Path, emb_dir: Path, ct_col: str, gene_col: str | None, n_splits: int, raw_mmap: dict[str, set[str]], n_reps: int = 6):
+def run_dataset(ds_name: str, h5_path: Path, splits_dir: Path, emb_dir: Path, ct_col: str, gene_col: str | None, n_splits: int, raw_mmap: dict[str, set[str]], n_reps: int = 6, deg_method: str = "wilcoxon"):
     adata = ad.read_h5ad(h5_path)
     cc = ct_col if ct_col in adata.obs.columns else "cell_type"
     all_ct = adata.obs[cc].astype(str).to_numpy()
@@ -122,9 +123,10 @@ def run_dataset(ds_name: str, h5_path: Path, splits_dir: Path, emb_dir: Path, ct
         rmask = np.ones(n_tot, dtype=bool); rmask[qi] = False
         ref_gidx = np.where(rmask)[0].astype(np.int32)
         Xq, Xq_sq = X_norm[qi], X_sq[qi]
+        ranks, tie_corr = precompute_wilcoxon_ranks(X_norm[rmask]) if deg_method == "wilcoxon" else (None, None)
         rm = ((sum_all - np.asarray(Xq.sum(axis=0)).ravel()) / len(ref_gidx)).astype(np.float32)
         rv = np.maximum(((sq_all - np.asarray(Xq_sq.sum(axis=0)).ravel()) / len(ref_gidx)) - rm.astype(np.float64) ** 2, 0.0).astype(np.float32)
-        cache[si] = (rmask, ref_gidx, rm, rv, Xq, Xq_sq, np.array(sorted(needed[si]), dtype=np.int32))
+        cache[si] = (rmask, ref_gidx, ranks, tie_corr, rm, rv, Xq, Xq_sq, np.array(sorted(needed[si]), dtype=np.int32))
 
     size_rows, div_rows = [], []
     for raw_m, disp_m in MODELS_11:
@@ -135,11 +137,15 @@ def run_dataset(ds_name: str, h5_path: Path, splits_dir: Path, emb_dir: Path, ct
             if ep is None:
                 continue
             emb = np.load(ep)
-            rmask, ref_gidx, rm, rv, Xq, Xq_sq, nd = cache[si]
+            rmask, ref_gidx, ranks, tie_corr, rm, rv, Xq, Xq_sq, nd = cache[si]
             q_emb, q_ct = emb[qi], all_ct[qi]
             _, I50 = faiss_cosine_search(emb[rmask], q_emb[nd], 50)
-            S = sp.csr_matrix((np.ones(len(nd) * 50, dtype=np.float32), (np.repeat(np.arange(len(nd)), 50), ref_gidx[I50.ravel()])), shape=(len(nd), n_tot))
-            ret_map = dict(zip(nd.tolist(), batch_welch_top100((S @ X_norm).toarray(), (S @ X_sq).toarray(), np.full(len(nd), 50.0, dtype=np.float32), rm, rv, len(ref_gidx), gt_idx_map, [str(q_ct[i]) for i in nd])))
+            if deg_method == "wilcoxon":
+                ret_scores = batch_wilcoxon_variable_k([I50[j, :50] for j in range(len(nd))], ranks, tie_corr, gt_idx_map, [str(q_ct[i]) for i in nd])
+            else:
+                S = sp.csr_matrix((np.ones(len(nd) * 50, dtype=np.float32), (np.repeat(np.arange(len(nd)), 50), ref_gidx[I50.ravel()])), shape=(len(nd), n_tot))
+                ret_scores = batch_welch_top100((S @ X_norm).toarray(), (S @ X_sq).toarray(), np.full(len(nd), 50.0, dtype=np.float32), rm, rv, len(ref_gidx), gt_idx_map, [str(q_ct[i]) for i in nd])
+            ret_map = dict(zip(nd.tolist(), ret_scores))
 
             for N in POOL_SIZES:
                 rf, pf, ff, rc, pc, fc = [], [], [], [], [], []
@@ -186,11 +192,13 @@ def main() -> None:
     p.add_argument("--pancreas-splits-dir", type=Path, required=True)
     p.add_argument("--pancreas-emb-dir", type=Path, required=True)
     p.add_argument("--cellmarker-xlsx", type=Path, required=True)
+    p.add_argument("--deg-method", choices=["wilcoxon", "welch"], default="wilcoxon",
+                   help="DEG engine (default: exact Scanpy Wilcoxon + BH-FDR < 0.05)")
     p.add_argument("--output-dir", type=Path, required=True)
     args = p.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    s1, d1 = run_dataset("PBMC", args.pbmc_h5ad, args.pbmc_splits_dir, args.pbmc_emb_dir, "CellType", "gene_name", 9, load_pbmc_markers(args.pbmc_marker_dir))
-    s2, d2 = run_dataset("Pancreas", args.pancreas_h5ad, args.pancreas_splits_dir, args.pancreas_emb_dir, "celltype", None, 4, load_pancreas_markers(args.cellmarker_xlsx))
+    s1, d1 = run_dataset("PBMC", args.pbmc_h5ad, args.pbmc_splits_dir, args.pbmc_emb_dir, "CellType", "gene_name", 9, load_pbmc_markers(args.pbmc_marker_dir), deg_method=args.deg_method)
+    s2, d2 = run_dataset("Pancreas", args.pancreas_h5ad, args.pancreas_splits_dir, args.pancreas_emb_dir, "celltype", None, 4, load_pancreas_markers(args.cellmarker_xlsx), deg_method=args.deg_method)
     pd.DataFrame(s1 + s2).to_csv(args.output_dir / "supp_s15_query_size.csv", index=False)
     pd.DataFrame(d1 + d2).to_csv(args.output_dir / "supp_s15_celltype_div.csv", index=False)
     print(f"Wrote S15 CSVs -> {args.output_dir}")

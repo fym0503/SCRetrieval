@@ -229,7 +229,10 @@
         "z_mwu_p_vs_none": 0.0009297473759789323
       }
     },
-    "abeta_gt5_vs_0_z_mwu_p": 8.39907139998462e-06
+    "abeta_gt5_vs_0_z_mwu_p": 8.39907139998462e-06,
+    "abeta_gt5_vs_0_dom_mwu_p": 1.8440735376625753e-06,
+    "abeta_gt5_vs_0_dadj_mwu_p": 0.00027911180053612287,
+    "abeta_gt5_vs_0_dadj_z_mwu_p": 0.000781437988445045
   },
   "cellplm": {
     "gm_gt_wm_10": 10,
@@ -453,7 +456,10 @@
         "z_mwu_p_vs_none": 3.0189243394111188e-06
       }
     },
-    "abeta_gt5_vs_0_z_mwu_p": 2.348099915949089e-06
+    "abeta_gt5_vs_0_z_mwu_p": 2.348099915949089e-06,
+    "abeta_gt5_vs_0_dom_mwu_p": 6.318441134695943e-06,
+    "abeta_gt5_vs_0_dadj_mwu_p": 0.00035954287924683714,
+    "abeta_gt5_vs_0_dadj_z_mwu_p": 0.00035051089291254827
   },
   "geneformer": {
     "gm_gt_wm_10": 9,
@@ -677,7 +683,10 @@
         "z_mwu_p_vs_none": 0.015303487039866568
       }
     },
-    "abeta_gt5_vs_0_z_mwu_p": 0.004030982141500592
+    "abeta_gt5_vs_0_z_mwu_p": 0.004030982141500592,
+    "abeta_gt5_vs_0_dom_mwu_p": 0.001407068919766272,
+    "abeta_gt5_vs_0_dadj_mwu_p": 0.28644459033563374,
+    "abeta_gt5_vs_0_dadj_z_mwu_p": 0.4469821299647063
   },
   "scgpt": {
     "gm_gt_wm_10": 0,
@@ -901,6 +910,9 @@
         "z_mwu_p_vs_none": 0.017834647364499003
       }
     },
-    "abeta_gt5_vs_0_z_mwu_p": 0.9835573371559647
+    "abeta_gt5_vs_0_z_mwu_p": 0.9835573371559647,
+    "abeta_gt5_vs_0_dom_mwu_p": 0.9491967464920632,
+    "abeta_gt5_vs_0_dadj_mwu_p": 0.7466861960578266,
+    "abeta_gt5_vs_0_dadj_z_mwu_p": 0.6994412314369443
   }
 }

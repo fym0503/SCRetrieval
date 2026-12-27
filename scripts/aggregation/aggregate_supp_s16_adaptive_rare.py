@@ -19,8 +19,9 @@ import numpy as np
 import pandas as pd
 
 from _marker_utils import (
-    MODELS_11, batch_welch_variable_k, faiss_cosine_search, find_embedding,
-    load_pancreas_markers, prep_norm_expr,
+    MODELS_11, batch_welch_variable_k, batch_wilcoxon_variable_k,
+    faiss_cosine_search, find_embedding, load_cellfishing_neighbors,
+    load_pancreas_markers, precompute_wilcoxon_ranks, prep_norm_expr,
 )
 from local_window_adaptive import local_window_boundary
 
@@ -32,6 +33,8 @@ def main() -> None:
     p.add_argument("--pancreas-emb-dir", type=Path, required=True)
     p.add_argument("--cellmarker-xlsx", type=Path, required=True)
     p.add_argument("--cellfishing-dir", type=Path, default=None, help="Optional dir with pan_s{1..4}_{idx,sim}.tsv")
+    p.add_argument("--deg-method", choices=["wilcoxon", "welch"], default="wilcoxon",
+                   help="DEG engine (default: exact Scanpy Wilcoxon + BH-FDR < 0.05)")
     p.add_argument("--output-dir", type=Path, required=True)
     args = p.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -39,6 +42,7 @@ def main() -> None:
     adata = ad.read_h5ad(args.pancreas_h5ad)
     all_ct = adata.obs["celltype"].astype(str).to_numpy()
     all_tech = adata.obs["tech"].astype(str).to_numpy()
+    all_bc = adata.obs_names.astype(str).to_numpy()
     X_norm, gnames = prep_norm_expr(adata)
     X_sq = X_norm.copy(); X_sq.data **= 2
     g_to_i = {g: i for i, g in enumerate(gnames)}
@@ -64,29 +68,35 @@ def main() -> None:
                 rare_types.add(c)
             comp_rows.append({"celltype": c, "excluded_platform": tech, "split": si + 1, "ref_count": cnt, "ref_total": n_ref, "ref_pct": round(100.0 * frac, 4), "category": cat})
         Xr, Xr_sq = X_norm[rmask], X_sq[rmask]
+        ranks, tie_corr = precompute_wilcoxon_ranks(Xr) if args.deg_method == "wilcoxon" else (None, None)
         rm = np.asarray(Xr.mean(axis=0)).ravel().astype(np.float32)
         rv = np.maximum(np.asarray(Xr_sq.mean(axis=0)).ravel().astype(np.float32) - rm * rm, 0.0)
         rare_local = np.array([li for li, g in enumerate(qi) if (all_ct[g] in rare_types and all_ct[g] in gt_idx_map)], dtype=np.int32)
-        split_meta.append((si, tech, qi, rmask, ref_ct, n_ref, Xr, Xr_sq, rm, rv, rare_local))
+        split_meta.append((si, tech, qi, rmask, ref_ct, n_ref, Xr, Xr_sq, ranks, tie_corr, rm, rv, rare_local))
 
     ord_c = {"R": 0, "M": 1, "C": 2}
     for r in comp_rows:
         r["label_tag"] = "[" + "/".join(sorted(type_cats[r["celltype"]], key=ord_c.get)) + "]"
     pd.DataFrame(comp_rows).to_csv(args.output_dir / "supp_s16a_ref_composition.csv", index=False)
 
-    total_rare = sum(len(x[10]) for x in split_meta)
+    total_rare = sum(len(x[12]) for x in split_meta)
     models = list(MODELS_11) + ([("cellfishing", "CellFishing.jl")] if args.cellfishing_dir else [])
     rare_rows, ex_rows = [], []
 
     for raw_m, disp_m in models:
         plat_sc = {"Fixed Top50": [], "Adaptive": []}
-        for si, tech, qi, rmask, ref_ct, n_ref, Xr, Xr_sq, rm, rv, rq in split_meta:
+        for si, tech, qi, rmask, ref_ct, n_ref, Xr, Xr_sq, ranks, tie_corr, rm, rv, rq in split_meta:
             if len(rq) == 0:
                 continue
             q_cts = [str(all_ct[qi[li]]) for li in rq]
             if raw_m == "cellfishing" and args.cellfishing_dir:
-                I50 = pd.read_csv(args.cellfishing_dir / f"pan_s{si + 1}_idx.tsv", sep="\t").iloc[:, 1:51].to_numpy(dtype=np.int32)
-                D50 = pd.read_csv(args.cellfishing_dir / f"pan_s{si + 1}_sim.tsv", sep="\t").iloc[:, 1:51].to_numpy(dtype=np.float64)
+                I50_full = load_cellfishing_neighbors(
+                    args.cellfishing_dir / f"pan_s{si + 1}_idx.tsv",
+                    ref_barcodes=all_bc[rmask], k=50, query_barcodes=all_bc[qi],
+                )
+                D50_full = pd.read_csv(args.cellfishing_dir / f"pan_s{si + 1}_sim.tsv", sep="\t").iloc[:, 1:51].to_numpy(dtype=np.float64)
+                I50 = I50_full[rq] if len(I50_full) == len(qi) else I50_full[: len(rq)]
+                D50 = D50_full[rq] if len(D50_full) == len(qi) else D50_full[: len(rq)]
             else:
                 ep = find_embedding(args.pancreas_emb_dir, raw_m, si + 1)
                 if ep is None:
@@ -101,8 +111,12 @@ def main() -> None:
                 adp_info.append(res)
                 adp_nbrs.append(I50[j, : res["keep"]])
 
-            sc_fix = batch_welch_variable_k([I50[j, :50] for j in range(len(rq))], Xr, Xr_sq, rm, rv, n_ref, gt_idx_map, q_cts)
-            sc_adp = batch_welch_variable_k(adp_nbrs, Xr, Xr_sq, rm, rv, n_ref, gt_idx_map, q_cts)
+            if args.deg_method == "wilcoxon":
+                sc_fix = batch_wilcoxon_variable_k([I50[j, :50] for j in range(len(rq))], ranks, tie_corr, gt_idx_map, q_cts)
+                sc_adp = batch_wilcoxon_variable_k(adp_nbrs, ranks, tie_corr, gt_idx_map, q_cts)
+            else:
+                sc_fix = batch_welch_variable_k([I50[j, :50] for j in range(len(rq))], Xr, Xr_sq, rm, rv, n_ref, gt_idx_map, q_cts)
+                sc_adp = batch_welch_variable_k(adp_nbrs, Xr, Xr_sq, rm, rv, n_ref, gt_idx_map, q_cts)
             plat_sc["Fixed Top50"].append(tuple(float(np.mean([x[k] for x in sc_fix])) for k in range(3)))
             plat_sc["Adaptive"].append(tuple(float(np.mean([x[k] for x in sc_adp])) for k in range(3)))
 

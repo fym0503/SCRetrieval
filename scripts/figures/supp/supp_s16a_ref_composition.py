@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from _style import DEFAULT_OUT_DIR, SOURCE_DATA_DIR, apply_nature_style, save_figure
 
 PLAT_COLORS = {"celseq": "#2B5B84", "celseq2": "#5BA3C9", "fluidigmc1": "#D98A4E", "smartseq2": "#2E7D6F"}
+PLAT_DISPLAY = {"celseq": "CEL-Seq", "celseq2": "CEL-Seq2", "fluidigmc1": "Fluidigm C1", "smartseq2": "Smart-seq2"}
 
 
 def plot_s16a(df: pd.DataFrame, out_path: Path) -> Path:
@@ -27,13 +28,13 @@ def plot_s16a(df: pd.DataFrame, out_path: Path) -> Path:
     for pi, pl in enumerate(["celseq", "celseq2", "fluidigmc1", "smartseq2"]):
         sub = df[df["excluded_platform"] == pl].set_index("celltype")
         vals = [max(float(sub.loc[ct, "ref_count"]), 0.8) if ct in sub.index else 0.8 for ct in ct_order]
-        ax.barh(y_base + (pi - 1.5) * bar_h, vals, height=bar_h * 0.92, color=PLAT_COLORS[pl], edgecolor="#1F2933", lw=0.25, alpha=0.88, label=pl)
+        ax.barh(y_base + (pi - 1.5) * bar_h, vals, height=bar_h * 0.92, color=PLAT_COLORS[pl], edgecolor="#1F2933", lw=0.25, alpha=0.88, label=PLAT_DISPLAY[pl])
 
     ax.set_xscale("log"); ax.set_xlim(1, 3500)
     ax.set_yticks(y_base)
     ax.set_yticklabels([f"{ct.replace('_', ' ')} {tags[ct]}" for ct in ct_order], fontsize=7.2)
     ax.set_xlabel("Reference cells (log scale)", fontsize=8.0)
-    ax.set_title("Supplementary Figure 16a: Pancreas Reference Composition", fontsize=9.2, fontweight="bold", loc="left", pad=8)
+    ax.set_title("Pancreas Reference Composition", fontsize=9.2, fontweight="normal", loc="left", pad=8)
     ax.grid(axis="x", ls=":", alpha=0.35)
     ax.legend(title="Excluded query platform", title_fontsize=7.0, fontsize=6.8, loc="lower right", frameon=True, framealpha=0.92)
     fig.tight_layout()

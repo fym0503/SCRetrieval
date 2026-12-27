@@ -7,10 +7,17 @@ DATA_ROOT = os.environ.get("SCRET_DATA_DIR", os.path.join(REPO_ROOT, "data"))
 MODELS_ROOT = os.environ.get("SCRET_MODELS_DIR", os.path.join(REPO_ROOT, "models"))
 OUT = os.environ.get("SCRET_MERFISH_DIR", os.path.join(DATA_ROOT, "merfish_control"))
 MER_H5 = os.environ.get("SCRET_MERFISH_H5AD", os.path.join(OUT, "X5704ADHC.h5ad"))
+if not os.path.exists(MER_H5) and os.path.exists(os.path.join(OUT, "ADHC1_MERFISH.h5ad")):
+    MER_H5 = os.path.join(OUT, "ADHC1_MERFISH.h5ad")
 SCIM_DIR = os.environ.get("SCIMILARITY_MODEL_DIR", os.path.join(MODELS_ROOT, "scimilarity", "annotation_model_v1"))
 SCGPT_REPO_DIR = os.environ.get("SCGPT_REPO_DIR", os.path.join(MODELS_ROOT, "scGPT"))
 SCGPT_CKPT_DIR = os.environ.get("SCGPT_CKPT_DIR", os.path.join(MODELS_ROOT, "scGPT-human"))
 GF_V1_DIR = os.environ.get("GENEFORMER_V1_DIR", os.path.join(MODELS_ROOT, "gf_v1_12L_30M"))
+if not os.path.exists(os.path.join(GF_V1_DIR, "gene_median_dictionary_gc30M.pkl")):
+    for _sub in ("gf-12L-30M-i2048", "Geneformer-V1-10M"):
+        if os.path.exists(os.path.join(GF_V1_DIR, _sub, "gene_median_dictionary_gc30M.pkl")):
+            GF_V1_DIR = os.path.join(GF_V1_DIR, _sub)
+            break
 sys.path.insert(0, os.path.join(REPO_ROOT, "quantitative_metrics"))
 
 t0 = time.time()
@@ -22,6 +29,7 @@ pad_id = tok_dict["<pad>"]
 allowed = set(med_dict.keys()) & set(tok_dict.keys())
 
 ref_100k = ad.read_h5ad(f"{OUT}/ref_100k_stratified.h5ad")
+inh_25k = ad.read_h5ad(f"{OUT}/sc_inhouse_25k.h5ad")
 mer = ad.read_h5ad(MER_H5)
 shared_291 = set(json.load(open(f"{OUT}/meta_100k.json"))["shared_291"])
 
@@ -36,6 +44,7 @@ def mask_to_291(a):
     return a[:, m].copy()
 
 ref_291 = mask_to_291(ref_100k)
+inh_291 = mask_to_291(inh_25k)
 mer_291 = mask_to_291(mer)
 
 def tokenize_anndata(a, tag):
@@ -74,5 +83,14 @@ def tokenize_anndata(a, tag):
     print(f"  [GF tok {tag:12s}] n={n:6d}, matched_ensg={len(kept_ensg):3d}, med_len={int(np.median(lens)):3d}, max={int(lens.max()):3d} ({time.time()-ts:.1f}s)", flush=True)
 
 tokenize_anndata(ref_291, "ref100k_291g")
+tokenize_anndata(inh_291, "inh_291g")
 tokenize_anndata(mer_291, "merfish_291g")
+tokenize_anndata(mer, "merfish")
+np.savez(
+    f"{OUT}/gf_labels.npz",
+    ref100k_ct=ref_100k.obs["celltype"].astype(str).to_numpy(),
+    ref100k_st=ref_100k.obs["Study"].astype(str).to_numpy(),
+    q_inh_ct=inh_25k.obs["celltype"].astype(str).to_numpy(),
+    q_mer_ct=mer.obs["celltype"].astype(str).to_numpy(),
+)
 print(f"[SYM291 GF TOK DONE] {time.time()-t0:.1f}s", flush=True)

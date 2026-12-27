@@ -47,30 +47,39 @@ def plot_merfish_control(csv_path: Path, out_path: Path) -> Path:
         axes = [axes]
 
     handles_lbls = None
-    for ax, stg in zip(axes, settings):
+    letters = "abcdef"
+    for p_idx, (ax, stg) in enumerate(zip(axes, settings)):
         sub = df[df["setting"] == stg]
         models = sub.groupby("model")["Acc_Composite"].max().sort_values(ascending=False).index.tolist()
         x = np.arange(len(models))
-        w = 0.25
-        for idx, (lbl, conds, col) in enumerate(COND_BUCKETS):
+        # Determine which condition buckets actually have values in this setting (avoids empty bar gap on Sym291)
+        active_buckets = [
+            (lbl, conds, col)
+            for (lbl, conds, col) in COND_BUCKETS
+            if sub["query_condition"].isin(conds).any()
+        ]
+        n_b = len(active_buckets)
+        w = 0.25 if n_b == 3 else 0.30
+        offsets = (np.arange(n_b) - (n_b - 1) / 2.0) * w
+        for offset, (lbl, conds, col) in zip(offsets, active_buckets):
             vals = []
             for m in models:
                 row = sub[(sub["model"] == m) & (sub["query_condition"].isin(conds))]
                 vals.append(float(row["Acc_Composite"].iloc[0]) if len(row) else np.nan)
-            ax.bar(x + (idx - 1) * w, vals, width=w, color=col, edgecolor="#1F2933", lw=0.4, label=lbl)
-        if handles_lbls is None:
+            ax.bar(x + offset, vals, width=w, color=col, edgecolor="#1F2933", lw=0.4, label=lbl)
+        if handles_lbls is None and n_b == len(COND_BUCKETS):
             handles_lbls = ax.get_legend_handles_labels()
         ax.set_xticks(x)
         ax.set_xticklabels(models, rotation=28, ha="right", fontsize=7.0)
         ax.set_xlim(-0.55, len(models) - 0.45)
         ax.set_ylim(0, 1.06)
-        ax.set_title(SETTING_TITLES.get(stg, stg.replace("_", " ")), fontsize=8.3, fontweight="bold")
+        ax.set_title(SETTING_TITLES.get(stg, stg.replace("_", " ")), fontsize=8.3, fontweight="normal", pad=8)
+        ax.text(-0.02, 1.05, letters[p_idx], transform=ax.transAxes, fontsize=10.5, fontweight="bold", ha="right")
         ax.grid(axis="y", linestyle=":", alpha=0.35)
     axes[0].set_ylabel("Retrieval Accuracy Composite")
     if handles_lbls:
-        fig.legend(*handles_lbls, loc="upper center", bbox_to_anchor=(0.52, 0.91), ncol=3, frameon=False, fontsize=7.4)
-    fig.suptitle("R2 Supplementary Figure (Fig R5): Targeted 291-Gene Panel vs. Cross-Modality Shift", fontsize=9.5, fontweight="bold", y=0.98)
-    fig.subplots_adjust(wspace=0.14, top=0.77, bottom=0.23, left=0.06, right=0.985)
+        fig.legend(*handles_lbls, loc="upper center", bbox_to_anchor=(0.52, 0.96), ncol=3, frameon=False, fontsize=7.6)
+    fig.subplots_adjust(wspace=0.16, top=0.80, bottom=0.23, left=0.06, right=0.985)
     return save_figure(fig, out_path)
 
 

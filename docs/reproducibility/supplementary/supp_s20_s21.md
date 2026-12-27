@@ -1,6 +1,6 @@
-# Supplementary Figures S20–S21: Multi-Dataset Marker Recovery (R2 Post-Fix)
+# Supplementary Figures S20–S21: Multi-Dataset Marker Recovery
 
-CellMarker 2.0 Top-100 marker recall across Pancreas, Arterial-RCA, Arterial-Aorta, and Limb-Embryo (S20) and retrieval-accuracy vs. marker-recovery correlations (S21) using R2 post-fix retrieval results.
+CellMarker 2.0 Top-100 marker recall across Pancreas, Arterial-RCA, Arterial-Aorta, and Limb-Embryo (S20) and retrieval-accuracy vs. marker-recovery correlations across all 5 datasets (S21), using the exact Scanpy Wilcoxon rank-sum + BH-FDR < 0.05 engine and unified PBMC-Ding `CellFishing.jl` metrics (`0.169003`, matching Main Figure 3b/c and S18–S19).
 
 ## Reproduced Output
 

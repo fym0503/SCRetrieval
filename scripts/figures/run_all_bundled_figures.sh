@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce all 22 main-figure quantitative subpanels backed by bundled source data.
+# Reproduce all 23 main-figure quantitative subpanels backed by bundled source data.
 # Usage:
 #   bash scripts/figures/run_all_bundled_figures.sh [OUTPUT_DIR]
 set -euo pipefail
@@ -17,10 +17,11 @@ echo "Running all bundled per-subpanel main-figure scripts -> ${OUT_DIR}"
 "${PY}" "${REPO_ROOT}/scripts/figures/fig2/fig2a_dataset_bars.py" --out "${OUT_DIR}/fig2/fig2a_dataset_bars.pdf"
 "${PY}" "${REPO_ROOT}/scripts/figures/fig2/fig2b_overall_boxplots.py" --out "${OUT_DIR}/fig2/fig2b_overall_boxplots.pdf"
 
-# Figure 3 (3b, 3c, 3d) -- 3e requires PBMC DEG frequency CSVs from DE_genes_plots.ipynb
+# Figure 3 (3b, 3c, 3d, 3e)
 "${PY}" "${REPO_ROOT}/scripts/figures/fig3/fig3b_top100_recall.py" --out "${OUT_DIR}/fig3/fig3b_top100_recall.pdf"
 "${PY}" "${REPO_ROOT}/scripts/figures/fig3/fig3c_critical_difference.py" --out "${OUT_DIR}/fig3/fig3c_critical_difference.pdf"
 "${PY}" "${REPO_ROOT}/scripts/figures/fig3/fig3d_consistency_heatmap.py" --out "${OUT_DIR}/fig3/fig3d_consistency_heatmap.pdf"
+"${PY}" "${REPO_ROOT}/scripts/figures/fig3/fig3e_deg_proportions.py" --out "${OUT_DIR}/fig3/fig3e_deg_proportions.pdf"
 
 # Figure 4 (4c, 4d)
 "${PY}" "${REPO_ROOT}/scripts/figures/fig4/fig4c_auroc_benchmarks.py" --out "${OUT_DIR}/fig4/fig4c_auroc_benchmarks.pdf"
@@ -45,4 +46,4 @@ echo "Running all bundled per-subpanel main-figure scripts -> ${OUT_DIR}"
 "${PY}" "${REPO_ROOT}/scripts/figures/fig6/fig6h_novel_volcano.py" --out "${OUT_DIR}/fig6/fig6h_novel_volcano.pdf"
 "${PY}" "${REPO_ROOT}/scripts/figures/fig6/fig6i_novel_pathways.py" --out "${OUT_DIR}/fig6/fig6i_novel_pathways.pdf"
 
-echo "Completed all 22 bundled main-figure subpanels successfully!"
+echo "Completed all 23 bundled main-figure subpanels successfully!"

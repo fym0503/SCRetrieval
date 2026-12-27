@@ -13,6 +13,11 @@ SCIM_DIR = os.environ.get("SCIMILARITY_MODEL_DIR", os.path.join(MODELS_ROOT, "sc
 SCGPT_REPO_DIR = os.environ.get("SCGPT_REPO_DIR", os.path.join(MODELS_ROOT, "scGPT"))
 SCGPT_CKPT_DIR = os.environ.get("SCGPT_CKPT_DIR", os.path.join(MODELS_ROOT, "scGPT-human"))
 GF_V1_DIR = os.environ.get("GENEFORMER_V1_DIR", os.path.join(MODELS_ROOT, "gf_v1_12L_30M"))
+if not os.path.exists(os.path.join(GF_V1_DIR, "config.json")):
+    for _sub in ("gf-12L-30M-i2048", "Geneformer-V1-10M"):
+        if os.path.exists(os.path.join(GF_V1_DIR, _sub, "config.json")):
+            GF_V1_DIR = os.path.join(GF_V1_DIR, _sub)
+            break
 sys.path.insert(0, os.path.join(REPO_ROOT, "quantitative_metrics"))
 
 from metrics import evaluate_ranked_results

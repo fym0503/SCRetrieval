@@ -376,11 +376,16 @@ def main():
 
     if args.verify_against and args.verify_against.exists() and len(out_df):
         ref_df = pd.read_csv(args.verify_against)
-        acc_col = "r2_accuracy_composite" if "r2_accuracy_composite" in ref_df.columns else "pdf_acc"
-        merged = out_df.merge(ref_df, on=["dataset", "method"], how="inner")
+        merged = out_df.merge(ref_df, on=["dataset", "method"], how="inner", suffixes=("_repro", "_ref"))
         if len(merged):
-            diff = (merged["accuracy_composite"] - merged[acc_col]).abs()
-            print(f"Parity check against {args.verify_against.name} ({len(merged)} rows): max|dAcc|={diff.max():.4f}, median|dAcc|={diff.median():.4f}")
+            repro_col = "accuracy_composite_repro" if "accuracy_composite_repro" in merged.columns else "accuracy_composite"
+            ref_col = next(
+                (c for c in ("accuracy_composite_ref", "r2_accuracy_composite", "pdf_acc") if c in merged.columns),
+                None,
+            )
+            if ref_col is not None:
+                diff = (merged[repro_col] - merged[ref_col]).abs()
+                print(f"Parity check against {args.verify_against.name} ({len(merged)} rows): max|dAcc|={diff.max():.4f}, median|dAcc|={diff.median():.4f}")
 
 
 if __name__ == "__main__":

@@ -112,7 +112,7 @@ def build_s1_pfc_all39():
     ]
 
     fig = plt.figure(figsize=(7.50, 8.65), dpi=300, facecolor="white")
-    fig.text(0.015, 0.985, "Complete Human PFC Visium gallery (GSE233208; all 39 sections across 32 donors)",
+    fig.text(0.015, 0.985, "Complete Human PFC Visium gallery (GSE233208; all 39 sections across 39 donors)",
              fontsize=9.6, fontweight="normal", ha="left", va="top", color="#111111")
 
     gs = gridspec.GridSpec(5, 8, left=0.055, right=0.988, top=0.942, bottom=0.088, wspace=0.06, hspace=0.22)

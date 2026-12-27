@@ -84,7 +84,9 @@ for m in ["scimilarity", "cellplm", "geneformer", "scgpt"]:
 
     ag = df[(df["diagnosis"] == "AD") & (~df["is_WM"])].copy()
     ag["sl_dom"] = ag["sample_id"].astype(str) + "__" + ag["BayesSpace_harmony_k07"].astype(str)
-    ag["sim_dom"] = ag["sim_h"] - ag.groupby("sl_dom")["sim_h"].transform("mean")
+    ag_grp = ag.groupby("sl_dom")["sim_h"]
+    ag["sim_dom"] = ag["sim_h"] - ag_grp.transform("mean")
+    ag["sim_z"] = ag["sim_dom"] / ag_grp.transform("std").replace(0, np.nan)
     ag["frac_dom"] = ag["frac_ad"] - ag.groupby("sl_dom")["frac_ad"].transform("mean")
     ag["pig_dom"] = ag["mod_PIG"] - ag.groupby("sl_dom")["mod_PIG"].transform("mean")
     ag["log_umi"] = np.log1p(ag["sum_umi"].astype(float))
@@ -99,6 +101,16 @@ for m in ["scimilarity", "cellplm", "geneformer", "scgpt"]:
     y_s = dm_f["sim_h"].to_numpy(float)
     valid["sim_dadj"] = y_s - Xd @ np.linalg.lstsq(Xd, y_s, rcond=None)[0]
     valid["sim_fadj"] = y_s - Xf @ np.linalg.lstsq(Xf, y_s, rcond=None)[0]
+    v_grp_d = valid.groupby("sl_dom")["sim_dadj"]
+    valid["sim_dadj_z"] = (valid["sim_dadj"] - v_grp_d.transform("mean")) / v_grp_d.transform("std").replace(0, np.nan)
+
+    # Two-sided Mann-Whitney U tests comparing high-plaque (>5% Abeta) vs unstained (0%) AD GM spots
+    m0_all, m5_all = (ag["PAbeta"] == 0), (ag["PAbeta"] > 0.05)
+    m0_val, m5_val = (valid["PAbeta"] == 0), (valid["PAbeta"] > 0.05)
+    abeta_gt5_z_p = float(mannwhitneyu(ag.loc[m5_all, "sim_z"].dropna(), ag.loc[m0_all, "sim_z"].dropna(), alternative="two-sided").pvalue)
+    abeta_gt5_dom_p = float(mannwhitneyu(ag.loc[m5_all, "sim_dom"], ag.loc[m0_all, "sim_dom"], alternative="two-sided").pvalue)
+    abeta_gt5_dadj_p = float(mannwhitneyu(valid.loc[m5_val, "sim_dadj"], valid.loc[m0_val, "sim_dadj"], alternative="two-sided").pvalue)
+    abeta_gt5_dadj_z_p = float(mannwhitneyu(valid.loc[m5_val, "sim_dadj_z"].dropna(), valid.loc[m0_val, "sim_dadj_z"].dropna(), alternative="two-sided").pvalue)
 
     # Proper correlations vs raw non-demeaned zero-inflated PAbeta/PpTau
     r_ab_dom, p_ab_dom = spearmanr(valid["sim_dom"], valid["PAbeta"])
@@ -190,6 +202,10 @@ for m in ["scimilarity", "cellplm", "geneformer", "scgpt"]:
         "path_groups": pg_stats,
         "within_slide_ad_lt_ctrl": ws_str,
         "slide_pairs": slide_pairs,
+        "abeta_gt5_vs_0_z_mwu_p": abeta_gt5_z_p,
+        "abeta_gt5_vs_0_dom_mwu_p": abeta_gt5_dom_p,
+        "abeta_gt5_vs_0_dadj_mwu_p": abeta_gt5_dadj_p,
+        "abeta_gt5_vs_0_dadj_z_mwu_p": abeta_gt5_dadj_z_p,
     }
     print(f"\n*** {m.upper()} (GM>WM {gm_gt}/10 | depth rho={r_depth:+.3f} | within-slide AD<Ctrl {ws_str}) ***")
     print(f"  sim_dom vs PIG    : rho={r_pig_dom:+.4f} (P={p_pig_dom:.2e})")

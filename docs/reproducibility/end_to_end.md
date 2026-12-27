@@ -28,7 +28,7 @@ conda activate scretrieval-eval
 # 2. Run all automated unit & integrity tests (~1.5s)
 python -m unittest discover -s tests -v
 
-# 3. Reproduce Main Figures 2–6 (23 bundled subpanels) + all 32 Supplementary Figures (~50s)
+# 3. Reproduce Main Figures 2–6 (23 bundled subpanels) + all 38 Supplementary Figure panels (~50s)
 bash scripts/reproduce/reproduce_all.sh --mode fast --out-dir ./results/figures
 ```
 :::
@@ -51,7 +51,7 @@ bash scripts/reproduce/reproduce_fig4.sh --mode full --out-dir ./results/figures
 bash scripts/reproduce/reproduce_fig5.sh --mode full --data-dir ./data --out-dir ./results/figures
 bash scripts/reproduce/reproduce_fig6.sh --mode full --shared-dir ./in_house_data/shared_data --out-dir ./results/figures
 
-# Step 4. All 32 Supplementary Figures (S1–S6, S11–S21, S23, S27–S33, S39–S40, R2 & Extended Figs)
+# Step 4. All 38 Supplementary Figure panels (S1–S7, S11–S21, S23, S27–S33, S39–S40, R2 & Extended Figs)
 bash scripts/reproduce/reproduce_supp.sh --out-dir ./results/figures
 ```
 :::
@@ -80,27 +80,27 @@ To regenerate embeddings from raw `.h5ad` expression matrices for traditional ba
 python model_inference/scvi/train_scvi_paired.py \
   --input_adata data/Arterial-Aortia/aorta_sc.h5ad \
   --pair_adata data/Arterial-Aortia/aorta_st.h5ad \
-  --output_data data/Arterial-Aortia/embeddings/scvi/sc_embeds.npy \
-  --output_pair_data data/Arterial-Aortia/embeddings/scvi/st_embeds.npy
+  --output_data data/Arterial-Aortia/embeddings/aorta_sc_scvi.npy \
+  --output_pair_data data/Arterial-Aortia/embeddings/aorta_st_scvi.npy
 
 python model_inference/linearscvi/train_linearscvi_paired.py \
   --input_adata data/Arterial-Aortia/aorta_sc.h5ad \
   --pair_adata data/Arterial-Aortia/aorta_st.h5ad \
-  --output_data data/Arterial-Aortia/embeddings/linearscvi/sc_embeds.npy \
-  --output_pair_data data/Arterial-Aortia/embeddings/linearscvi/st_embeds.npy
+  --output_data data/Arterial-Aortia/embeddings/aorta_sc_linearscvi.npy \
+  --output_pair_data data/Arterial-Aortia/embeddings/aorta_st_linearscvi.npy
 
 # CellFishing.jl (Julia 1.6.7 / env7) + export to standard ranked CSVs
 julia model_inference/cellfishing/run_cellfishing.jl \
   data/Limb-Embryo/sc_hindlimb.h5ad \
   data/Limb-Embryo/st_hindlimb.h5ad \
-  data/Limb-Embryo/cellfishing/st_sc
+  data/Limb-Embryo/cellfishing
 
 python model_inference/cellfishing/export_retrieval_csv.py \
-  --neighbors_tsv data/Limb-Embryo/cellfishing/st_sc/neighbors_index_100.tsv \
+  --neighbors_tsv data/Limb-Embryo/cellfishing/neighbors_index_100.tsv \
   --ref_adata data/Limb-Embryo/sc_hindlimb.h5ad \
   --qry_adata data/Limb-Embryo/st_hindlimb.h5ad \
   --obs cell_type,donor_id \
-  --output_dir data/Limb-Embryo/cellfishing/st_sc
+  --output_dir data/Limb-Embryo/cellfishing
 ```
 
 ---

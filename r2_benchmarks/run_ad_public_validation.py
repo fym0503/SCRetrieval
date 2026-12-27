@@ -34,7 +34,7 @@ AD_DATA_DIR = os.environ.get("SCRET_AD_DATA_DIR", os.path.join(DATA_ROOT, "ad_va
 MODEL_DIR = os.environ.get("SCIMILARITY_MODEL_DIR", os.path.join(MODELS_ROOT, "scimilarity", "annotation_model_v1"))
 REF_EMB_PATH = os.environ.get("SCRET_AD_REF_EMB", os.path.join(AD_DATA_DIR, "scimilarity_ref_embeds.npy"))
 REF_OBS_PATH = os.environ.get("SCRET_AD_REF_OBS", os.path.join(AD_DATA_DIR, "combined_reference_obs.csv.gz"))
-OUT_DIR = os.environ.get("SCRET_AD_BASE_RES_DIR", os.path.join(RESULTS_ROOT, "ad_validation", "results"))
+OUT_DIR = os.environ.get("SCRET_AD_RESULTS_DIR", os.path.join(RESULTS_ROOT, "ad_validation"))
 os.makedirs(OUT_DIR, exist_ok=True)
 
 # Published AD pathology signatures (Chen et al. Cell 2020 PIG; Keren-Shaul et al. Cell 2017 DAM; Habib et al. Nat Neurosci 2020 DAA)

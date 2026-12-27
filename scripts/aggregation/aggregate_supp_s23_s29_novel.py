@@ -145,11 +145,14 @@ def run_primary_novel(novel_dir: Path, out_dir: Path) -> None:
                 m_f10 = binary_metrics(y_novel, scores, cut_f10)
                 w = max(5, int(round(0.05 * len(scores))))
                 res_adp = adaptive_novel_threshold(scores, window_size=w)
-                m_adp = binary_metrics(y_novel, scores, float(res_adp["threshold"]))
-                for mode, m in (("fixed_ratio", m_f10), ("adaptive", m_adp)):
+                cut_adp = float(res_adp["threshold"])
+                m_adp = binary_metrics(y_novel, scores, cut_adp)
+                for mode, cut_v, m in (("fixed_ratio", cut_f10, m_f10), ("adaptive", cut_adp, m_adp)):
                     adapt_rows.append({
                         "dataset": ds, "model": disp_m, "held_out_type": row.held_out_type,
-                        "method": mode, "precision": m["precision"], "recall": m["recall"], "f1": m["f1"],
+                        "experiment_id": eid, "method": mode, "threshold": cut_v,
+                        "tp": m["tp"], "fp": m["fp"], "fn": m["fn"], "tn": m["tn"],
+                        "precision": m["precision"], "recall": m["recall"], "f1": m["f1"],
                     })
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -163,8 +166,52 @@ def run_primary_novel(novel_dir: Path, out_dir: Path) -> None:
     s27_agg = macro_aggregate(df_s27, "threshold", ["recall", "precision", "f1"])[["dataset", "model", "threshold", "recall", "precision", "f1"]]
     s27_agg.to_csv(out_dir / "supp_s27_novel_fixed_ratios.csv", index=False)
 
-    # Write S29 model means + delta (pp)
+    # Write S28 representative example curves & case summaries (4 canonical R1 examples when present)
     df_s29 = pd.DataFrame(adapt_rows)
+    s28_existing = out_dir / "supp_s28_adaptive_cases.csv"
+    s28_eids = (
+        pd.read_csv(s28_existing)["experiment_id"].drop_duplicates().tolist()
+        if s28_existing.is_file()
+        else df_s29.groupby("dataset")["experiment_id"].first().tolist()
+    )
+    s28_case_df = df_s29[df_s29["experiment_id"].isin(s28_eids)].copy()
+    if not s28_case_df.empty:
+        s28_case_df.to_csv(out_dir / "supp_s28_adaptive_cases.csv", index=False)
+        curve_rows = []
+        exp_lookup = exp_df.set_index("experiment_id")
+        for eid in s28_eids:
+            if eid not in exp_lookup.index:
+                continue
+            er = exp_lookup.loc[eid]
+            npz_path = novel_dir / f"{er['dataset']}_{er['model']}.npz"
+            if not npz_path.is_file():
+                continue
+            is_cf = str(er["model"]).lower() == "cellfishing"
+            with np.load(npz_path, allow_pickle=False) as z:
+                k1 = z[f"{eid}_known"]
+                n1 = z[f"{eid}_novel"]
+                k1 = k1[:, 0] if k1.ndim == 2 else k1
+                n1 = n1[:, 0] if n1.ndim == 2 else n1
+                if is_cf:
+                    k1 = 1.0 / np.maximum(k1.astype(np.float64), 1e-12)
+                    n1 = 1.0 / np.maximum(n1.astype(np.float64), 1e-12)
+                scores = np.concatenate([n1.astype(np.float64), k1.astype(np.float64)])
+                groups = np.array(["novel"] * len(n1) + ["known"] * len(k1))
+                ord_i = np.argsort(scores)
+                for rk, idx in enumerate(ord_i, start=1):
+                    curve_rows.append({
+                        "experiment_id": eid,
+                        "dataset": er["dataset"],
+                        "model": MODEL_MAP.get(str(er["model"]).lower(), str(er["model"])),
+                        "held_out_type": er["held_out_type"],
+                        "rank": rk,
+                        "score": float(scores[idx]),
+                        "group": groups[idx],
+                    })
+        if curve_rows:
+            pd.DataFrame(curve_rows).to_csv(out_dir / "supp_s28_adaptive_examples.csv", index=False)
+
+    # Write S29 model means + delta (pp)
     s29_means = macro_aggregate(df_s29, "method", ["precision", "recall", "f1"]).rename(columns={"model": "model_label"})[["dataset", "model_label", "method", "precision", "recall", "f1"]]
     s29_means.to_csv(out_dir / "supp_s29_adaptive_model_means.csv", index=False)
 
@@ -173,15 +220,52 @@ def run_primary_novel(novel_dir: Path, out_dir: Path) -> None:
     delta = ((piv_a[["recall", "precision", "f1"]] - piv_f[["recall", "precision", "f1"]]) * 100.0).reset_index()
     delta = delta.rename(columns={"model_label": "model"})
     delta.to_csv(out_dir / "supp_s29_adaptive_delta_pp.csv", index=False)
-    print(f"Wrote S23 ({len(s23_agg)}), S27 ({len(s27_agg)}), S29 ({len(s29_means)}/{len(delta)}) -> {out_dir}")
+    print(f"Wrote S23 ({len(s23_agg)}), S27 ({len(s27_agg)}), S28 ({len(s28_case_df)}), S29 ({len(s29_means)}/{len(delta)}) -> {out_dir}")
+
+
+def run_extension_r19(ext_dir: Path, out_dir: Path) -> None:
+    """Aggregate leave-one-cell-type-out extension CSVs (Arterial-Aorta, Arterial-RCA, Muscle-Aging) -> R19."""
+    rows = []
+    ds_specs = [
+        ("Arterial-Aorta", "Aorta"),
+        ("Arterial-RCA", "RCA"),
+        ("Muscle-Aging", "Muscle_aging"),
+    ]
+    for ds_disp, prefix in ds_specs:
+        auroc_p = ext_dir / f"{prefix}_auroc.csv"
+        if not auroc_p.is_file():
+            continue
+        au_df = pd.read_csv(auroc_p, index_col=0)
+        f1_df = pd.read_csv(ext_dir / f"{prefix}_f1.csv", index_col=0) if (ext_dir / f"{prefix}_f1.csv").is_file() else None
+        pr_df = pd.read_csv(ext_dir / f"{prefix}_precision.csv", index_col=0) if (ext_dir / f"{prefix}_precision.csv").is_file() else None
+        rc_df = pd.read_csv(ext_dir / f"{prefix}_recall.csv", index_col=0) if (ext_dir / f"{prefix}_recall.csv").is_file() else None
+        for ct in au_df.index:
+            for col in au_df.columns:
+                m_disp = MODEL_MAP.get(str(col).lower(), str(col))
+                rows.append({
+                    "dataset": ds_disp,
+                    "held_out_type": str(ct),
+                    "model": m_disp,
+                    "auroc": float(au_df.loc[ct, col]),
+                    "f1": float(f1_df.loc[ct, col]) if f1_df is not None else np.nan,
+                    "precision": float(pr_df.loc[ct, col]) if pr_df is not None else np.nan,
+                    "recall": float(rc_df.loc[ct, col]) if rc_df is not None else np.nan,
+                })
+    if rows:
+        out_df = pd.DataFrame(rows)
+        out_df.to_csv(out_dir / "supp_r19_novel_extension_3ds.csv", index=False)
+        print(f"Wrote R19 ({len(out_df)} rows) -> {out_dir / 'supp_r19_novel_extension_3ds.csv'}")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Aggregate S23, S27, S28, S29 novel-cell detection tables from raw .npz scores.")
+    parser = argparse.ArgumentParser(description="Aggregate S23, S27, S28, S29 & R19 novel-cell detection tables.")
     parser.add_argument("--novel-data-dir", type=Path, required=True, help="Directory with experiments.csv and <dataset>_<model>.npz")
+    parser.add_argument("--extension-dir", type=Path, default=None, help="Optional dir with {Aorta,RCA,Muscle_aging}_{auroc,f1,precision,recall}.csv")
     parser.add_argument("--output-dir", type=Path, default=REPO_ROOT / "results" / "source_data" / "supp")
     args = parser.parse_args()
     run_primary_novel(args.novel_data_dir, args.output_dir)
+    if args.extension_dir and args.extension_dir.is_dir():
+        run_extension_r19(args.extension_dir, args.output_dir)
 
 
 if __name__ == "__main__":

@@ -43,7 +43,15 @@ def main():
     del ref
     print(f'[{args.model}] Ref on GPU: NO={tuple(ref_no_t.shape)}, ALL={tuple(ref_all_t.shape)}, VRAM={torch.cuda.memory_allocated()/1e9:.2f} GB', flush=True)
 
-    qz = np.load(args.qry_npz)
+    # Accept either a consolidated .npz archive (keys: mtg, pfc, 5xfad) OR a directory of
+    # per-cohort .npy files (<model>_{mtg,pfc,5xfad}_embs.npy) produced by extract_*_embs.py
+    if os.path.isdir(args.qry_npz):
+        qz = {
+            ds: np.load(os.path.join(args.qry_npz, f"{args.model}_{ds}_embs.npy"))
+            for ds in ("mtg", "pfc", "5xfad")
+        }
+    else:
+        qz = np.load(args.qry_npz)
     out = {'ct_vocab': cts_uniq}
     bs = args.batch_size
     n_ct = len(cts_uniq)

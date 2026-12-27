@@ -195,13 +195,13 @@ Retrieval Accuracy, Diversity, and Fairness across all 12 methods on in-house AD
 ```
 Head-to-head comparison of CellTypist, scANVI, scANVI+scArches, fine-tuned FMs, and frozen retrieval FMs across Pancreas, PBMC-2026, Cerebellum-dev, Arterial-Aorta, and the 500k 6-Organ Atlas.
 :::
-:::{grid-item-card} R2 Fig R6 — MERFISH 295-Gene Control
+:::{grid-item-card} R2 Fig R5 — MERFISH 291-Gene Control
 :link: supp_r2_merfish
 :link-type: doc
 :class-body: thumb-card
 
 ```{image} ../../_static/reproduced/supp/supp_r2_merfish_295_control.png
-:alt: R2 Fig R6 — MERFISH 295-Gene Control
+:alt: R2 Fig R5 — MERFISH 291-Gene Control
 ```
 Controlled decomposition separating targeted 291-gene panel truncation from scRNA-to-MERFISH cross-modality shift across retrieval models.
 :::

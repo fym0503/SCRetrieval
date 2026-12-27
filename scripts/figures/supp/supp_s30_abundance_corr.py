@@ -34,7 +34,7 @@ def plot_s30(df: pd.DataFrame, out_path: Path) -> Path:
         ax.axhline(0.0, color="#6B7280", ls="--", lw=0.75)
         ax.set_xticks(pos); ax.set_xticklabels(order, rotation=24, ha="right", fontsize=6.8)
         ax.set_ylim(-0.75, 1.05); ax.set_ylabel(f"{metric}\nPearson r", fontsize=7.5); ax.grid(axis="y", ls=":", alpha=0.35)
-    fig.suptitle("Supplementary Figure 30: Cell-Type Abundance vs. Retrieval Accuracy (5 Metrics, R2 Post-Fix)", fontsize=9.8, fontweight="bold", y=0.99)
+    fig.suptitle("Cell-Type Abundance vs. Retrieval Accuracy (5 Metrics)", fontsize=9.8, fontweight="normal", y=0.99)
     fig.subplots_adjust(hspace=0.58, top=0.95, bottom=0.06, left=0.10, right=0.98)
     return save_figure(fig, out_path)
 
