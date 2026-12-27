@@ -66,7 +66,9 @@ def plot_fig5i(input_csv: Path, out_path: Path) -> Path:
     ax.dist = 11.2
     fig.subplots_adjust(left=0.04, right=0.84, top=0.88, bottom=0.14)
 
-    cb = fig.colorbar(sc, orientation="horizontal", pad=0.06, aspect=32, shrink=0.80)
+    cb = fig.colorbar(sc, orientation="horizontal", pad=0.095, aspect=30, shrink=0.82)
+    cb.set_ticks([0.700, 0.725, 0.750, 0.775, 0.800])
+    cb.set_ticklabels(["0.700", "0.725", "0.750", "0.775", "0.800"])
     cb.set_label("Retrieval Accuracy", fontsize=8.8)
     cb.ax.tick_params(labelsize=7.5)
 

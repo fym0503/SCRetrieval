@@ -49,9 +49,18 @@ def plot_fig3e(freq_dir: Path, out_path: Path) -> Path:
             "from PBMC benchmark outputs, then re-run with --freq-dir <dir>."
         )
 
-    fig, axes = plt.subplots(len(CELLTYPE_SPECS), 1, figsize=(4.2, 5.2), dpi=300, sharex=True)
-    for ax_i, (ct_key, ct_label, genes) in enumerate(CELLTYPE_SPECS):
-        ax = axes[ax_i]
+    # Unified clean open-axis horizontal bar chart matching Manuscript Figure 3e
+    fig, ax = plt.subplots(figsize=(4.4, 5.2), dpi=300)
+    plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "DejaVu Sans"]
+    plt.rcParams["pdf.fonttype"] = 42
+
+    y_pos = []
+    gene_labels = []
+    fm_means, fm_sds, tm_means, tm_sds = [], [], [], []
+    ct_spans = []
+    cur_y = 0.0
+
+    for ct_key, ct_label, genes in CELLTYPE_SPECS:
         csv_path = freq_dir / f"{ct_key}.csv"
         if not csv_path.exists():
             csv_path = freq_dir / f"{ct_key}_prior.csv"
@@ -64,35 +73,45 @@ def plot_fig3e(freq_dir: Path, out_path: Path) -> Path:
         df = df.set_index("genes")
         denom = float(DEFAULT_CT_COUNTS[ct_key])
 
-        y = np.arange(len(genes))
-        bar_h = 0.34
-        fm_means, fm_sds, tm_means, tm_sds = [], [], [], []
+        start_y = cur_y
         for g in genes:
             fm_vals = np.array([float(df.loc[g, m]) / denom if g in df.index else 0.0 for m in TOP3_FMS])
             tm_vals = np.array([float(df.loc[g, m]) / denom if g in df.index else 0.0 for m in VAE_TMS])
+            y_pos.append(cur_y)
+            gene_labels.append(g)
             fm_means.append(float(fm_vals.mean()))
             fm_sds.append(float(fm_vals.std(ddof=1)))
             tm_means.append(float(tm_vals.mean()))
             tm_sds.append(float(tm_vals.std(ddof=1)))
+            cur_y += 1.0
+        ct_spans.append((ct_label, start_y, cur_y - 1.0))
+        cur_y += 0.45
 
-        ax.barh(y - bar_h / 2, fm_means, height=bar_h, color=NAVY, edgecolor="#222222", lw=0.5, label="Top-3 FMs")
-        ax.barh(y + bar_h / 2, tm_means, height=bar_h, color=BEIGE, edgecolor="#222222", lw=0.5, label="VAE-based TMs")
-        ax.errorbar(fm_means, y - bar_h / 2, xerr=[np.zeros(len(genes)), fm_sds], fmt="none", ecolor="#222222", elinewidth=0.75, capsize=2.2)
-        ax.errorbar(tm_means, y + bar_h / 2, xerr=[np.zeros(len(genes)), tm_sds], fmt="none", ecolor="#222222", elinewidth=0.75, capsize=2.2)
+    y_arr = np.array(y_pos, dtype=float)
+    bar_h = 0.36
+    ax.barh(y_arr - bar_h / 2, fm_means, height=bar_h, color="#1B5785", edgecolor="#000000", lw=0.6, label="Top-3 FMs")
+    ax.barh(y_arr + bar_h / 2, tm_means, height=bar_h, color="#DCD7CD", edgecolor="#000000", lw=0.6, label="VAE-based TMs")
+    ax.errorbar(fm_means, y_arr - bar_h / 2, xerr=[np.zeros(len(y_arr)), fm_sds], fmt="none", ecolor="#000000", elinewidth=0.85, capsize=2.4)
+    ax.errorbar(tm_means, y_arr + bar_h / 2, xerr=[np.zeros(len(y_arr)), tm_sds], fmt="none", ecolor="#000000", elinewidth=0.85, capsize=2.4)
 
-        ax.set_yticks(y)
-        ax.set_yticklabels(genes, fontstyle="italic", fontsize=8.2)
-        ax.invert_yaxis()
-        ax.set_xlim(0, 1.05)
-        ax.set_ylabel(ct_label, fontsize=8.0, labelpad=6)
-        ax.spines["top"].set_visible(True)
-        ax.spines["right"].set_visible(True)
-        ax.spines["top"].set_linewidth(0.55)
-        ax.spines["right"].set_linewidth(0.55)
+    ax.set_yticks(y_arr)
+    ax.set_yticklabels(gene_labels, fontsize=8.4, color="#000000")
+    ax.set_ylim(cur_y - 0.85, -0.65)
+    ax.set_xlim(0.0, 1.05)
+    ax.set_xticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax.set_xlabel("Cells with detected DEG / All cells", fontsize=8.8, color="#000000")
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_linewidth(1.1)
+        ax.spines[sp].set_color("#000000")
+    ax.tick_params(direction="out", width=1.0, length=4.0, colors="#000000")
 
-    axes[0].legend(loc="upper center", bbox_to_anchor=(0.5, 1.48), ncol=2, frameon=False, fontsize=8.0)
-    axes[-1].set_xlabel("Cells with detected DEG / All cells", fontsize=8.5)
-    fig.tight_layout(h_pad=0.35)
+    # Left vertical cell-type group annotations matching Manuscript Fig 3e
+    for ct_label, y0, y1 in ct_spans:
+        ymid = 0.5 * (y0 + y1)
+        ax.text(-0.27, ymid, ct_label, transform=ax.get_yaxis_transform(), ha="center", va="center", rotation=90, fontsize=8.4, color="#000000")
+
+    ax.legend(loc="upper center", bbox_to_anchor=(0.48, 1.09), ncol=2, frameon=False, fontsize=8.4)
+    fig.subplots_adjust(left=0.28, right=0.97, top=0.90, bottom=0.11)
     return save_figure(fig, out_path)
 
 

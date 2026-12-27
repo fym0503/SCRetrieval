@@ -55,8 +55,11 @@ def plot_fig6e(input_csv: Path, out_path: Path) -> Path:
     ax.set_xlabel("Scale (Cell Number)", fontsize=8.8)
     ax.set_ylabel("Time (s)", fontsize=8.8)
     ax.set_title("(1) Embedding Time", fontsize=9.0, pad=5)
-    ax.grid(True, linestyle=":", linewidth=0.45, color="#CBD5E1", alpha=0.8)
-    ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), frameon=False, fontsize=8.0, labelspacing=0.9)
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_linewidth(1.1)
+        ax.spines[sp].set_color("#000000")
+    ax.tick_params(direction="out", width=1.0, length=4.0, colors="#000000")
+    ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), frameon=False, fontsize=8.2, labelspacing=0.9)
 
     fig.tight_layout()
     return save_figure(fig, out_path)

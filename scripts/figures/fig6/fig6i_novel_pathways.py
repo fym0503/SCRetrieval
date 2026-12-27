@@ -59,8 +59,10 @@ def plot_fig6i(input_csv: Path, out_path: Path) -> Path:
     ax.set_xticks([1, 2, 3, 4, 5])
     ax.set_xlabel("-log p-value", fontsize=8.6)
     ax.set_title("Novel Group v.s. Other", fontsize=9.0, pad=5)
-    ax.grid(axis="x", linestyle=":", linewidth=0.45, color="#CBD5E1", alpha=0.75)
-    ax.set_axisbelow(True)
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_linewidth(1.1)
+        ax.spines[sp].set_color("#000000")
+    ax.tick_params(direction="out", width=1.0, length=4.0, colors="#000000")
 
     fig.tight_layout()
     return save_figure(fig, out_path)

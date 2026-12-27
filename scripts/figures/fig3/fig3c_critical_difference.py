@@ -142,9 +142,8 @@ def plot_fig3c(input_csv: Path, out_path: Path, alpha: float = 0.05) -> Path:
         ax.plot([sorted_scores[lo], sorted_scores[hi]], [y_bar, y_bar], color="#111111", lw=1.6, solid_capstyle="butt")
 
     ax.set_xlim(xmin - 0.28, xmax + 0.30)
-    ax.set_ylim(-(max(mid, n - mid) + 1) * 0.45 - 0.9, 0.55)
+    ax.set_ylim(-(max(mid, n - mid) + 1) * 0.45 - 0.9, 0.50)
     ax.axis("off")
-    ax.set_title(f"Marker Recovery Critical Difference (Friedman p = {p_friedman:.2e})", fontsize=8.5, pad=4)
 
     fig.tight_layout()
     return save_figure(fig, out_path)

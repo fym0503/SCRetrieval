@@ -65,7 +65,9 @@ def plot_fig5j(input_csv: Path, out_path: Path) -> Path:
     ax.dist = 11.2
     fig.subplots_adjust(left=0.04, right=0.84, top=0.88, bottom=0.14)
 
-    cb = fig.colorbar(sc, orientation="horizontal", pad=0.06, aspect=32, shrink=0.80)
+    cb = fig.colorbar(sc, orientation="horizontal", pad=0.095, aspect=30, shrink=0.82)
+    cb.set_ticks([0.550, 0.575, 0.600, 0.625, 0.650])
+    cb.set_ticklabels(["0.550", "0.575", "0.600", "0.625", "0.650"])
     cb.set_label("Retrieval Diversity", fontsize=8.8)
     cb.ax.tick_params(labelsize=7.5)
 

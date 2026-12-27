@@ -71,7 +71,10 @@ def plot_fig6f(input_csv: Path, out_path: Path) -> Path:
     ax.set_title("(2,3) Building and Query Time", fontsize=9.0, pad=5)
     ax.set_xticks([25, 50, 75, 100, 125])
     ax.set_ylim(0, 1450)
-    ax.grid(True, linestyle=":", linewidth=0.45, color="#CBD5E1", alpha=0.8)
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_linewidth(1.1)
+        ax.spines[sp].set_color("#000000")
+    ax.tick_params(direction="out", width=1.0, length=4.0, colors="#000000")
 
     handles = [
         Line2D([0], [0], color=base_col, alpha=float(a), lw=1.4, label=f"N_LIST={nl}")

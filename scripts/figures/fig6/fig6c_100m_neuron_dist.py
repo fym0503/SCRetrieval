@@ -35,12 +35,12 @@ def _top5_plus_others(csv_path: Path, query_ct: str = "Neuron") -> pd.Series:
 
 def _short_label(raw: str) -> str:
     repl = {
-        "L2/3-6 intratelencephalic projecting glutamatergic neuron": "L2/3-6 IT glut. neuron",
-        "L2/3 intratelencephalic projecting glutamatergic neuron": "L2/3 IT glut. neuron",
-        "VIP GABAergic cortical interneuron": "VIP GABAergic interneuron",
-        "oligodendrocyte precursor cell": "OPC",
+        "L2/3-6 intratelencephalic projecting glutamatergic neuron": "L2/3-6 intratelencephalic projecting\nglutamatergic neuron",
+        "L2/3 intratelencephalic projecting glutamatergic neuron": "L2/3 intratelencephalic projecting\nglutamatergic neuron",
+        "VIP GABAergic cortical interneuron": "VIP GABAergic\ncortical interneuron",
+        "oligodendrocyte precursor cell": "oligodendrocyte precursor cell",
     }
-    return repl.get(raw, raw if len(raw) <= 24 else raw[:22] + "...")
+    return repl.get(raw, raw if len(raw) <= 32 else raw[:30] + "...")
 
 
 def _spread_x(xs: list[float], min_gap: float = 24.0, lo: float = 6.0, hi: float = 96.0) -> list[float]:
@@ -119,9 +119,9 @@ def plot_fig6c(sc_csv: Path, st_csv: Path, out_path: Path, query_ct: str = "Neur
     st_ser = _top5_plus_others(st_csv, query_ct=query_ct)
 
     fig, axes = plt.subplots(2, 1, figsize=(6.8, 4.1), dpi=300)
-    _draw_stacked(axes[0], sc_ser, "In-house scRNA-seq")
+    _draw_stacked(axes[0], sc_ser, "In-house snRNA-seq")
     _draw_stacked(axes[1], st_ser, "In-house Spatial Transcriptomics")
-    fig.suptitle(f"Query Cell Type: {query_ct} (Integrated 100M Atlas)", fontsize=9.0, y=0.99)
+    fig.suptitle(f"Query Cell Type: {query_ct}", fontsize=9.2, fontweight="normal", y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.95], h_pad=0.7)
     return save_figure(fig, out_path)
 

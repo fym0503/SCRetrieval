@@ -39,13 +39,15 @@ def plot_fig5g(input_csv: Path, out_path: Path) -> Path:
         ax.bar(offsets, vals[mask], width=w * 0.92, color=COLORS[s_i], edgecolor="#222222", lw=0.45, label=col)
 
     ax.set_xticks(x)
-    ax.set_xticklabels(models, rotation=90, fontsize=7.6)
-    ax.set_ylabel("Batch Diversity", fontsize=8.4)
+    ax.set_xticklabels(models, rotation=90, fontsize=7.8)
+    ax.set_ylabel("Batch Diversity", fontsize=8.6)
     ax.set_ylim(0.0, 0.82)
     ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8])
-    ax.legend(loc="upper center", bbox_to_anchor=(0.48, 1.15), ncol=2, frameon=False, fontsize=7.2, handlelength=1.2)
-    ax.grid(axis="y", linestyle=":", linewidth=0.45, color="#CBD5E1", alpha=0.7)
-    ax.set_axisbelow(True)
+    ax.legend(loc="upper left", bbox_to_anchor=(0.01, 1.06), ncol=2, frameon=False, fontsize=7.2, handlelength=1.2)
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_linewidth(1.1)
+        ax.spines[sp].set_color("#000000")
+    ax.tick_params(direction="out", width=1.0, length=3.8, colors="#000000")
     fig.tight_layout()
     return save_figure(fig, out_path)
 

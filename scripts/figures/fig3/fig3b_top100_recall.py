@@ -54,40 +54,43 @@ def plot_fig3b(input_csv: Path, out_path: Path) -> Path:
     order = mat.mean(axis=1).sort_values(ascending=False).index.tolist()
     mat = mat.loc[order]
 
-    fig, ax = plt.subplots(figsize=(5.2, 3.2), dpi=300)
+    fig, ax = plt.subplots(figsize=(5.0, 3.1), dpi=300)
     positions = np.arange(len(order))
     datasets = [mat.loc[m].dropna().to_numpy(dtype=float) for m in order]
 
     vp = ax.violinplot(datasets, positions=positions, widths=0.72, showextrema=False, showmedians=False)
     for body in vp["bodies"]:
-        body.set_facecolor("#2171B5")
-        body.set_edgecolor("#111111")
-        body.set_linewidth(0.7)
-        body.set_alpha(0.88)
+        body.set_facecolor("#1D5B8A")
+        body.set_edgecolor("#000000")
+        body.set_linewidth(0.85)
+        body.set_alpha(0.92)
 
     for idx, vals in enumerate(datasets):
         med = float(np.median(vals))
         q1, q3 = np.percentile(vals, [25, 75])
-        ax.plot([idx - 0.18, idx + 0.18], [med, med], color="#111111", lw=1.2, zorder=4)
-        ax.plot([idx - 0.10, idx + 0.10], [q1, q1], color="#111111", lw=0.7, ls="--", zorder=3)
-        ax.plot([idx - 0.10, idx + 0.10], [q3, q3], color="#111111", lw=0.7, ls="--", zorder=3)
+        ax.plot([idx - 0.19, idx + 0.19], [med, med], color="#000000", lw=1.35, zorder=4)
+        ax.plot([idx - 0.11, idx + 0.11], [q1, q1], color="#000000", lw=0.75, ls="--", zorder=3)
+        ax.plot([idx - 0.11, idx + 0.11], [q3, q3], color="#000000", lw=0.75, ls="--", zorder=3)
         ax.scatter(
             np.full(len(vals), idx),
             vals,
             s=10,
             color="#0B2545",
-            alpha=0.75,
-            linewidths=0,
+            edgecolors="#FFFFFF",
+            linewidths=0.35,
+            alpha=0.85,
             zorder=5,
         )
 
     ax.set_xticks(positions)
-    ax.set_xticklabels(order, rotation=45, ha="right", fontsize=8.0)
+    ax.set_xticklabels(order, rotation=45, ha="right", rotation_mode="anchor", fontsize=8.0)
     ax.set_ylabel("Top 100 Recall", fontsize=9.0)
     ax.set_ylim(0.0, 0.34)
     ax.set_yticks([0.0, 0.1, 0.2, 0.3])
-    ax.grid(axis="y", linestyle=":", linewidth=0.5, color="#CBD5E1", alpha=0.75)
-    ax.set_axisbelow(True)
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_linewidth(1.1)
+        ax.spines[sp].set_color("#000000")
+    ax.tick_params(direction="out", width=1.0, length=4.0, colors="#000000")
 
     fig.tight_layout()
     return save_figure(fig, out_path)
