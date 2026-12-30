@@ -189,7 +189,7 @@ def eval_retrieval_folder(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Aggregate in-house AD scRNA/ST retrieval metrics.")
+    parser = argparse.ArgumentParser(description="Aggregate in-house AD snRNA/ST retrieval metrics.")
     parser.add_argument("--ref-h5ad", type=Path, required=True, help="Focused AD Atlas combined_reference.h5ad")
     parser.add_argument("--sc-retrieval-dir", type=Path, default=None, help="Directory with per-model scRNA retrieval CSVs")
     parser.add_argument("--st-retrieval-dirs", type=Path, nargs="*", default=[], help="List of per-slice ST retrieval dirs")

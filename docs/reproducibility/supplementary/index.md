@@ -43,7 +43,7 @@ Spearman rank correlations across all 12 methods among VoteAcc, AvgAcc, MAP, nDC
 ```{image} ../../_static/reproduced/supp/supp_s6_correctness_diversity.png
 :alt: S5–S6 — Correctness vs. Diversity
 ```
-AvgAcc@50 vs. Unconditional Normalized Batch Entropy colored by α-NDCG@50 across PBMC, Pancreas, Tabula, Muscle (S5) and Cerebellum, Aorta, RCA, Limb (S6) after R2 bug fixes.
+AvgAcc@50 vs. Unconditional Normalized Batch Entropy colored by Conditional Normalized Entropy (left) and α-NDCG@50 (right) across PBMC, Pancreas, Tabula, Muscle (S5) and Cerebellum, Aorta, RCA, Limb (S6) after R2 bug fixes.
 :::
 :::{grid-item-card} S11–S13 — Depth K Sensitivity
 :link: supp_s11_s13
@@ -240,7 +240,7 @@ Multi-model replication across 45 human cortical slices (Fig R6), 80 longitudina
 | **SF02, SF03** | S2, S3 | Cross-species & Cross-tech all 21 metrics | **Updated (R2 Major #2, 16 pairs)** | `supp_s02_cross_species.py`, `supp_s03_cross_tech.py` |
 | **SF04** | S4 | 5-metric Spearman correlations across 8 datasets | **Updated (R2 Major #2)** | `scripts/figures/supp/supp_s04_metric_correlations.py` |
 | **SF05, SF06** | S5, S6 | Correctness vs. Batch Diversity (`PBMC`..`Limb`) | **Updated (R2 Major #2 + exact Cond. Entropy)** | `supp_s05_correctness_diversity.py`, `supp_s06_correctness_diversity.py` |
-| **SF07** | R2 Fig R3/R4 | Low-scoring failure-mode UMAPs & confusion matrices | **New in Round 2** | `R2_Analysis/plot_major2_and_minor4_figs.py` |
+| **SF07** | R2 Fig R3/R4 | Low-scoring failure-mode UMAPs & confusion matrices | **New in Round 2** | `r2_benchmarks/figures/figr3_major2_diagnostics.py` |
 | **SF08–SF10** | S7–S9 | Pairwise cross-platform matrices (`PBMC`, `Pancreas`) | Unchanged | `scripts/figures/supp/supp_s7_pairwise_platforms.py` |
 | **SF11** | R2 Fig R6 | Composite diversity vs. `α-NDCG@50` diagnostics | **New in Round 2** | `r2_benchmarks/figures/figr5_minor4_diversity.py` |
 | **SF12** | S10 | FAISS `nlist` / `nprobe` ablation heatmap | Unchanged | `downstream_analysis/ablation_study/ablation_study.py` |
@@ -263,7 +263,7 @@ Multi-model replication across 45 human cortical slices (Fig R6), 80 longitudina
 | **SF46** | R2 Fig R5 | MERFISH 291-gene three-factor decomposition | **New in Round 2** | `scripts/figures/supp/supp_r2_merfish_control.py` |
 | **SF47–SF52** | S43–S48 | 100M Atlas retrieved cell-type / tissue distributions & Cell Ontology | **SF47–50 axis & snRNA-seq fixes** | `in_house_data/Panel_umap/` + Zenodo AD Atlas archive |
 | **SF53** | S49 | Traditional-method scalability (`10^4`–`10^7` cells) | Unchanged | `scripts/figures/fig6/fig6e_embedding_time.py` / `fig6f_faiss_100m_time.py` |
-| **SF54–SF60, SF69** | S50–S57 | ADHC1 & GSE220442 spatial low-similarity, Volcano, pathways, 50M map | Unchanged | `in_house_data/Panel_sim/`, `fig6g/6h/6i/6j`, and `r2_benchmarks/` |
+| **SF54–SF60, SF69** | S50–S57 | ADHC1 & GSE220442 spatial low-similarity, Volcano, pathways, 100M atlas map | Unchanged | `in_house_data/Panel_sim/`, `scripts/figures/fig6/fig6{g,h,i,j}_*.py`, and `r2_benchmarks/` |
 | **SF61–SF68** | R2 Figs R8–R11 + Galleries S1–S4 | Independent AD Visium validation (135 sections, 4 FMs, Visium-SPG IHC, full galleries) | **New in Round 2** | `supp_r2_figr6_human_45slices.py`, `supp_r2_figr7_mouse_5xfad.py`, `supp_r2_figr8_visium_spg_ihc.py`, `r2_benchmarks/plot_figr7_ad_multimodel_nature.py`, `r2_benchmarks/plot_supp_ad_125_galleries.py` |
 | **SF70** | S58 | Conceptual retrieval-interface diagram | Unchanged | Conceptual schematic (Discussion) |
 
