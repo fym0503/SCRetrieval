@@ -28,7 +28,7 @@ conda activate scretrieval-eval
 # 2. Run all automated unit & integrity tests (~1.5s)
 python -m unittest discover -s tests -v
 
-# 3. Reproduce Main Figures 2–6 (23 bundled subpanels) + all 38 Supplementary Figure panels (~50s)
+# 3. Reproduce Main Figures 2–6 (23 bundled subpanels) + all 32 end-to-end Supplementary Figures (~50s)
 bash scripts/reproduce/reproduce_all.sh --mode fast --out-dir ./results/figures
 ```
 :::
@@ -51,7 +51,7 @@ bash scripts/reproduce/reproduce_fig4.sh --mode full --out-dir ./results/figures
 bash scripts/reproduce/reproduce_fig5.sh --mode full --data-dir ./data --out-dir ./results/figures
 bash scripts/reproduce/reproduce_fig6.sh --mode full --shared-dir ./in_house_data/shared_data --out-dir ./results/figures
 
-# Step 4. All 38 Supplementary Figure panels (S1–S7, S11–S21, S23, S27–S33, S39–S40, R2 & Extended Figs)
+# Step 4. All 32 end-to-end Supplementary Figures (S1–S7, S11–S21, S23, S27–S33, S39–S40, R2 & Extended Figs)
 bash scripts/reproduce/reproduce_supp.sh --out-dir ./results/figures
 ```
 :::

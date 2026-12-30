@@ -70,7 +70,7 @@ Abundance bias (**5a–5b**), protocol variance (**5c**), sci-Plex3 (**5d**), Co
 Focused AD accuracy (**6b**), 100M Neuron retrieval (**6c**), scaling curves (**6e–6f**), spatial maps (**6g, 6j**), volcano (**6h**), and pathways (**6i**).
 :::
 
-:::{grid-item-card} Supplementary Figures (S1–S58)
+:::{grid-item-card} Supplementary Figures (SF01–SF70)
 :link: supplementary/index
 :link-type: doc
 :class-body: thumb-card
@@ -78,7 +78,7 @@ Focused AD accuracy (**6b**), 100M Neuron retrieval (**6c**), scaling curves (**
 ```{image} ../_static/reproduced/supp/supp_s2_all_metrics.png
 :alt: Supplementary Figures preview
 ```
-All R2-updated, marker-sensitivity, and novel-cell Supplementary Figures (**S1–S6, S11–S21, S23, S27–S33, S39–S40**), new R2 validations, and the full S1–S58 reproducibility manifest.
+All R2-updated, marker-sensitivity, and novel-cell Supplementary Figures (**S1–S6, S11–S21, S23, S27–S33, S39–S40**), new R2 validations, and the full SF01–SF70 (legacy S1–S58) reproducibility manifest.
 :::
 
 :::{grid-item-card} Extended Validations
@@ -98,7 +98,7 @@ Diversity vs. $\alpha$-NDCG@50 decomposition, 500k multi-organ annotation, MERFI
 
 ---
 
-:::{dropdown} Supplementary Figures (S1–S58) Script Pointers
+:::{dropdown} Supplementary Figures (SF01–SF70 / Legacy S1–S58) Script Pointers
 - **S1–S14 (Core Benchmark Sensitivity & Metrics)**: Run `scripts/reproduce_benchmark.py --k <K>` for $K \in \{10, 20, 30, 50, 100\}$; run FAISS IVF ablation (S10) via `python downstream_analysis/ablation_study/ablation_study.py`.
 - **S15–S22 (Marker Recovery Sensitivity)**: Run `downstream_analysis/deg_detection/Panel_benchmark_marker_detection_accuracy/run_all.sh` and `DE_genes_plots.ipynb`.
 - **S23–S29 (Novel Cell Detection & Adaptive Window)**: Run `downstream_analysis/novel_celltype_detection/Panel_quantitative_benchmark/*/run_precision_score.sh`, `adaptive_threshold.py`, and `python r2_benchmarks/run_window_sensitivity.py`.

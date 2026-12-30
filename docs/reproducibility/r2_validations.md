@@ -76,7 +76,7 @@ python r2_benchmarks/extract_cellplm_and_gf_embs.py both
 python r2_benchmarks/extract_scgpt_embs.py
 python r2_benchmarks/run_1m_gpu_retrieval.py --model cellplm --qry_npz path/to/qry.npz --out_npz path/to/out.npz
 
-# Step 3. Slice-clustered OLS, within-layer PIG/DAM partial correlations, and physical IF coupling
+# Step 3. Slice-clustered OLS, within-compartment PIG/DAM partial correlations, and physical IF coupling
 python r2_benchmarks/eval_multimodel_125slices.py
 python r2_benchmarks/eval_visium_spg_ad_all4.py
 
