@@ -125,7 +125,7 @@ def plot_fig5a(input_csv: Path, out_path: Path, metric_label: str = "MAP") -> Pa
 
     ax.set_xticks(np.arange(len(methods)))
     ax.set_xticklabels(methods, rotation=45, ha="right", rotation_mode="anchor", fontsize=10.5)
-    ax.set_ylabel(f"Correlation (Cell Count, {metric_label})", fontsize=12.0, labelpad=4)
+    ax.set_ylabel(f"Correlation (Abundance Rank, {metric_label})", fontsize=12.0, labelpad=4)
     ax.set_xlim(-0.75, len(methods) - 0.25)
     ax.set_ylim(-0.75, 1.0)
     ax.set_yticks([-0.5, 0.0, 0.5, 1.0])

@@ -67,6 +67,13 @@ if args.paired_adata is not None:
         adata.var_names = [i.upper() for i in adata.var_names]
 
 adata = _collapse_duplicate_genes(adata)
+if paired_adata is not None:
+    paired_adata = _collapse_duplicate_genes(paired_adata)
+    shared_genes = adata.var_names.intersection(paired_adata.var_names)
+    if len(shared_genes) == 0:
+        raise ValueError("No overlapping genes found between input_adata and paired_adata.")
+    adata = adata[:, shared_genes].copy()
+    paired_adata = paired_adata[:, shared_genes].copy()
 if args.query_index is not None:
     query_indexes = np.load(args.query_index)
     mask = np.ones(adata.n_obs, dtype=bool)
@@ -84,7 +91,6 @@ os.makedirs(os.path.dirname(os.path.abspath(args.output_adata)), exist_ok=True)
 np.save(args.output_adata, adata.obsm["X_latent"])
 
 if paired_adata is not None and args.output_pair_adata is not None:
-    paired_adata = _collapse_duplicate_genes(paired_adata)
     paired_adata.obsm["X_latent"] = model.inference(paired_adata)
     os.makedirs(os.path.dirname(os.path.abspath(args.output_pair_adata)), exist_ok=True)
     np.save(args.output_pair_adata, paired_adata.obsm["X_latent"])

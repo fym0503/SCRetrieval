@@ -52,7 +52,7 @@ For leave-one-platform-out (LOPO) datasets (`PBMC-Ding`, `Pancreas`) and multi-t
 Several published `.h5ad` files (including CZ CELLxGENE exports and cross-species/spatial datasets) store library-size log-normalized floats in `.X` and unnormalized integer UMI counts in `.raw.X`.
 
 - **Negative-binomial generative models (`scVI`, `LDVAE`) and `CellFishing.jl` require raw integer counts.** Passing log-normalized floats causes severe model misspecification and collapse. All patched scripts in `model_inference/` automatically inspect `.X` and fall back to `.raw.X` (preserving the exact `.var_names` subset) whenever `.X` is non-integer.
-- **Cross-species orthology:** Mouse-to-human orthologous gene mappings extracted via [Ensembl BioMart](https://www.ensembl.org/info/data/biomart/index.html) are supplied (`mouse_mapped_human_gene.h5ad`), and all patched paired scripts additionally perform **case-insensitive uppercase symbol alignment** (`var_names.str.upper()`) so mouse title-case symbols (`Apoe`, `Gfap`) align cleanly with human uppercase symbols (`APOE`, `GFAP`).
+- **Cross-species orthology:** Mouse-to-human orthologous gene mappings extracted from the [Mouse Genome Informatics (MGI) database](https://www.informatics.jax.org/downloads/reports/HOM_MouseHumanSequence.rpt) (`HOM_MouseHumanSequence.rpt`) are supplied (`mouse_mapped_human_gene.h5ad`), and all patched paired scripts additionally perform **case-insensitive uppercase symbol alignment** (`var_names.str.upper()`) so mouse title-case symbols (`Apoe`, `Gfap`) align cleanly with human uppercase symbols (`APOE`, `GFAP`).
 :::
 
 ---

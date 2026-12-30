@@ -59,11 +59,11 @@ def plot_s14(input_csv: Path, out_path: Path) -> Path:
             for j in range(n):
                 if i != j:
                     corr[i, j] = float(spearmanr(piv[CLASSIFIERS[i]], piv[CLASSIFIERS[j]]).statistic)
-        ax_h.imshow(corr, cmap="Blues", vmin=0.4, vmax=1.0)
+        ax_h.imshow(corr, cmap="Blues", vmin=0.0, vmax=1.0)
         for i in range(n):
             for j in range(n):
                 v = corr[i, j]
-                ax_h.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=6.2, color="white" if v > 0.78 else "#111827")
+                ax_h.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=6.2, color="white" if v > 0.62 else "#111827")
         ax_h.set_xticks(range(n))
         ax_h.set_yticks(range(n))
         ax_h.set_xticklabels(CLF_SHORT, rotation=32, ha="right", fontsize=6.3)

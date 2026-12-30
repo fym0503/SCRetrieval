@@ -1,6 +1,6 @@
 # Figure 6: AD Atlas & 100M Scalability
 
-Demonstrates real-world patient scRNA-seq and MERFISH spatial retrieval against the Focused AD Atlas (>1M cells) and an Integrated 100M Atlas, characterizes computational scaling (6e–6f), and profiles the ADHC1 low-similarity spatial niche (6g–6j).
+Demonstrates real-world patient snRNA-seq and MERFISH spatial retrieval against the Focused AD Atlas (>1M cells) and an Integrated 100M Atlas, characterizes computational scaling (6e–6f), and profiles the ADHC1 low-similarity spatial niche (6g–6j).
 
 ## One-Command Figure Runner
 
@@ -35,7 +35,7 @@ bash scripts/reproduce/reproduce_fig6.sh --mode full --shared-dir ./in_house_dat
 ```{image} ../../_static/reproduced/fig6/fig6b_inhouse_accuracy.png
 :alt: Figure 6b: Focused AD Atlas In-House Retrieval Accuracy
 ```
-Retrieval accuracy (mean ± SD across all 5 accuracy metrics, with individual metric triangles overlaid) for all 12 methods querying in-house AD patient scRNA-seq and spatial transcriptomics against the Focused AD Atlas.
+Retrieval accuracy (mean ± SD across all 5 accuracy metrics, with individual metric triangles overlaid) for all 12 methods querying in-house AD patient snRNA-seq and spatial transcriptomics against the Focused AD Atlas.
 :::
 :::{grid-item-card} Fig. 6c — 100M Atlas Neuron Retrieval
 :link: fig6c

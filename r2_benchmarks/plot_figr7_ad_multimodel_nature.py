@@ -59,11 +59,20 @@ plt.rcParams.update({
 })
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-BASE = os.environ.get("SCRET_AD_RESULTS_DIR", os.path.join(REPO_ROOT, "results", "ad_validation"))
-MM   = os.environ.get("SCRET_AD_MM_OUT_DIR", os.path.join(BASE, "multimodel_results"))
-VIS  = os.path.join(BASE, "vis_slices")
+R2_SUMM = os.path.join(REPO_ROOT, "results", "source_data", "r2_summaries")
+SUPP_SD = os.path.join(REPO_ROOT, "results", "source_data", "supp")
+BASE = os.environ.get("SCRET_AD_RESULTS_DIR", R2_SUMM)
+MM   = os.environ.get("SCRET_AD_MM_OUT_DIR", R2_SUMM)
+VIS  = os.environ.get("SCRET_AD_VIS_DIR", os.path.join(R2_SUMM, "vis_slices"))
 OUT  = os.environ.get("SCRET_FIGURES_DIR", os.path.join(REPO_ROOT, "results", "figures"))
 os.makedirs(OUT, exist_ok=True)
+
+
+def _resolve(*candidates):
+    for p in candidates:
+        if os.path.isfile(p):
+            return p
+    raise FileNotFoundError(f"None of the expected input files exist: {candidates}")
 
 C_NAVY    = "#1F5A8A"
 C_NAVY_L  = "#BFD6E8"
@@ -206,16 +215,21 @@ def draw_paired_boxes(ax, ps_df, metric, ylabel, seed=11):
 
 
 def build_fig_r7():
-    with open(f"{MM}/multimodel_ad_summary.json") as f:
+    with open(_resolve(f"{MM}/multimodel_ad_summary.json", f"{R2_SUMM}/multimodel_ad_summary.json")) as f:
         summ = json.load(f)
-    with open(f"{BASE}/corrected_pfc_39donors/pfc_39donors_corrected_summary.json") as f:
+    with open(_resolve(
+        f"{BASE}/corrected_pfc_39donors/pfc_39donors_corrected_summary.json",
+        f"{BASE}/pfc_39donors_corrected_summary.json",
+        f"{R2_SUMM}/pfc_39donors_corrected_summary.json",
+    )) as f:
         pfc_corr = json.load(f)
-    with open(f"{BASE}/visium_spg_ad_ihc/spg_all4_summary.json") as f:
-        spg_summ = json.load(f)
-    ps_df = pd.read_csv(f"{MM}/multimodel_perslice_within_layer_rho.csv")
+    ps_df = pd.read_csv(_resolve(
+        f"{MM}/multimodel_perslice_within_layer_rho.csv",
+        f"{SUPP_SD}/supp_r2_ad_perslice_rho.csv",
+    ))
 
-    mtg_mm  = pd.read_csv(f"{MM}/rep_slices/MTG_T4857.csv.gz")
-    mtg_vis = pd.read_csv(f"{VIS}/MTG_T4857.csv.gz")
+    mtg_mm  = pd.read_csv(_resolve(f"{MM}/rep_slices/MTG_T4857.csv.gz", f"{R2_SUMM}/rep_slices/MTG_T4857.csv.gz"))
+    mtg_vis = pd.read_csv(_resolve(f"{VIS}/MTG_T4857.csv.gz", f"{R2_SUMM}/vis_slices/MTG_T4857.csv.gz"))
     assert len(mtg_mm) == len(mtg_vis)
     assert np.allclose(mtg_mm["sim_SCimilarity"].values, mtg_vis["sim_healthy_top50"].values, atol=1e-4)
     mtg_mm["imagecol"] = mtg_vis["imagecol"].values
@@ -223,8 +237,8 @@ def build_fig_r7():
     mtg_mm["nGenes"]   = mtg_vis["nFeature_Spatial"].values
     mtg_mm["is_WM"]    = (mtg_vis["Layer"].values == "White Matter")
 
-    pfc_mm   = pd.read_csv(f"{MM}/rep_slices/PFC_AD_DS_Nov24_H16.csv.gz")
-    mouse_mm = pd.read_csv(f"{MM}/rep_slices/Mouse12m_5X_522.csv.gz")
+    pfc_mm   = pd.read_csv(_resolve(f"{MM}/rep_slices/PFC_AD_DS_Nov24_H16.csv.gz", f"{R2_SUMM}/rep_slices/PFC_AD_DS_Nov24_H16.csv.gz"))
+    mouse_mm = pd.read_csv(_resolve(f"{MM}/rep_slices/Mouse12m_5X_522.csv.gz", f"{R2_SUMM}/rep_slices/Mouse12m_5X_522.csv.gz"))
 
     rows_spatial = [
         ("MTG AD\n(T4857)",        mtg_mm),

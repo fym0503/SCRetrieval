@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce Supplementary Figure S39: In-House AD scRNA-seq Full Metrics (Post-Fix)."""
+"""Reproduce Supplementary Figure S39 (R2 Supplementary Fig. 42): In-House AD snRNA-seq Full Metrics (Post-Fix)."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ def main() -> None:
     p.add_argument("--input", type=Path, default=SOURCE_DATA_DIR / "supp" / "supp_s39_inhouse_sc_full_metrics.csv")
     p.add_argument("--out", type=Path, default=DEFAULT_OUT_DIR / "supp" / "supp_s39_inhouse_sc_metrics.pdf")
     args = p.parse_args()
-    print("Saved", plot_inhouse_ad_modality(args.input, "39", "scRNA-seq", args.out))
+    print("Saved", plot_inhouse_ad_modality(args.input, "39", "snRNA-seq", args.out))
 
 
 if __name__ == "__main__":

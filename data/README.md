@@ -15,7 +15,7 @@
 └─ COVID
 ```
 
-For cross-species datasets (`Tabula`, `Cerebellum-dev`, `Muscle-Aging`), mouse-to-human orthologous gene mappings extracted via [BioMart](https://www.ensembl.org/info/data/biomart/index.html) are provided.
+For cross-species datasets (`Tabula`, `Cerebellum-dev`, `Muscle-Aging`), mouse-to-human orthologous gene mappings extracted from the [Mouse Genome Informatics (MGI) database](https://www.informatics.jax.org/downloads/reports/HOM_MouseHumanSequence.rpt) (`HOM_MouseHumanSequence.rpt`) are provided.
 
 | Dataset | Setting | Query Cells | Reference Pool | Exact Random Baseline |
 |---|---|---|---|---|

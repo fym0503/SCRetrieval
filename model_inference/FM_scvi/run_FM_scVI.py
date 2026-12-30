@@ -310,7 +310,7 @@ def main(args: argparse.Namespace) -> None:
     PreSCVI.setup_anndata(adata_train, fm_key = "X_FM")
 
     vae = PreSCVI(adata_train, n_layers=args.n_layers, n_latent=args.n_latent, gene_likelihood=args.gene_likelihood)
-    vae.train()
+    vae.train(max_epochs=args.max_epochs, plan_kwargs={"lr": args.lr})
 
     embs_train = vae.get_latent_representation()
     PreSCVI.setup_anndata(adata_test, fm_key = "X_FM")

@@ -1,6 +1,6 @@
 # Supplementary Figures S5–S6: Correctness vs. Batch Diversity (R2 Post-Fix)
 
-AvgAcc@50 vs. Unconditional Normalized Batch Entropy colored by α-NDCG@50 across PBMC, Pancreas, Tabula, Muscle (S5) and Cerebellum, Aorta, RCA, Limb (S6) after R2 bug fixes.
+AvgAcc@50 vs. Unconditional Normalized Batch Entropy colored by Conditional Normalized Entropy (left) and α-NDCG@50 (right), together with the exact Random-retrieval star baseline, across PBMC, Pancreas, Tabula, Muscle (S5) and Cerebellum, Aorta, RCA, Limb (S6) after R2 bug fixes.
 
 ## Reproduced Output
 
@@ -50,11 +50,11 @@ python scripts/reproduce_benchmark.py \
 
 ## Bundled Source Data
 
-**`results/source_data/supp/supp_s01_s03_all21_metrics_postfix.csv`** (preview):
+**`results/source_data/supp/supp_s05_s06_correctness_diversity.csv`** (preview; 8 datasets × 12 methods + Random baseline = 104 rows):
 
-```{literalinclude} ../../../results/source_data/supp/supp_s01_s03_all21_metrics_postfix.csv
+```{literalinclude} ../../../results/source_data/supp/supp_s05_s06_correctness_diversity.csv
 :language: text
-:lines: 1-10
+:lines: 1-14
 ```
 
 ---

@@ -4,10 +4,10 @@ DATA_ROOT = os.environ.get("SCRET_DATA_DIR", os.path.join(REPO_ROOT, "data"))
 sys.path.insert(0, os.path.join(REPO_ROOT, "quantitative_metrics"))
 import numpy as np, pandas as pd, anndata as ad, faiss
 from scipy.stats import spearmanr, mannwhitneyu, wilcoxon
-from metrics import evaluate_ranked_results
+from metrics import evaluate_ranked_results, top_k_vote_accuracy
 
 # =============================================================================
-# PART 1: Major 2 — ALL 14 modified rows with exact official MAP@50 + 14-Gini Fairness
+# PART 1: Major 2 — ALL 16 modified rows with exact official MAP@50 + 14-Gini Fairness
 # =============================================================================
 def gini_coef(x):
     x = np.asarray(x, dtype=np.float64)
@@ -24,13 +24,8 @@ def compute_all_official(qry_ct, ret_ct, ret_ba, ref_ct, ref_ba, k=50):
     ret_ct_k = ret_ct[:, :k]; ret_ba_k = ret_ba[:, :k]
     matches = (ret_ct_k == qry_ct[:, None])
     N = len(qry_ct)
-    all_lbls = np.unique(np.concatenate([qry_ct, ret_ct_k.ravel()]))
-    lbl2i = {v: i for i, v in enumerate(all_lbls)}
-    q_int = np.array([lbl2i[v] for v in qry_ct], dtype=np.int32)
-    r_int = np.vectorize(lbl2i.get)(ret_ct_k).astype(np.int32)
-    counts = np.zeros((N, len(all_lbls)), dtype=np.int32)
-    np.add.at(counts, (np.repeat(np.arange(N), k), r_int.ravel()), 1)
-    vote_scores = (np.argmax(counts, axis=1) == q_int).astype(np.float64)
+    vote_list, _ = top_k_vote_accuracy(list(qry_ct), ret_ct_k.tolist(), k=k)
+    vote_scores = np.asarray(vote_list, dtype=np.float64)
     avg_scores = matches.mean(axis=1).astype(np.float64)
     cum_hits = np.cumsum(matches, axis=1)
     ranks = np.arange(1, k + 1, dtype=np.float64)[None, :]
@@ -102,6 +97,8 @@ jobs = [
     ("Muscle-Aging",   "LDVAE",          "emb", f"{D}/Muscle-Aging/human.h5ad",   f"{D}/Muscle-Aging/mouse.h5ad",   f"{F}/Muscle-Aging/human_ref_linearscvi.npy", f"{F}/Muscle-Aging/mouse_qry_linearscvi.npy", "assay"),
     ("Muscle-Aging",   "CellBlast",      "emb", f"{D}/Muscle-Aging/human.h5ad",   f"{D}/Muscle-Aging/mouse.h5ad",   f"{F}/Muscle-Aging/human_ref_cellblast.npy", f"{F}/Muscle-Aging/mouse_qry_cellblast.npy", "assay"),
     ("Limb-Embryo",    "CellFishing.jl", "cf",  f"{D}/Limb-Embryo/sc_hindlimb.h5ad", f"{D}/Limb-Embryo/st_hindlimb.h5ad", f"{F}/Limb-Embryo/cellfishing/neighbors_index_100.tsv", None, "donor_id"),
+    ("Limb-Embryo",    "scVI",           "emb", f"{D}/Limb-Embryo/sc_hindlimb.h5ad", f"{D}/Limb-Embryo/st_hindlimb.h5ad", f"{F}/Limb-Embryo/sc_ref_scvi.npy", f"{F}/Limb-Embryo/st_qry_scvi.npy", "donor_id"),
+    ("Limb-Embryo",    "LDVAE",          "emb", f"{D}/Limb-Embryo/sc_hindlimb.h5ad", f"{D}/Limb-Embryo/st_hindlimb.h5ad", f"{F}/Limb-Embryo/sc_ref_linearscvi.npy", f"{F}/Limb-Embryo/st_qry_linearscvi.npy", "donor_id"),
     ("Arterial-Aorta", "CellFishing.jl", "cf",  f"{D}/Arterial-Aortia/aorta_sc.h5ad", f"{D}/Arterial-Aortia/aorta_st.h5ad", f"{F}/Arterial-Aorta_cellfishing_sorted/neighbors_index_100.tsv", None, "donor_id"),
     ("Arterial-Aorta", "scVI",           "emb", f"{D}/Arterial-Aortia/aorta_sc.h5ad", f"{D}/Arterial-Aortia/aorta_st.h5ad", f"{F}/Arterial-Aortia/sc_ref_scvi.npy", f"{F}/Arterial-Aortia/st_qry_scvi.npy", "donor_id"),
     ("Arterial-Aorta", "LDVAE",          "emb", f"{D}/Arterial-Aortia/aorta_sc.h5ad", f"{D}/Arterial-Aortia/aorta_st.h5ad", f"{F}/Arterial-Aortia/sc_ref_linearscvi.npy", f"{F}/Arterial-Aortia/st_qry_linearscvi.npy", "donor_id"),
@@ -110,7 +107,7 @@ jobs = [
     ("Arterial-RCA",   "LDVAE",          "emb", f"{D}/Arterial-RCA/right_coronary_artery_sc.h5ad", f"{D}/Arterial-RCA/right_coronary_artery_st.h5ad", f"{F}/Arterial-RCA/sc_ref_linearscvi.npy", f"{F}/Arterial-RCA/st_qry_linearscvi.npy", "donor_id"),
 ]
 
-print("=== PART 1: ALL 14 OFFICIAL MAP@50 + 14-GINI FAIRNESS ===", flush=True)
+print("=== PART 1: ALL 16 OFFICIAL MAP@50 + 14-GINI FAIRNESS ===", flush=True)
 rows = []
 for ds, meth, kind, rh, qh, p1, p2, bc in jobs:
     res = run_job(kind, rh, qh, p1, p2, bc)
@@ -118,7 +115,7 @@ for ds, meth, kind, rh, qh, p1, p2, bc in jobs:
     rows.append(res)
     print(ds, meth, res, flush=True)
 
-out1 = os.path.join(RESULTS_ROOT, "minor4_diversity", "post_fix_all14_official_map_fairness.csv")
+out1 = os.path.join(RESULTS_ROOT, "minor4_diversity", "post_fix_all16_official_map_fairness.csv")
 os.makedirs(os.path.dirname(out1), exist_ok=True)
 pd.DataFrame(rows).to_csv(out1, index=False)
 
@@ -188,10 +185,32 @@ mtg_rho_dam = per_slice_within_layer_rho(mtg[mtg_gm], "slice_id", "category", "L
 pfc = pd.read_csv(f"{ad_res}/GSE233208_human_pfc_spot_results.csv.gz", low_memory=False)
 pfc_gm = ~pfc["annotation"].astype(str).str.startswith("WM")
 ad_summary["PFC_GM"] = fit_cluster_ols(pfc[pfc_gm], "sim_healthy_top50", "Diagnosis", "Control", "annotation", "Sample", "nCount_Spatial", "nFeature_Spatial")
-pfc["donor_id"] = pfc["Case.Year"].astype(str) + "_" + pfc["Case.Num"].astype(str)
-ad_summary["PFC_GM_donor_cluster"] = fit_cluster_ols(pfc[pfc_gm], "sim_healthy_top50", "Diagnosis", "Control", "annotation", "donor_id", "nCount_Spatial", "nFeature_Spatial")
-pfc_rho_pig = per_slice_within_layer_rho(pfc[pfc_gm], "Sample", "Diagnosis", "annotation", "mod_PIG_plaque")
-pfc_rho_dam = per_slice_within_layer_rho(pfc[pfc_gm], "Sample", "Diagnosis", "annotation", "mod_DAM_microglia")
+pfc_curated = pfc.copy()
+tbl_s1_path = os.path.join(ad_res, "miyoshi_table_s1.csv")
+if not os.path.isfile(tbl_s1_path):
+    tbl_s1_path = os.path.join(REPO_ROOT, "results", "source_data", "r2_summaries", "miyoshi_table_s1.csv")
+if os.path.isfile(tbl_s1_path):
+    t1 = pd.read_csv(tbl_s1_path)
+    if {"Seq.ID", "Case.Year", "Case.Num"}.issubset(t1.columns):
+        donor_map = dict(zip(
+            t1["Seq.ID"].astype(str).str.strip(),
+            t1["Case.Year"].astype(str).str.strip() + "_" + t1["Case.Num"].astype(str).str.strip(),
+        ))
+        pfc_curated["donor_id"] = pfc_curated["Sample"].astype(str).str.strip().map(donor_map).fillna(pfc_curated["Sample"].astype(str))
+    elif {"Sample", "Donor_ID"}.issubset(t1.columns):
+        pfc_curated["donor_id"] = pfc_curated["Sample"].astype(str).map(dict(zip(t1["Sample"].astype(str), t1["Donor_ID"].astype(str)))).fillna(pfc_curated["Sample"].astype(str))
+    else:
+        pfc_curated["donor_id"] = pfc_curated["Sample"].astype(str)
+    if {"Seq.ID", "Diagnosis"}.issubset(t1.columns):
+        dx_map = dict(zip(t1["Seq.ID"].astype(str).str.strip(), t1["Diagnosis"].astype(str).str.strip()))
+        mapped_dx = pfc_curated["Sample"].astype(str).str.strip().map(dx_map)
+        if mapped_dx.notna().all():
+            pfc_curated["Diagnosis"] = mapped_dx
+else:
+    pfc_curated["donor_id"] = pfc_curated["Sample"].astype(str)
+ad_summary["PFC_GM_donor_cluster"] = fit_cluster_ols(pfc_curated[pfc_gm], "sim_healthy_top50", "Diagnosis", "Control", "annotation", "donor_id", "nCount_Spatial", "nFeature_Spatial")
+pfc_rho_pig = per_slice_within_layer_rho(pfc_curated[pfc_gm], "Sample", "Diagnosis", "annotation", "mod_PIG_plaque")
+pfc_rho_dam = per_slice_within_layer_rho(pfc_curated[pfc_gm], "Sample", "Diagnosis", "annotation", "mod_DAM_microglia")
 
 # 3. Mouse 5xFAD (all 4 ages: 4, 6, 8, 12)
 m = pd.read_csv(f"{ad_res}/GSE233208_5xfad_spot_results.csv.gz", low_memory=False)

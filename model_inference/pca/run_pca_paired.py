@@ -38,6 +38,20 @@ def _align_pair_genes(adata, pair_adata):
     raise ValueError("No overlapping genes found between input_adata and paired_adata.")
 
 
+def _maybe_lognorm(adata, auto_lognorm=True):
+    """Apply library-size normalization + log1p if X appears to be raw integer counts."""
+    if not auto_lognorm:
+        return adata
+    xs = adata.X[:min(50, adata.n_obs)]
+    if hasattr(xs, "toarray"):
+        xs = xs.toarray()
+    if float(np.max(xs)) > 20.0 and np.allclose(xs, np.round(xs)):
+        adata = adata.copy()
+        sc.pp.normalize_total(adata, target_sum=1e4)
+        sc.pp.log1p(adata)
+    return adata
+
+
 def _to_dense_float32(X):
     if hasattr(X, "toarray"):
         return X.toarray().astype(np.float32, copy=False)
@@ -52,16 +66,17 @@ def parse_args():
     parse.add_argument("--output_pair_adata", default=None, type=str, help="Output .npy path for paired_adata")
     parse.add_argument("--query_index", default=None, type=str, help="Optional .npy query indices for LOPO fit")
     parse.add_argument("--n_components", default=30, type=int, help="Number of principal components (default: 30)")
+    parse.add_argument("--no_auto_lognorm", action="store_true", help="Disable automatic normalize_total+log1p when raw integer counts are detected")
     return parse.parse_args()
 
 
 def main():
     args = parse_args()
-    adata = sc.read_h5ad(args.input_adata)
+    adata = _maybe_lognorm(sc.read_h5ad(args.input_adata), auto_lognorm=not args.no_auto_lognorm)
     os.makedirs(os.path.dirname(os.path.abspath(args.output_adata)), exist_ok=True)
 
     if args.paired_adata is not None:
-        paired_adata = sc.read_h5ad(args.paired_adata)
+        paired_adata = _maybe_lognorm(sc.read_h5ad(args.paired_adata), auto_lognorm=not args.no_auto_lognorm)
         adata, paired_adata = _align_pair_genes(adata, paired_adata)
         X_ref = _to_dense_float32(adata.X)
         X_qry = _to_dense_float32(paired_adata.X)

@@ -2,7 +2,7 @@
 
 Sensitivity of Retrieval Accuracy, Diversity, and Fairness to $K \in \{10, 20, 30, 50, 100\}$ on PBMC-Ding (S11), Arterial-Aorta (S12, R2 post-fix), and Cerebellum-dev (S13, R2 post-fix).
 
-> **Note on independent top-100 retraining runs (S12 & S13):** All 8–9 unchanged methods match Main Figure 2 at $K=50$ to $\le 0.0001$. For the R2-retrained stochastic models on sparse Slide-seq `Arterial-Aorta` and cross-species `Cerebellum-dev`, `supp_s11_s13_k_sensitivity_postfix.csv` records an independent top-100 post-fix retraining run (yielding e.g. `CellFishing.jl` $K=50$ accuracy `0.239` vs. `0.294` in the canonical Main Figure 2 run) while preserving all method ranks and Spearman rank correlations ($\rho \ge 0.94$) across $K \in \{10, 20, 30, 50, 100\}$.
+> **Note on exact $K=50$ parity (S11–S13):** On `PBMC-Ding`, all 11 embedding methods match Main Figure 2 (`supp_s01_s03_all21_metrics_postfix.csv`) at $K=50$ to $\le 0.0001$ across Accuracy, Diversity, and Fairness (using the exact `metrics.py` finite-Gini rule on `nDCG` and $\alpha$-NDCG), and deterministic `CellFishing.jl` (`randomize=false`) matches within `0.0055` accuracy (`0.0001` fairness). On `Arterial-Aorta` and `Cerebellum-dev`, all unchanged embedding methods match Main Figure 2 at $K=50$ to $\le 0.0001$, and official `run_cellfishing.jl` reproduces `Arterial-Aorta` `CellFishing.jl` accuracy within `0.001` (`0.293` vs. `0.294`), with all pairwise Spearman rank correlations $\rho \ge 0.94$ across $K \in \{10, 20, 30, 50, 100\}$.
 
 ## Reproduced Output
 

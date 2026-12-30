@@ -39,9 +39,12 @@ adata_GS_uniformed = GeneSymbolUniform(input_adata=adata,
                                 output_dir="Data/",
                                 output_prefix=name)
 
-# if adata_GS_uniformed.X.max() > 10:
-sc.pp.normalize_total(adata_GS_uniformed, target_sum=1e4) 
-sc.pp.log1p(adata_GS_uniformed)
+_x_sample = adata_GS_uniformed.X[:min(50, adata_GS_uniformed.n_obs)]
+if hasattr(_x_sample, "toarray"):
+    _x_sample = _x_sample.toarray()
+if float(np.max(_x_sample)) > 20.0 or np.allclose(_x_sample, np.round(_x_sample)):
+    sc.pp.normalize_total(adata_GS_uniformed, target_sum=1e4)
+    sc.pp.log1p(adata_GS_uniformed)
 
 ckp_path = 'ckpt/ckpt_scMulan.pt'
 

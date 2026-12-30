@@ -1,6 +1,6 @@
 # Figure 6b: Focused AD Atlas In-House Retrieval Accuracy
 
-Retrieval accuracy (mean ± SD across all 5 accuracy metrics, with individual metric triangles overlaid) for all 12 methods querying in-house AD patient scRNA-seq and spatial transcriptomics against the Focused AD Atlas.
+Retrieval accuracy (mean ± SD across all 5 accuracy metrics, with individual metric triangles overlaid) for all 12 methods querying in-house AD patient snRNA-seq and spatial transcriptomics against the Focused AD Atlas.
 
 ## Reproduced Output
 
@@ -31,7 +31,7 @@ python scripts/figures/fig6/fig6b_inhouse_accuracy.py \
 :::{tab-item} Upstream Regeneration
 ```bash
 # Re-score in-house AD snRNA-seq and 3 spatial slices from raw top-50 retrieval outputs
-# (includes R2-fixed CellFishing.jl: Ensembl->HGNC symbol mapping for ST + sorted CSR for scRNA):
+# (includes R2-fixed CellFishing.jl: Ensembl->HGNC symbol mapping for ST + sorted CSR for snRNA-seq):
 bash scripts/reproduce/reproduce_fig6.sh --mode full \
   --shared-dir /path/to/in_house_data/shared_data
 

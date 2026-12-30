@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Upstream aggregator for Supplementary Figure S14 (Downstream Classifier Robustness).
 
-Evaluates FAISS Top-50 Vote, Multinomial Logistic Regression, 2-layer MLP, and Cosine
-Nearest-Class-Prototype on L2-normalized reference/query embeddings across 11 models on
-PBMC-Ding, Arterial-Aorta, and Cerebellum-dev -> ``supp_s14_classifiers_postfix.csv``.
+Evaluates FAISS Top-50 Vote, Multinomial Logistic Regression (L-BFGS, C=1.0, max_iter=1000),
+single-hidden-layer MLP (128 ReLU units, Adam lr=1e-3, alpha=1e-4, batch_size=256, early stopping),
+and Cosine Nearest-Class-Prototype on L2-normalized reference/query embeddings across 11 models on
+PBMC-Ding, Arterial-Aorta, and Cerebellum-dev (unidirectional mouse query -> human reference) ->
+``supp_s14_classifiers_postfix.csv``.
 """
 
 from __future__ import annotations
@@ -20,7 +22,9 @@ from sklearn.neural_network import MLPClassifier
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
+sys.path.insert(0, str(REPO_ROOT / "quantitative_metrics"))
 import reproduce_benchmark as rb  # noqa: E402
+from metrics import top_k_vote_accuracy  # noqa: E402
 from _marker_utils import MODELS_11, find_embedding  # noqa: E402
 
 
@@ -39,11 +43,25 @@ def eval_split(ref_emb: np.ndarray, qry_emb: np.ndarray, ref_y: np.ndarray, qry_
     X_te_v, y_te_v = X_te[valid], np.array([c2i[c] for c in qry_y[valid]], dtype=np.int64)
 
     I50 = rb.search_top_k(X_tr, X_te_v, k=50, backend="faiss" if rb.HAS_FAISS else "exact")
-    vote_acc = float(np.mean([np.unique(y_tr[I50[i]], return_counts=True)[0][int(np.argmax(np.unique(y_tr[I50[i]], return_counts=True)[1]))] == y_te_v[i] for i in range(len(y_te_v))]))
+    _, vote_acc = top_k_vote_accuracy(list(qry_y[valid]), ref_y[I50].tolist(), k=50)
+    vote_acc = float(vote_acc)
     centroids = _l2(np.vstack([X_tr[y_tr == cid].mean(axis=0) for cid in range(len(classes))]))
     proto_acc = float(np.mean(np.argmax(X_te_v @ centroids.T, axis=1) == y_te_v))
-    lr_acc = float(np.mean([float(np.mean(LogisticRegression(max_iter=500, random_state=sd).fit(X_tr, y_tr).predict(X_te_v) == y_te_v)) for sd in seeds]))
-    mlp_acc = float(np.mean([float(np.mean(MLPClassifier(hidden_layer_sizes=(256, 128), max_iter=100, early_stopping=True, random_state=sd).fit(X_tr, y_tr).predict(X_te_v) == y_te_v)) for sd in seeds]))
+    lr_acc = float(np.mean(
+        LogisticRegression(solver="lbfgs", C=1.0, max_iter=1000, random_state=0)
+        .fit(X_tr, y_tr).predict(X_te_v) == y_te_v
+    ))
+    mlp_acc = float(np.mean([
+        float(np.mean(
+            MLPClassifier(
+                hidden_layer_sizes=(128,), activation="relu", solver="adam",
+                learning_rate_init=1e-3, alpha=1e-4, batch_size=256,
+                max_iter=100, early_stopping=True, validation_fraction=0.1,
+                n_iter_no_change=10, random_state=sd,
+            ).fit(X_tr, y_tr).predict(X_te_v) == y_te_v
+        ))
+        for sd in seeds
+    ]))
     return {"FAISS Top-50 Vote": vote_acc, "Multinomial Logistic": lr_acc, "MLP": mlp_acc, "Prototype": proto_acc}
 
 

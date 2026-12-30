@@ -152,7 +152,7 @@ python -m unittest discover -s tests -v
 | Novel Cell Discovery | `Ionocyte` (92,939 cells), `COVID` (38,686 cells) |
 | Disease Application | `AD-Atlas` (1,035,180-cell Focused AD Atlas / 1,329,019-cell full brain atlas) |
 
-For cross-species datasets, mouse-to-human orthologous gene mappings extracted via [BioMart](https://www.ensembl.org/info/data/biomart/index.html) are provided. All datasets and precomputed embeddings are documented in [`data/README.md`](data/README.md).
+For cross-species datasets, mouse-to-human orthologous gene mappings extracted from the [Mouse Genome Informatics (MGI) database](https://www.informatics.jax.org/downloads/reports/HOM_MouseHumanSequence.rpt) (`HOM_MouseHumanSequence.rpt`) are provided. All datasets and precomputed embeddings are documented in [`data/README.md`](data/README.md).
 
 ---
 
@@ -193,4 +193,4 @@ This project is licensed under the terms of the [LICENSE](LICENSE) file included
 
 For issues or questions, please open an issue on the [GitHub repository](https://github.com/fym0503/SCRetrieval).
 
-© 2025-2026 SCRetrieval. All rights reserved.
+© 2025-2026 SCRetrieval. Licensed under the Apache License 2.0.

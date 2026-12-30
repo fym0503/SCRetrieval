@@ -205,9 +205,14 @@ def main(args: argparse.Namespace) -> None:
         nlayers = config.nlayers  
         d_hid = config.layer_size
 
-    adata.layers['X'] = adata.X.copy()
-    # set up the preprocessor, use the args to config the workflow
-    preprocessor = Preprocessor(
+    print('Seperate train and test set (reference-only preprocessing to prevent query leakage)')
+    adata_train = adata[adata.obs['tech']!='smartseq2'].copy()
+    adata_test = adata[adata.obs['tech']=='smartseq2'].copy()
+
+    adata_train.layers['X'] = adata_train.X.copy()
+    adata_test.layers['X'] = adata_test.X.copy()
+    # Fit gene filtering and HVG selection strictly on reference (train) cells
+    preprocessor_train = Preprocessor(
         use_key="X",  # the key in adata.layers to use as raw data
         filter_gene_by_counts=3,  # step 1
         filter_cell_by_counts=False,  # step 2
@@ -220,11 +225,23 @@ def main(args: argparse.Namespace) -> None:
         binning=config.n_bins,  # 6. whether to bin the raw data and to what number of bins
         result_binned_key="X_binned",  # the key in adata.layers to store the binned data
     )
-    preprocessor(adata, batch_key="str_batch" if dataset_name != "heart_cell" else None)
+    preprocessor_train(adata_train, batch_key="str_batch" if dataset_name != "heart_cell" else None)
 
-    print('Seperate train and test set')
-    adata_train = adata[adata.obs['tech']!='smartseq2'].copy()
-    adata_test = adata[adata.obs['tech']=='smartseq2'].copy()
+    # Project query (test) cells onto the reference-selected genes without fitting HVG/gene filters on query
+    adata_test = adata_test[:, adata_train.var_names].copy()
+    preprocessor_test = Preprocessor(
+        use_key="X",
+        filter_gene_by_counts=False,
+        filter_cell_by_counts=False,
+        normalize_total=1e4,
+        result_normed_key="X_normed",
+        log1p=data_is_raw,
+        result_log1p_key="X_log1p",
+        subset_hvg=False,
+        binning=config.n_bins,
+        result_binned_key="X_binned",
+    )
+    preprocessor_test(adata_test, batch_key=None)
 
     if per_seq_batch_sample:
         # sort the adata by batch_id in advance
@@ -237,7 +254,7 @@ def main(args: argparse.Namespace) -> None:
         if issparse(adata_train.layers[input_layer_key])
         else adata_train.layers[input_layer_key]
     )
-    genes = adata.var["gene_name"].tolist()
+    genes = adata_train.var["gene_name"].tolist()
 
     celltypes_labels = adata_train.obs["celltype"].tolist()  # make sure count from 0
     all_celltypes_labels = adata.obs["celltype"].tolist()

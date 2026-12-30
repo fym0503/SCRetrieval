@@ -1,6 +1,6 @@
 # Supplementary Figure S14: Downstream Classifier Robustness (R2 Post-Fix)
 
-Comparison of FAISS Top-50 Vote, Multinomial Logistic Regression, MLP, and Nearest-Class-Prototype across PBMC-Ding, Arterial-Aorta (R2 post-fix), and Cerebellum-dev (R2 post-fix). All three downstream classifiers are trained on each method's fixed pretrained/reference embeddings without fine-tuning the foundation models. Note that to compare supervised classifiers and FAISS retrieval on identical label support, `aggregate_supp_s14_classifiers.py` restricts evaluation on cross-species `Cerebellum-dev` to query cells whose cell-type label is present in the human reference (`c in ref_labels`), yielding higher absolute vote scores than full-query `supp_s01_s03` while preserving identical cross-method comparisons.
+Comparison of FAISS Top-50 Vote, Multinomial Logistic Regression (L-BFGS, $C=1.0$), single-hidden-layer MLP (128 ReLU units, Adam $\text{lr}=10^{-3}$, $\alpha=10^{-4}$, batch size 256, 10% validation early stopping), and Nearest-Class-Prototype across PBMC-Ding, Arterial-Aorta (R2 post-fix), and Cerebellum-dev (R2 post-fix, unified mouse-query $\to$ human-reference direction across all 11 embedding models, matching Main Figure 2 and `supp_s01_s03`). All downstream classifiers are trained on each method's fixed pretrained/reference embeddings without fine-tuning the foundation models.
 
 ## Reproduced Output
 
@@ -28,7 +28,7 @@ python scripts/figures/supp/supp_s14_classifiers.py \
 
 :::{tab-item} Regenerate Source Data from Raw Inputs (Full Pipeline)
 ```bash
-# Train & evaluate FAISS Top-50 Vote, Multinomial Logistic, 2-layer MLP, and Cosine Prototype
+# Train & evaluate FAISS Top-50 Vote, Multinomial Logistic, single-hidden-layer MLP(128), and Cosine Prototype
 # directly from raw .h5ad annotations and L2-normalized model embeddings:
 python scripts/aggregation/aggregate_supp_s14_classifiers.py \
     --data-dir ./data \

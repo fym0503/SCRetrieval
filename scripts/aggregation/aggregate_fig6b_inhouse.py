@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""Compute R1-corrected in-house AD scRNA-seq & ST metrics for Figure 6b, S39, and S40.
+"""Compute R1-corrected in-house AD snRNA-seq & ST metrics for Figure 6b, S39, and S40.
 
 Evaluates raw retrieval results (``cell_type.csv``, ``disease.csv``, ``batch.csv``) against
 the full Focused AD Atlas reference pool using ``quantitative_metrics/metrics.py`` (exact
-R1-corrected nDCG, Normalized Entropy, alpha-NDCG, and 14-Gini Retrieval Fairness) for both:
+rank-order Top-K Vote Accuracy, R1-corrected nDCG, Normalized Entropy, alpha-NDCG, and
+14-Gini Retrieval Fairness) for both:
   - ``celltype`` mode (cell-type matching only)
   - ``celltype_disease`` mode (joint cell-type + AD/Normal condition matching)
+
+For multi-slice spatial transcriptomics (1 Control + 2 AD MERFISH slices), queries across
+all slices are pooled before computing all 21 metrics so cell-type-level Gini fairness in
+``celltype_disease`` mode evaluates AD and Control populations on one unified scale across
+all 12 methods.
 
 Usage:
     python scripts/aggregation/aggregate_fig6b_inhouse.py \
@@ -28,7 +34,7 @@ import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "quantitative_metrics"))
-from metrics import evaluate_ranked_results  # noqa: E402
+from metrics import evaluate_ranked_results, top_k_vote_accuracy  # noqa: E402
 
 MODEL_RENAME = {
     "scvi": "scVI",
@@ -91,13 +97,8 @@ def eval_21_metrics(
     matches = ret_lbl == qry_lbl[:, None]
     n = len(qry_lbl)
 
-    all_lbls = np.unique(np.concatenate([qry_lbl, ret_lbl.ravel()]))
-    lbl2i = {v: i for i, v in enumerate(all_lbls)}
-    q_int = np.array([lbl2i[v] for v in qry_lbl], dtype=np.int32)
-    r_int = np.vectorize(lbl2i.get)(ret_lbl).astype(np.int32)
-    counts = np.zeros((n, len(all_lbls)), dtype=np.int32)
-    np.add_at(counts, (np.repeat(np.arange(n), k), r_int.ravel()), 1)
-    vote_scores = (np.argmax(counts, axis=1) == q_int).astype(np.float64)
+    vote_list, _ = top_k_vote_accuracy(list(qry_lbl), ret_lbl.tolist(), k=k)
+    vote_scores = np.asarray(vote_list, dtype=np.float64)
 
     avg_scores = matches.mean(axis=1).astype(np.float64)
     cum_hits = np.cumsum(matches, axis=1)
@@ -151,13 +152,10 @@ def normalize_disease(arr: np.ndarray) -> np.ndarray:
     return np.array([mapping.get(str(x), str(x)) for x in arr], dtype=object)
 
 
-def eval_retrieval_folder(
+def load_retrieval_arrays(
     model_dir: Path,
-    ref_ct: np.ndarray,
-    ref_dis: np.ndarray,
-    ref_ba: np.ndarray,
     k: int = 50,
-) -> tuple[dict[str, float], dict[str, float]]:
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     cols = ["Query"] + [f"Result-{i}" for i in range(1, k + 1)]
     ct_df = pd.read_csv(model_dir / "cell_type.csv", usecols=cols)
     ba_df = pd.read_csv(model_dir / "batch.csv", usecols=cols)
@@ -173,8 +171,18 @@ def eval_retrieval_folder(
     )
     q_joint = np.array([f"{c}_{d}" for c, d in zip(q_ct, q_dis)], dtype=object)
     r_joint = np.char.add(np.char.add(r_ct.astype(str), "_"), r_dis.astype(str))
-    ref_joint = np.array([f"{c}_{d}" for c, d in zip(ref_ct, ref_dis)], dtype=object)
+    return q_ct, r_ct, r_ba, q_joint, r_joint
 
+
+def eval_retrieval_folder(
+    model_dir: Path,
+    ref_ct: np.ndarray,
+    ref_dis: np.ndarray,
+    ref_ba: np.ndarray,
+    k: int = 50,
+) -> tuple[dict[str, float], dict[str, float]]:
+    q_ct, r_ct, r_ba, q_joint, r_joint = load_retrieval_arrays(model_dir, k=k)
+    ref_joint = np.array([f"{c}_{d}" for c, d in zip(ref_ct, ref_dis)], dtype=object)
     m_ct = eval_21_metrics(q_ct, r_ct, r_ba, ref_ct, ref_ba, k=k)
     m_joint = eval_21_metrics(q_joint, r_joint, r_ba, ref_joint, ref_ba, k=k)
     return m_ct, m_joint
@@ -222,7 +230,8 @@ def main() -> None:
         print(f"Wrote scRNA Fig 6b and S39 tables ({len(order)} models)")
 
     if args.st_retrieval_dirs:
-        per_slice = []
+        ref_joint = np.array([f"{c}_{d}" for c, d in zip(ref_ct, ref_dis)], dtype=object)
+        pooled: dict[str, list[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]]] = {}
         for sdir in args.st_retrieval_dirs:
             for sub in sorted(sdir.iterdir()):
                 if not sub.is_dir() or sub.name not in MODEL_RENAME:
@@ -230,11 +239,22 @@ def main() -> None:
                 if not (sub / "cell_type.csv").exists():
                     continue
                 disp = MODEL_RENAME[sub.name]
-                m_ct, m_joint = eval_retrieval_folder(sub, ref_ct, ref_dis, ref_ba, k=args.k)
-                per_slice.append({"slice": sdir.name, "method": disp, "mode": "celltype", **m_ct})
-                per_slice.append({"slice": sdir.name, "method": disp, "mode": "celltype_disease", **m_joint})
-        st_slices = pd.DataFrame(per_slice)
-        st_mean = st_slices.drop(columns=["slice"]).groupby(["method", "mode"], as_index=False).mean()
+                pooled.setdefault(disp, []).append(load_retrieval_arrays(sub, k=args.k))
+
+        rows_st = []
+        for disp in sorted(pooled.keys()):
+            chunks = pooled[disp]
+            q_ct = np.concatenate([c[0] for c in chunks], axis=0)
+            r_ct = np.concatenate([c[1] for c in chunks], axis=0)
+            r_ba = np.concatenate([c[2] for c in chunks], axis=0)
+            q_joint = np.concatenate([c[3] for c in chunks], axis=0)
+            r_joint = np.concatenate([c[4] for c in chunks], axis=0)
+            m_ct = eval_21_metrics(q_ct, r_ct, r_ba, ref_ct, ref_ba, k=args.k)
+            m_joint = eval_21_metrics(q_joint, r_joint, r_ba, ref_joint, ref_ba, k=args.k)
+            rows_st.append({"method": disp, "mode": "celltype", **m_ct})
+            rows_st.append({"method": disp, "mode": "celltype_disease", **m_joint})
+
+        st_mean = pd.DataFrame(rows_st)
         st_mean.to_csv(args.supp_out_dir / "supp_s40_inhouse_st_full_metrics.csv", index=False)
 
         jdf = st_mean[st_mean["mode"] == "celltype_disease"].set_index("method")
@@ -243,7 +263,7 @@ def main() -> None:
             {"metric": [label for label, _ in ACC_ROWS], **{m: [jdf.loc[m, col] for _, col in ACC_ROWS] for m in order}}
         )
         fig6b_st.to_csv(args.fig6_out_dir / "fig6b_inhouse_st_acc.csv", index=False)
-        print(f"Wrote ST Fig 6b and S40 tables ({len(order)} models across {len(args.st_retrieval_dirs)} slices)")
+        print(f"Wrote ST Fig 6b and S40 tables ({len(order)} models pooled across {len(args.st_retrieval_dirs)} slices)")
 
 
 if __name__ == "__main__":

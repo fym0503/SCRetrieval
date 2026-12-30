@@ -11,7 +11,7 @@ code path:
     Computes all 5 accuracy metrics + accuracy composite, normalized entropy + alpha-NDCG +
     diversity composite, all 14 Gini indices + retrieval fairness (1 - mean(14 Gini)), and
     the exact eligible-pool random baseline.
-  - Optional parity verification against a reference CSV (--verify-against).
+  - Optional parity verification against a reference CSV (--verify_against).
 
 Usage:
   python scripts/reproduce_benchmark.py --data_dir ./data --output_csv ./results_reproduced.csv
